@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พิลานั้นที่ผมรัก — The Gate Keeper</title>
+<meta name="claude:search" content="แบบร่างเว็บอ่านนิยายส่วนตัวชื่อ พิลานั้นที่ผมรัก (The Gate Keeper) มีหน้าแรกแนะนำเมืองสมมติ หน้าสถานที่ หน้าตัวละคร และหน้าอ่านตอนที่ปรับขนาดตัวอักษรและโหมดสีได้ ดีไซน์มินิมอลโทนกระดาษอุ่น ใช้ภาพจำลองแทนภาพจริง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+Thai:wght@200;300;400;600&family=Noto+Sans+Thai:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a2028;--paper:#212932;--ink:#e6e1d6;--mute:#8f9aa3;--line:#2f3944;--accent:#a9bcc8;--warm:#c9b48f;--fs:1.18rem}
+[data-theme=mist]{--bg:#e6e9ea;--paper:#eef0f0;--ink:#232a31;--mute:#68737c;--line:#cfd5d8;--accent:#3f5666;--warm:#8a7556}
+[data-theme=paper]{--bg:#ebe6db;--paper:#f2eee4;--ink:#2e2b27;--mute:#79726a;--line:#d9d1c0;--accent:#46565e;--warm:#8f7550}
+.lat{font-family:'Marcellus',serif;letter-spacing:.3em;text-transform:uppercase}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans Thai',system-ui,sans-serif;font-weight:300;line-height:1.8;transition:background .3s,color .3s}
+.serif{font-family:'Noto Serif Thai',serif}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:.9rem clamp(1rem,4vw,3rem);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .brand{font-family:'Noto Serif Thai',serif;font-weight:600;letter-spacing:.02em}
+nav ul{display:flex;gap:clamp(.8rem,3vw,2rem);list-style:none;padding:0;font-size:.92rem}
+nav li a{color:var(--mute);padding:.2rem 0;border-bottom:1px solid transparent}
+nav li a.on,nav li a:hover{color:var(--ink);border-color:var(--warm)}
+nav button{background:none;border:1px solid var(--line);color:var(--mute);font:inherit;font-size:.75rem;letter-spacing:.15em;padding:.1rem .6rem;cursor:pointer}nav button:hover{color:var(--ink);border-color:var(--warm)}
+.ennote{display:none;text-align:center;color:var(--mute);font-size:.85rem;margin-top:3rem}html[lang=en] .ennote{display:block}
+.view{display:none}.view.on{display:block;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.hero{position:relative;height:min(86vh,720px);overflow:hidden;color:#fff}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:absolute;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero small{letter-spacing:.35em;font-size:.78rem;opacity:.85}
+.hero h1{font-family:'Noto Serif Thai',serif;font-weight:200;letter-spacing:.06em;font-size:clamp(2.2rem,6.5vw,4.4rem);line-height:1.3;margin:.2rem 0 .6rem}
+.hero .sub{font-size:clamp(.75rem,2vw,.95rem);margin-bottom:1rem}
+.hero p{max-width:30rem;opacity:.92}
+.btn{display:inline-block;margin-top:1.8rem;padding:.65rem 1.7rem;border:1px solid currentColor;border-radius:0;font-size:.8rem;letter-spacing:.22em;transition:.25s}
+.btn:hover{background:rgba(255,255,255,.14)}
+.btn.dk{color:var(--accent)}.btn.dk:hover{background:var(--accent);color:var(--bg)}
+.mark{width:84px;height:44px;margin:0 auto 1.2rem;display:block;opacity:.9}
+.hero .txt{text-align:center;left:0;right:0;bottom:clamp(3.5rem,16vh,9rem)}
+.hero .txt p{margin:0 auto}
+.hero .cap{position:absolute;left:0;right:0;bottom:1rem;text-align:center;font-size:.68rem;letter-spacing:.2em;opacity:.55}
+.wrap{max-width:62rem;margin:0 auto;padding:clamp(3rem,8vw,6rem) clamp(1.2rem,5vw,2.5rem)}
+.narrow{max-width:40rem}
+.eyebrow{font-size:.75rem;letter-spacing:.3em;color:var(--warm);text-transform:uppercase}
+h2{font-family:'Noto Serif Thai',serif;font-weight:400;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.4;margin:.5rem 0 1.2rem}
+.lead{font-family:'Noto Serif Thai',serif;font-size:1.15rem;line-height:2;color:var(--ink)}
+.districts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;margin-top:2.5rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:transform .3s}
+.card:hover{transform:translateY(-3px)}
+.card .img{aspect-ratio:4/3;position:relative;overflow:hidden}
+.card .img svg{width:100%;height:100%;display:block}
+.card .b{padding:1.1rem 1.2rem 1.3rem}
+.card h3{font-family:'Noto Serif Thai',serif;font-weight:600;font-size:1.1rem}
+.card p{font-size:.9rem;color:var(--mute);margin-top:.3rem;line-height:1.7}
+.tag{position:absolute;right:.5rem;bottom:.4rem;font-size:.65rem;color:#fff;opacity:.75;letter-spacing:.1em}
+.feature{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.feature .img{aspect-ratio:4/5;border-radius:4px;overflow:hidden;position:relative}
+.feature .img svg{width:100%;height:100%;display:block}
+.wide{background:var(--paper);border-block:1px solid var(--line)}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem;margin-top:2.5rem}
+.person .img{aspect-ratio:3/4;border-radius:4px;overflow:hidden;position:relative;background:var(--line)}
+.person .img svg{width:100%;height:100%;display:block}
+.person h3{font-family:'Noto Serif Thai',serif;font-weight:600;font-size:1.3rem;margin-top:1rem}
+.person .role{font-size:.8rem;color:var(--warm);letter-spacing:.12em}
+.person p{color:var(--mute);margin-top:.4rem;font-size:.95rem}
+.chlist{list-style:none;padding:0;margin-top:2rem;border-top:1px solid var(--line)}
+.chlist li a,.chlist li.soon{display:flex;gap:1.4rem;align-items:baseline;padding:1.1rem .2rem;border-bottom:1px solid var(--line)}
+.chlist .n{font-family:'Noto Serif Thai',serif;color:var(--warm);min-width:4.5rem;font-size:.9rem}
+.chlist .t{font-family:'Noto Serif Thai',serif;font-size:1.15rem}
+.chlist .m{margin-left:auto;font-size:.8rem;color:var(--mute)}
+.chlist li a:hover{background:var(--paper)}
+.chlist li.soon{opacity:.45}
+/* reader */
+.reader{max-width:36rem;margin:0 auto;padding:clamp(2.5rem,7vw,5rem) 1.3rem 6rem}
+.reader .head{text-align:center;margin-bottom:3rem}
+.reader .head .eyebrow{display:block}
+.reader h1{font-family:'Noto Serif Thai',serif;font-weight:400;font-size:clamp(1.6rem,5vw,2.1rem);line-height:1.5;margin-top:.5rem}
+.reader .head .orn{width:2.5rem;height:1px;background:var(--warm);margin:1.6rem auto 0}
+.body p{font-family:'Noto Serif Thai',serif;font-size:var(--fs);line-height:2.05;margin-bottom:1.1em;font-weight:300}
+.body .pov{text-align:center;margin:3.2rem 0 1.8rem;font-family:'Noto Sans Thai',sans-serif;font-size:.8rem;letter-spacing:.4em;color:var(--warm)}
+.body .pov+p::first-letter{font-size:1.9em;color:var(--accent)}
+.loc{text-align:center;font-family:'Noto Serif Thai',serif;font-size:.95rem;color:var(--mute);margin:-.6rem 0 2rem;letter-spacing:.04em}
+.brk{text-align:center;color:var(--warm);margin:2.2rem 0;letter-spacing:.5em;font-size:.8rem}
+.fig{margin:2.6rem -2rem;position:relative}
+.fig svg{width:100%;display:block;border-radius:3px}
+.fig figcaption{font-size:.78rem;color:var(--mute);text-align:center;margin-top:.5rem}
+@media(max-width:640px){.fig{margin-inline:-1.3rem}.fig svg{border-radius:0}.feature{grid-template-columns:1fr}}
+.tools{position:fixed;right:1rem;bottom:1rem;display:none;gap:.3rem;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:.3rem .5rem;box-shadow:0 6px 24px rgba(0,0,0,.08);z-index:20}
+.tools.on{display:flex}
+.tools button{background:none;border:0;color:var(--ink);font:inherit;padding:.3rem .7rem;border-radius:99px;cursor:pointer;font-size:.85rem}
+.tools button:hover{background:var(--line)}
+.bar{position:fixed;top:0;left:0;height:2px;background:var(--warm);width:0;z-index:30}
+.endnav{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:4rem;padding-top:1.5rem;font-size:.9rem;color:var(--mute)}
+footer{text-align:center;padding:3rem 1rem 4rem;color:var(--mute);font-size:.8rem;letter-spacing:.1em}
+.draft{position:fixed;left:.8rem;bottom:.8rem;font-size:.7rem;color:var(--mute);background:var(--paper);border:1px solid var(--line);padding:.2rem .7rem;border-radius:99px;z-index:20}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<nav>
+  <a class="brand" href="#home">พิลา</a>
+  <ul>
+    <li><a href="#home" data-v="home" data-en="City">เมือง</a></li>
+    <li><a href="#places" data-v="places" data-en="Places">สถานที่</a></li>
+    <li><a href="#people" data-v="people" data-en="People">ผู้คน</a></li>
+    <li><a href="#chapters" data-v="chapters" data-en="Read">อ่านเรื่อง</a></li>
+  <li><button id="lang" aria-label="language">EN</button></li></ul>
+</nav>
+
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#44505b"/><stop offset=".55" stop-color="#8a959d"/><stop offset="1" stop-color="#b9c0c3"/></linearGradient>
+        <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#98a4aa"/><stop offset="1" stop-color="#37444f"/></linearGradient>
+        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1b1a17" stop-opacity=".62"/></linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#sky)"/>
+      <circle cx="1130" cy="400" r="70" fill="#dfe4e6" opacity=".7"/>
+      <!-- far hills -->
+      <path d="M0 470 Q250 400 520 450 T1050 440 T1600 430 V560 H0Z" fill="#76828c" opacity=".7"/>
+      <!-- far vertical garden towers -->
+      <g fill="#66737d" opacity=".85">
+        <rect x="760" y="300" width="46" height="190"/><rect x="812" y="340" width="38" height="150"/><rect x="858" y="270" width="52" height="220"/><rect x="918" y="360" width="40" height="130"/><rect x="1180" y="330" width="44" height="160"/>
+      </g>
+      <g fill="#53686a" opacity=".8">
+        <circle cx="772" cy="330" r="6"/><circle cx="790" cy="380" r="5"/><circle cx="870" cy="310" r="6"/><circle cx="890" cy="370" r="5"/><circle cx="830" cy="400" r="5"/><circle cx="1196" cy="370" r="5"/>
+      </g>
+      <path d="M0 500 Q300 450 640 490 T1300 480 T1600 470 V580 H0Z" fill="#4f5c68"/>
+      <!-- lake -->
+      <rect y="520" width="1600" height="200" fill="url(#lake)"/>
+      <g stroke="#fff" stroke-opacity=".28" stroke-width="2"><path d="M200 600h260M700 570h340M1100 640h300M400 680h220"/></g>
+      <!-- near slope -->
+      <path d="M0 900V690 Q400 620 800 680 T1600 640V900Z" fill="#2c3741"/>
+      <path d="M0 900V770 Q500 720 900 780 T1600 760V900Z" fill="#1b232b"/>
+      <!-- cottage -->
+      <g transform="translate(330 560)">
+        <rect x="0" y="40" width="300" height="90" fill="#11161b"/>
+        <path d="M-20 42 L150 0 L320 42Z" fill="#0c1013"/>
+        <rect x="26" y="62" width="64" height="50" fill="#f3c27a"/><rect x="104" y="62" width="64" height="50" fill="#f3c27a" opacity=".85"/><rect x="182" y="62" width="64" height="50" fill="#f3c27a" opacity=".7"/>
+        <g fill="#222a31"><rect x="14" y="40" width="8" height="92"/><rect x="96" y="40" width="8" height="92"/><rect x="174" y="40" width="8" height="92"/><rect x="252" y="40" width="8" height="92"/></g>
+      </g>
+      <!-- tree -->
+      <g transform="translate(250 520)"><rect x="52" y="60" width="9" height="140" fill="#2a251f"/><ellipse cx="56" cy="40" rx="62" ry="58" fill="#24313a"/><circle cx="36" cy="64" r="3" fill="#fff" opacity=".8"/><circle cx="82" cy="46" r="3" fill="#fff" opacity=".8"/></g>
+      <rect width="1600" height="900" fill="url(#fade)"/>
+      <filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .35 0"/></filter><rect width="1600" height="900" filter="url(#gr)" opacity=".16"/>
+    </svg>
+    <div class="txt">
+      <svg class="mark" viewBox="0 0 84 44" fill="none" stroke="#e6e1d6" stroke-width="1"><path d="M2 42h80M42 36V4M32 37L26 8M52 37L58 8M23 38L12 14M61 38L72 14M16 40L3 26M68 40L81 26"/></svg>
+      <h1>พิลานั้นที่ผมรัก</h1>
+      <div class="sub lat">The Gate Keeper</div>
+      <p data-en="A city where the sun keeps the time, and one cup of coffee is never on the menu.">เมืองที่ดูเวลาจากแดด และมีกาแฟแก้วหนึ่งที่ไม่เคยอยู่ในเมนู</p>
+      <a class="btn" href="#chapters" data-en="Begin Chapter 1">เริ่มอ่านตอนที่ 1</a>
+    </div>
+    <div class="cap" data-en="Placeholder image · Pila, five in the evening">ภาพจำลอง · พิลา ห้าโมงเย็น</div>
+  </div>
+
+  <div class="wrap narrow">
+    <span class="eyebrow" data-en="The city of Pila">เมืองพิลา</span>
+    <h2 data-en="A city in no hurry">เมืองหนึ่งที่ไม่รีบ</h2>
+    <p class="lead" data-en="A hundred thousand people live together on the slopes and along the water, and none of them ever sees a pipe, a cable or a machine. The technology runs decades ahead, yet everything the city is given to use feels as if it had always been there.">ผู้คนหนึ่งแสนอาศัยอยู่บนเนินและริมน้ำ ไม่มีใครเห็นท่อหรือสายไฟสักเส้น เทคโนโลยีที่นี่ล้ำกว่าที่อื่นหลายสิบปี แต่ทุกอย่างเรียบจนเหมือนอยู่ตรงนั้นมาตั้งแต่ต้น</p>
+    <p class="lead" style="margin-top:1.2rem" data-en="A three-wheeled droid blinks its lights at a passing driver, Indian cork blossoms fall on the bench outside a shop, and someone who has spent the whole night running from something walks into the city.">ดรอยด์สามล้อกะพริบไฟทักคนที่ผ่านมา ดอกปีบร่วงลงบนม้านั่งหน้าร้าน แล้วมีคนคนหนึ่งซึ่งเพิ่งวิ่งหนีอะไรมาทั้งคืนเดินเข้ามาในเมืองนี้</p>
+  </div>
+
+  <div class="wide"><div class="wrap">
+    <span class="eyebrow" data-en="Two districts, four quarters">สองเขต สี่ย่าน</span>
+    <h2 data-en="Walk the city first">เดินดูเมืองก่อน</h2>
+    <div class="districts" id="dgrid"></div>
+  </div></div>
+
+  <div class="wrap">
+    <div class="feature">
+      <div class="img" id="feat-img"></div>
+      <div>
+        <span class="eyebrow" data-en="Coffee shop · foot of the hill">ร้านกาแฟ · เชิงเนิน</span>
+        <h2 data-en="Tim's shop">ร้านของทิม</h2>
+        <p style="color:var(--mute)" data-en="A plain timber cottage with folding glass walls and thick wooden posts holding up the veranda. Below it lies the lake, and far beyond, the vertical-garden towers. The awning slides down on its own when the sun touches the third stone from the top.">คอตเทจไม้เรียบ ผนังกระจกพับเปิดรับลม เสาไม้หนาเรียงรับระเบียง มองลงไปเห็นทะเลสาบ และตึกสวนแนวตั้งที่ไกลออกไป ผ้าใบหน้าร้านจะเลื่อนลงมาเอง เมื่อแดดแตะหินก้อนที่สามจากข้างบน</p>
+        <a class="btn dk" href="#places" data-en="See all places">ดูสถานที่ทั้งหมด</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLACES -->
+<section class="view" id="v-places">
+  <div class="wrap">
+    <span class="eyebrow" data-en="Places">สถานที่</span>
+    <h2 data-en="A map that opens one quarter at a time">แผนที่ที่ค่อยๆ เปิดทีละย่าน</h2>
+    <p style="color:var(--mute);max-width:34rem" data-en="Pila has two main districts, the Hill and the City, each split into two quarters. This draft uses placeholder images, which can be replaced in place once the real ones are ready.">เมืองพิลาแบ่งเป็นสองเขตหลัก คือเขตเนินกับเขตเมือง และแต่ละเขตแยกเป็นสองย่าน แบบร่างนี้ใช้ภาพจำลองไปก่อน เมื่อได้ภาพจริงจะวางทับได้ในจุดเดียวกัน</p>
+    <div class="districts" id="pgrid" style="margin-top:2.5rem"></div>
+  </div>
+  <div class="wide"><div class="wrap">
+    <div class="feature">
+      <div>
+        <span class="eyebrow" data-en="Coffee shop · the Hill">ร้านกาแฟ · เขตเนิน</span>
+        <h2 data-en="Tim's shop">ร้านของทิม</h2>
+        <p data-en="Three timber steps lead up to the veranda. The central post at the counter is where everything comes to rest. The tree out front is tall enough to give shade; its flowers open at night and fall by morning.">บันไดไม้สามขั้นพาขึ้นระเบียง เสากลางที่เคาน์เตอร์เป็นจุดที่ทุกอย่างมาจบ ต้นปีบหน้าร้านสูงพอจะให้ร่ม ดอกของมันบานตอนกลางคืนและร่วงตอนเช้า</p>
+        <p style="margin-top:.8rem;color:var(--mute)" data-en="Each outer table has a payment reader set beneath the wood, and a tap of the ring settles the bill. The shop's best cup still has no price.">โต๊ะริมมีเครื่องรับเงินฝังใต้เนื้อไม้ แตะแหวนเบาๆ ก็จ่ายเสร็จ แต่แก้วที่ดีที่สุดของร้านยังคงไม่มีราคา</p>
+      </div>
+      <div class="img" id="feat-img2"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- PEOPLE -->
+<section class="view" id="v-people">
+  <div class="wrap">
+    <span class="eyebrow" data-en="People">ผู้คน</span>
+    <h2 data-en="Who lives in this city">ใครอยู่ในเมืองนี้บ้าง</h2>
+    <div class="people" id="pgrid2"></div>
+  </div>
+</section>
+
+<!-- CHAPTERS -->
+<section class="view" id="v-chapters">
+  <div class="wrap narrow">
+    <span class="eyebrow">The Gate Keeper</span>
+    <h2>พิลานั้นที่ผมรัก</h2>
+    <p style="color:var(--mute)" data-en="By Vobvap">เรื่องโดย Vobvap</p>
+    <ul class="chlist" id="chlist"></ul>
+  </div>
+</section>
+
+<!-- READER -->
+<section class="view" id="v-read">
+  <article class="reader">
+    <div class="head">
+      <span class="eyebrow" id="rd-n"></span>
+      <h1 id="rd-t"></h1>
+      <div class="orn"></div>
+    </div>
+    <div class="body" id="body"></div>
+    <p class="ennote">The chapter text is currently in Thai. An English translation is planned.</p>
+    <div class="endnav" id="endnav"></div>
+  </article>
+</section>
+
+<div class="tools" id="tools">
+  <button id="fm">ก−</button><button id="fp">ก+</button>
+  <button data-t="" data-en="Night">ค่ำ</button><button data-t="mist" data-en="Mist">หมอก</button><button data-t="paper" data-en="Paper">กระดาษ</button>
+</div>
+<div class="draft" data-en="Draft · all images are placeholders">แบบร่าง · ภาพทั้งหมดเป็นภาพจำลอง</div>
+<footer>© Vobvap · พิลานั้นที่ผมรัก (The Gate Keeper)</footer>
+
+<script>
+let CHS=[];
+const tones={
+ nern:['#7d8b96','#44525d','#a3adb3'],
+ farm:['#8a9590','#4b5a58','#a8b0ac'],
+ lake:['#7f93a0','#3f5361','#a6b4bc'],
+ sea:['#8fa0aa','#4c606c','#b4c0c7']
+};
+function scene(a,b,c,seed){ // ภาพจำลองแบบชั้นใกล้ไกล
+ return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${c}"/><path d="M0 150 Q100 110 200 140 T400 120 V300H0Z" fill="${a}" opacity=".6"/><path d="M0 190 Q120 150 240 185 T400 170 V300H0Z" fill="${b}" opacity=".85"/><path d="M0 245 Q150 215 300 240 T400 232 V300H0Z" fill="${b}"/><circle cx="${90+seed*60}" cy="70" r="26" fill="#fff" opacity=".45"/></svg><span class="tag">ภาพจำลอง</span>`;
+}
+const D=[
+ ['เนิน','เขตเนิน','บ้านและร้านค้าไล่ระดับตามเชิงเนิน ที่ที่แดดเย็นไต่ขึ้นกำแพงทีละก้อน','nern'],
+ ['เกษตรกรรม','เขตเนิน','แปลงปลูกที่เมืองกินได้จริง ติดกับย่านที่คนอาศัยอยู่','farm'],
+ ['ทะเลสาบ','เขตเมือง','น้ำนิ่ง ตึกสวนแนวตั้งสะท้อนผิวน้ำยามเย็น','lake'],
+ ['ชายทะเล','เขตเมือง','ลมเค็มและแสงสะท้อนจากอีกด้านของเมือง','sea']];
+const card=(d,i)=>`<div class="card"><div class="img">${scene(...tones[d[3]],i*.3)}</div><div class="b"><h3>${d[0]}</h3><p style="font-size:.7rem;letter-spacing:.15em;color:var(--warm)">${d[1]}</p><p>${d[2]}</p></div></div>`;
+dgrid.innerHTML=D.map(card).join('');
+pgrid.innerHTML=D.map(card).join('');
+const cottage=`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55626d"/><stop offset=".6" stop-color="#a7b0b5"/></linearGradient></defs><rect width="400" height="500" fill="url(#s2)"/><path d="M0 250 Q150 220 400 245V330H0Z" fill="#69767f"/><rect y="290" width="400" height="60" fill="#56676f"/><rect x="250" y="190" width="22" height="100" fill="#7b8991"/><rect x="278" y="170" width="26" height="120" fill="#74828b"/><path d="M0 420 Q200 360 400 400V500H0Z" fill="#26313a"/><g transform="translate(60 300)"><rect y="46" width="250" height="100" fill="#12171c"/><path d="M-14 48 L125 6 L264 48Z" fill="#0c1013"/><rect x="18" y="68" width="52" height="56" fill="#f6cf8c"/><rect x="82" y="68" width="52" height="56" fill="#f6cf8c" opacity=".9"/><rect x="146" y="68" width="52" height="56" fill="#f6cf8c" opacity=".8"/><rect x="8" y="46" width="8" height="102" fill="#222a31"/><rect x="74" y="46" width="8" height="102" fill="#222a31"/><rect x="138" y="46" width="8" height="102" fill="#222a31"/><rect x="202" y="46" width="8" height="102" fill="#222a31"/></g><ellipse cx="350" cy="330" rx="40" ry="50" fill="#222f37"/><rect x="346" y="340" width="7" height="100" fill="#12171b"/></svg><span class="tag">ภาพจำลอง</span>`;
+document.getElementById('feat-img').innerHTML=cottage;
+document.getElementById('feat-img2').innerHTML=cottage;
+const P=[
+ ['ทิม','เจ้าของร้านกาแฟ','ชงกาแฟทุกแก้วอย่างไม่รีบ และมีแก้วหนึ่งที่ไม่เคยอยู่ในเมนู',['#8a96a0','#37424c']],
+ ['นน','ลูกค้าประจำ','ตัวสูง ไหล่กว้าง ผมดำตัดสั้นข้าง มีไฝเม็ดเล็กใต้ตาซ้าย นั่งเก้าอี้ตัวขาสั้นข้างเคาน์เตอร์ทุกวัน',['#7b8a94','#2c373f']]];
+pgrid2.innerHTML=P.map(p=>`<div class="person"><div class="img"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="${p[3][0]}"/><circle cx="150" cy="150" r="52" fill="${p[3][1]}" opacity=".85"/><path d="M40 400 Q60 250 150 235 Q240 250 260 400Z" fill="${p[3][1]}"/></svg><span class="tag">ภาพจำลอง</span></div><div class="role">${p[1]}</div><h3>${p[0]}</h3><p>${p[2]}</p></div>`).join('');
+
+// routing
+const views=['home','places','people','chapters','read'];
+function route(){
+ let h=(location.hash||'#home').slice(1);
+ let v=h.startsWith('read')?'read':(views.includes(h)?h:'home');
+ views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
+ document.querySelectorAll('nav [data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='read'?'chapters':v)));
+ tools.classList.toggle('on',v==='read');
+ window.scrollTo(0,0);
+ if(v==='read')openChapter(parseInt(h.split('-')[1])||1);
+}
+addEventListener('hashchange',route);
+addEventListener('scroll',()=>{const d=document.documentElement;bar.style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100||0)+'%'});
+
+// reader prefs
+let fs=1.18;
+try{fs=parseFloat(localStorage.getItem('pila-fs'))||1.18;const t=localStorage.getItem('pila-th');if(t)document.documentElement.dataset.theme=t}catch(e){}
+const setFs=()=>{document.documentElement.style.setProperty('--fs',fs+'rem');try{localStorage.setItem('pila-fs',fs)}catch(e){}};
+setFs();
+fm.onclick=()=>{fs=Math.max(.95,fs-.08);setFs()};
+fp.onclick=()=>{fs=Math.min(1.7,fs+.08);setFs()};
+tools.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(t)document.documentElement.dataset.theme=t;else document.documentElement.removeAttribute('data-theme');try{localStorage.setItem('pila-th',t)}catch(e){}});
+
+
+const isEn=()=>document.documentElement.lang==='en';
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function renderChList(){
+ const en=isEn(),ul=document.getElementById('chlist');
+ if(!CHS.length){ul.innerHTML='<li class="soon"><span class="t">'+(en?'Loading…':'กำลังโหลด…')+'</span></li>';return}
+ ul.innerHTML=CHS.map(c=>`<li><a href="#read-${c.no}"><span class="n">${en?'Chapter':'ตอนที่'} ${c.no}</span><span class="t">${esc(c.title)}</span><span class="m">${c.draft?(en?'draft':'ร่าง'):''}</span></a></li>`).join('');
+}
+let curCh=0;
+function openChapter(n){
+ if(!CHS.length){curCh=-n;return}
+ const c=CHS.find(x=>x.no===n)||CHS[0];curCh=c.no;
+ const en=isEn();
+ document.getElementById('rd-n').textContent=(en?'Chapter ':'ตอนที่ ')+c.no;
+ document.getElementById('rd-t').textContent=c.title;
+ let html='';
+ c.b.forEach((b,i)=>{
+  if(b[0]==='pov')html+=`<div class="pov">— ${esc(b[1])} —</div>`;
+  else if(b[0]==='loc')html+=`<div class="loc">${esc(b[1])}</div>`;
+  else if(b[0]==='brk')html+='<div class="brk">◇</div>';
+  else html+=`<p>${esc(b[1])}</p>`;
+  if(c.no===1&&i===8)html+=`<figure class="fig"><svg viewBox="0 0 800 340" preserveAspectRatio="xMidYMid slice"><rect width="800" height="340" fill="#a9b2b7"/><path d="M0 170 Q200 120 400 160 T800 140V340H0Z" fill="#84929c"/><path d="M0 230 Q250 190 500 225 T800 210V340H0Z" fill="#55636e"/><path d="M0 290 Q300 260 800 285V340H0Z" fill="#2b3640"/><circle cx="560" cy="90" r="34" fill="#fff6e0" opacity=".8"/></svg><figcaption>${en?'Illustration · placeholder':'ภาพประกอบ · ภาพจำลอง'}</figcaption></figure>`;
+ });
+ document.getElementById('body').innerHTML=html;
+ const prev=CHS.find(x=>x.no===c.no-1),next=CHS.find(x=>x.no===c.no+1);
+ document.getElementById('endnav').innerHTML=`<a href="${prev?'#read-'+prev.no:'#chapters'}">${prev?(en?'← Previous':'← ตอนก่อนหน้า'):(en?'← Contents':'← สารบัญ')}</a><a href="#chapters">${en?'Contents':'สารบัญ'}</a>${next?`<a href="#read-${next.no}">${en?'Next →':'ตอนถัดไป →'}</a>`:`<span>${en?'To be continued':'โปรดติดตามตอนต่อไป'}</span>`}`;
+ window.scrollTo(0,0);
+}
+fetch('chapters.json').then(r=>r.json()).then(j=>{CHS=j;renderChList();if(curCh<0)openChapter(-curCh);else if(location.hash.startsWith('#read'))openChapter(parseInt(location.hash.split('-')[1])||1)}).catch(()=>{});
+renderChList();route();
+const DE=[['The Hill','Hill district','Houses and shops stepping down the slope, where the evening sun climbs the wall one stone at a time.'],['Farmland','Hill district','Growing fields the city actually eats from, right beside where people live.'],['The Lake','City district','Still water, with vertical-garden towers mirrored on its surface at dusk.'],['The Coast','City district','Salt wind and reflected light from the far side of the city.']];
+const PE=[['Tim','Coffee shop owner','Brews every cup unhurried, and keeps one cup that has never been on the menu.'],['Non','Regular customer','Tall and broad-shouldered, with dark hair cropped short at the sides and a small beauty mark under the left eye. Sits on the short-legged chair beside the counter every day.']];
+function renderDyn(l){
+ if(typeof renderChList==="function"){renderChList();if(document.getElementById("v-read").classList.contains("on")&&curCh>0)openChapter(curCh)}
+ const dd=l==='en'?D.map((d,i)=>[...DE[i],d[3]]).map(d=>[d[0],d[1],d[2],d[3]]):D;
+ const h=dd.map(card).join('');dgrid.innerHTML=h;pgrid.innerHTML=h;
+ const pp=P.map((p,i)=>l==='en'?[PE[i][0],PE[i][1],PE[i][2],p[3]]:p);
+ pgrid2.innerHTML=pp.map(p=>`<div class="person"><div class="img"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="${p[3][0]}"/><circle cx="150" cy="150" r="52" fill="${p[3][1]}" opacity=".85"/><path d="M40 400 Q60 250 150 235 Q240 250 260 400Z" fill="${p[3][1]}"/></svg><span class="tag">${l==='en'?'placeholder':'ภาพจำลอง'}</span></div><div class="role">${p[1]}</div><h3>${p[0]}</h3><p>${p[2]}</p></div>`).join('');
+}
+function setLang(l){
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.th===undefined)el.dataset.th=el.innerHTML;el.innerHTML=l==='en'?el.dataset.en:el.dataset.th});
+ renderDyn(l);lang.textContent=l==='en'?'TH':'EN';
+ try{localStorage.setItem('pila-lang',l)}catch(e){}
+}
+lang.onclick=()=>setLang(document.documentElement.lang==='en'?'th':'en');
+try{if(localStorage.getItem('pila-lang')==='en')setLang('en')}catch(e){}
+</script>
+</body>
+</html>
