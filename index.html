@@ -95,6 +95,12 @@ h2{font-family:'Noto Serif Thai',serif;font-weight:400;font-size:clamp(1.6rem,4v
 .endnav{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:4rem;padding-top:1.5rem;font-size:.9rem;color:var(--mute)}
 footer{text-align:center;padding:3rem 1rem 4rem;color:var(--mute);font-size:.8rem;letter-spacing:.1em}
 .draft{position:fixed;left:.8rem;bottom:.8rem;font-size:.7rem;color:var(--mute);background:var(--paper);border:1px solid var(--line);padding:.2rem .7rem;border-radius:99px;z-index:20}
+
+/* ภาษาไทยห้ามใส่ระยะห่างตัวอักษร (สระบน/วรรณยุกต์เยื้อง) */
+nav .brand,nav button,.hero h1,.hero small,.hero .cap,.btn,.eyebrow,.tag,.person .role,.body .pov,.loc,footer,.chlist .n{letter-spacing:0}
+html[lang=en] .eyebrow,html[lang=en] .btn,html[lang=en] nav button,html[lang=en] .hero .cap,html[lang=en] footer,html[lang=en] .tag{letter-spacing:.14em}
+.body .pov{font-size:1.05rem;font-weight:500;margin:3.4rem 0 1.2rem}
+.loc{font-size:1.05rem;color:var(--ink);opacity:.8;margin:-.2rem 0 2.2rem}
 </style>
 </head>
 <body>
