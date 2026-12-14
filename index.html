@@ -5,13 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>พิลานั้นที่ผมรัก — The Gate Keeper</title>
 <meta name="claude:search" content="แบบร่างเว็บอ่านนิยายส่วนตัวชื่อ พิลานั้นที่ผมรัก (The Gate Keeper) มีหน้าแรกแนะนำเมืองสมมติ หน้าสถานที่ หน้าตัวละคร และหน้าอ่านตอนที่ปรับขนาดตัวอักษรและโหมดสีได้ ดีไซน์มินิมอลโทนกระดาษอุ่น ใช้ภาพจำลองแทนภาพจริง">
+<meta property="og:type" content="website">
+<meta property="og:title" content="พิลานั้นที่ผมรัก (The Gate Keeper)">
+<meta property="og:description" content="เมืองที่ดูเวลาจากแดด และมีกาแฟแก้วหนึ่งที่ไม่เคยอยู่ในเมนู">
+<meta name="description" content="เมืองที่ดูเวลาจากแดด และมีกาแฟแก้วหนึ่งที่ไม่เคยอยู่ในเมนู">
+<!-- รูปพรีวิวเวลาแชร์ลิงก์: เมื่อมีภาพจริง ใส่ไฟล์ไว้ในโฟลเดอร์นี้แล้วเพิ่มบรรทัด <meta property="og:image" content="https://pathommatas.github.io/pila/ชื่อไฟล์.jpg"> -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+Thai:wght@200;300;400;600&family=Noto+Sans+Thai:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#1a2028;--paper:#212932;--ink:#e6e1d6;--mute:#8f9aa3;--line:#2f3944;--accent:#a9bcc8;--warm:#c9b48f;--fs:1.18rem}
-[data-theme=mist]{--bg:#e6e9ea;--paper:#eef0f0;--ink:#232a31;--mute:#68737c;--line:#cfd5d8;--accent:#3f5666;--warm:#8a7556}
-[data-theme=paper]{--bg:#ebe6db;--paper:#f2eee4;--ink:#2e2b27;--mute:#79726a;--line:#d9d1c0;--accent:#46565e;--warm:#8f7550}
+[data-theme=mist]{--bg:#e6e9ea;--paper:#eef0f0;--ink:#232a31;--mute:#5c666e;--line:#cfd5d8;--accent:#3f5666;--warm:#76624a}
+[data-theme=paper]{--bg:#ebe6db;--paper:#f2eee4;--ink:#2e2b27;--mute:#6b645c;--line:#d9d1c0;--accent:#46565e;--warm:#7a6446}
 .lat{font-family:'Marcellus',serif;letter-spacing:.3em;text-transform:uppercase}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -28,7 +33,7 @@ nav button{background:none;border:1px solid var(--line);color:var(--mute);font:i
 .view{display:none}.view.on{display:block;animation:in .5s ease}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
 .hero{position:relative;height:min(86vh,720px);overflow:hidden;color:#fff}
-.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
 .hero .txt{position:absolute;text-shadow:0 2px 24px rgba(0,0,0,.35)}
 .hero small{letter-spacing:.35em;font-size:.78rem;opacity:.85}
 .hero h1{font-family:'Noto Serif Thai',serif;font-weight:200;letter-spacing:.06em;font-size:clamp(2.2rem,6.5vw,4.4rem);line-height:1.3;margin:.2rem 0 .6rem}
@@ -101,6 +106,58 @@ nav .brand,nav button,.hero h1,.hero small,.hero .cap,.btn,.eyebrow,.tag,.person
 html[lang=en] .eyebrow,html[lang=en] .btn,html[lang=en] nav button,html[lang=en] .hero .cap,html[lang=en] footer,html[lang=en] .tag{letter-spacing:.14em}
 .body .pov{font-size:1.05rem;font-weight:500;margin:3.4rem 0 1.2rem}
 .loc{font-size:1.05rem;color:var(--ink);opacity:.8;margin:-.2rem 0 2.2rem}
+
+/* ปรับให้อ่านต่อง่าย 15 ธ.ค. */
+nav{transition:transform .3s}
+body.reading.scroll-down nav{transform:translateY(-100%)}
+.tools{transition:transform .3s,opacity .3s}
+body.reading.scroll-down .tools{transform:translateY(160%);opacity:0;pointer-events:none}
+body.reading .draft{display:none}
+.tools button{min-width:2.6rem;min-height:2.6rem}
+/* ภาพประกอบตอน: ใส่ไฟล์ไว้ในโฟลเดอร์ img ชื่อ ep8.jpg (ภาพปก) และ ep8-2.jpg (ภาพกลางตอน) */
+.fig img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover;border-radius:3px;background:var(--line)}
+.fig.cover{margin:0 -2rem 2.6rem}
+.fig.pic{animation:figin .6s ease}
+@keyframes figin{from{opacity:0}to{opacity:1}}
+@media(max-width:640px){.fig img{border-radius:0}.fig.cover{margin-inline:-1.3rem}}
+/* ปุ่มตอนก่อน / สารบัญ / ตอนถัดไป ระหว่างอ่าน */
+.chnav{position:fixed;left:1rem;bottom:1rem;display:none;gap:.2rem;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:.3rem .4rem;box-shadow:0 6px 24px rgba(0,0,0,.08);z-index:20;transition:transform .3s,opacity .3s}
+.chnav.on{display:flex}
+.chnav a{color:var(--ink);text-decoration:none;font-size:.85rem;padding:.3rem .8rem;border-radius:99px;min-height:2.6rem;display:flex;align-items:center;white-space:nowrap}
+.chnav a:hover{background:var(--line)}
+.chnav a.off{display:none}
+body.reading.scroll-down .chnav{transform:translateY(160%);opacity:0;pointer-events:none}
+@media(max-width:640px){.chnav{left:.75rem}.tools{right:.75rem;bottom:4.4rem}}
+.hero .resume{display:inline-block;margin-top:1rem;font-size:.9rem;color:#fff;opacity:.9;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:.1rem}
+.hero .resume:hover{opacity:1}
+.hero .resume[hidden]{display:none}
+.btn{min-height:2.75rem}
+.resumecard{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.6rem;padding:1rem 1.2rem;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.resumecard small{display:block;color:var(--mute);font-size:.8rem}
+.resumecard b{font-family:'Noto Serif Thai',serif;font-weight:400;font-size:1.1rem}
+.resumecard .go{color:var(--warm);font-size:1.4rem}
+.chlist .meta{display:flex;flex-direction:column;flex:1;min-width:0}
+.chlist .blurb{font-size:.9rem;color:var(--mute);margin-top:.2rem}
+.chlist .m{white-space:nowrap}
+.chlist li.last a{background:var(--paper)}
+.chlist .here{font-size:.72rem;color:var(--bg);background:var(--warm);border-radius:99px;padding:.05rem .55rem;margin-left:.5rem;vertical-align:middle}
+.rtime{display:block;margin-top:.8rem;font-size:.85rem;color:var(--mute)}
+.nextcard{display:block;margin-top:4rem;padding:1.6rem 1.5rem;background:var(--paper);border:1px solid var(--warm);border-radius:8px;text-align:center;transition:background .25s}
+.nextcard:hover{background:var(--line)}
+.nextcard small{display:block;color:var(--warm);font-size:.85rem}
+.nextcard b{display:block;font-family:'Noto Serif Thai',serif;font-weight:400;font-size:clamp(1.4rem,5vw,1.8rem);line-height:1.5;margin-top:.3rem}
+.nextcard .blurb{display:block;color:var(--mute);font-size:.95rem;margin-top:.4rem}
+.nextcard .go{display:inline-block;margin-top:1rem;font-size:.9rem;color:var(--ink);border-bottom:1px solid var(--warm)}
+.endnav{margin-top:1.5rem}
+.endnav a{padding:.6rem 0}
+.endmsg{margin-top:4rem;text-align:center;color:var(--mute)}
+@media(max-width:640px){
+ .people{gap:1.6rem}
+ .person{display:grid;grid-template-columns:38% 1fr;gap:1rem;align-items:start}
+ .person h3{margin-top:0}
+ .person .role{grid-column:2}
+ .person .img{grid-row:1 / span 3}
+}
 </style>
 </head>
 <body>
@@ -159,11 +216,18 @@ html[lang=en] .eyebrow,html[lang=en] .btn,html[lang=en] nav button,html[lang=en]
       <h1>พิลานั้นที่ผมรัก</h1>
       <div class="sub lat">The Gate Keeper</div>
       <p data-en="A city where the sun keeps the time, and one cup of coffee is never on the menu.">เมืองที่ดูเวลาจากแดด และมีกาแฟแก้วหนึ่งที่ไม่เคยอยู่ในเมนู</p>
-      <a class="btn" href="#chapters" data-en="Begin Chapter 1">เริ่มอ่านตอนที่ 1</a>
+      <a class="btn" href="#read-1" data-en="Begin Chapter 1">เริ่มอ่านตอนที่ 1</a><br>
+      <a class="resume" id="hero-resume" href="#chapters" hidden></a>
     </div>
     <div class="cap" data-en="Placeholder image · Pila, five in the evening">ภาพจำลอง · พิลา ห้าโมงเย็น</div>
   </div>
 
+  <!-- เรื่องย่อ: เมื่อเขียนแล้ว ใส่ไว้ตรงนี้ เช่น
+  <div class="wrap narrow" style="padding-bottom:0">
+    <span class="eyebrow">เรื่องย่อ</span>
+    <p class="lead">(เรื่องย่อ 2–3 บรรทัด)</p>
+  </div>
+  -->
   <div class="wrap narrow">
     <span class="eyebrow" data-en="The city of Pila">เมืองพิลา</span>
     <h2 data-en="A city in no hurry">เมืองหนึ่งที่ไม่รีบ</h2>
@@ -226,6 +290,7 @@ html[lang=en] .eyebrow,html[lang=en] .btn,html[lang=en] nav button,html[lang=en]
     <span class="eyebrow">The Gate Keeper</span>
     <h2>พิลานั้นที่ผมรัก</h2>
     <p style="color:var(--mute)" data-en="By Vobvap">เรื่องโดย Vobvap</p>
+    <a class="resumecard" id="ch-resume" href="#chapters" hidden></a>
     <ul class="chlist" id="chlist"></ul>
   </div>
 </section>
@@ -236,6 +301,7 @@ html[lang=en] .eyebrow,html[lang=en] .btn,html[lang=en] nav button,html[lang=en]
     <div class="head">
       <span class="eyebrow" id="rd-n"></span>
       <h1 id="rd-t"></h1>
+      <span class="rtime" id="rd-time"></span>
       <div class="orn"></div>
     </div>
     <div class="body" id="body"></div>
@@ -244,6 +310,7 @@ html[lang=en] .eyebrow,html[lang=en] .btn,html[lang=en] nav button,html[lang=en]
   </article>
 </section>
 
+<div class="chnav" id="chnav"></div>
 <div class="tools" id="tools">
   <button id="fm">ก−</button><button id="fp">ก+</button>
   <button data-t="" data-en="Night">ค่ำ</button><button data-t="mist" data-en="Mist">หมอก</button><button data-t="paper" data-en="Paper">กระดาษ</button>
@@ -285,12 +352,17 @@ function route(){
  let v=h.startsWith('read')?'read':(views.includes(h)?h:'home');
  views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('nav [data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='read'?'chapters':v)));
- tools.classList.toggle('on',v==='read');
+ tools.classList.toggle('on',v==='read');document.getElementById('chnav').classList.toggle('on',v==='read');
+ document.body.classList.toggle('reading',v==='read');document.body.classList.remove('scroll-down');
  window.scrollTo(0,0);
  if(v==='read')openChapter(parseInt(h.split('-')[1])||1);
 }
 addEventListener('hashchange',route);
-addEventListener('scroll',()=>{const d=document.documentElement;bar.style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100||0)+'%'});
+let lastY=0;
+addEventListener('scroll',()=>{const d=document.documentElement,y=d.scrollTop;bar.style.width=(y/(d.scrollHeight-d.clientHeight)*100||0)+'%';
+ const nearEnd=y+d.clientHeight>d.scrollHeight-80;
+ if(Math.abs(y-lastY)>8){document.body.classList.toggle('scroll-down',y>lastY&&y>120&&!nearEnd);lastY=y}},{passive:true});
+document.getElementById('body').addEventListener('click',()=>document.body.classList.remove('scroll-down'));
 
 // reader prefs
 let fs=1.18;
@@ -303,34 +375,73 @@ tools.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t
 
 
 const isEn=()=>document.documentElement.lang==='en';
+// เวลาอ่านโดยประมาณ คิดจากจำนวนตัวอักษร ราว 900 ตัวต่อนาที
+const mins=c=>{const n=c.b.reduce((t,b)=>t+(b[1]?b[1].length:0),0);const m=Math.max(1,Math.round(n/900));return m<10?m:Math.round(m/5)*5};
+const minTxt=c=>isEn()?`about ${mins(c)} min`:`ราว ${mins(c)} นาที`;
+const getLast=()=>{try{return parseInt(localStorage.getItem('pila-last'))||0}catch(e){return 0}};
+function renderResume(){
+ const en=isEn(),n=getLast(),c=CHS.find(x=>x.no===n);
+ const h=document.getElementById('hero-resume'),k=document.getElementById('ch-resume');
+ if(!c){h.hidden=true;k.hidden=true;return}
+ const lab=(en?'Chapter ':'ตอนที่ ')+c.no+' · '+esc(c.title);
+ h.href=k.href='#read-'+c.no;
+ h.innerHTML=(en?'Continue: ':'อ่านต่อ ')+lab;h.hidden=false;
+ k.innerHTML=`<span><small>${en?'Continue where you left off':'อ่านต่อจากที่ค้างไว้'}</small><b>${lab}</b></span><span class="go">→</span>`;k.hidden=false;
+}
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function renderChList(){
  const en=isEn(),ul=document.getElementById('chlist');
  if(!CHS.length){ul.innerHTML='<li class="soon"><span class="t">'+(en?'Loading…':'กำลังโหลด…')+'</span></li>';return}
- ul.innerHTML=CHS.map(c=>`<li><a href="#read-${c.no}"><span class="n">${en?'Chapter':'ตอนที่'} ${c.no}</span><span class="t">${esc(c.title)}</span><span class="m">${c.draft?(en?'draft':'ร่าง'):''}</span></a></li>`).join('');
+ const last=getLast();
+ ul.innerHTML=CHS.map(c=>`<li${c.no===last?' class="last"':''}><a href="#read-${c.no}"><span class="n">${en?'Chapter':'ตอนที่'} ${c.no}</span><span class="meta"><span class="t">${esc(c.title)}${c.no===last?`<span class="here">${en?'you are here':'ค้างไว้ตรงนี้'}</span>`:''}</span>${c.blurb?`<span class="blurb">${esc(c.blurb)}</span>`:''}</span><span class="m">${c.draft?(en?'draft · ':'ร่าง · '):''}${minTxt(c)}</span></a></li>`).join('');
+ renderResume();
 }
 let curCh=0;
+// ภาพประกอบ: ลองหาไฟล์ img/epN.jpg (หรือ .webp .png) ถ้าไม่มีไฟล์ก็ไม่แสดงอะไร
+const IMGX=['jpg','webp','png'];
+function probeImg(base,ok,k=0){if(k>=IMGX.length)return;const im=new Image();im.onload=()=>ok(im.src);im.onerror=()=>probeImg(base,ok,k+1);im.src=base+'.'+IMGX[k]}
+function addImgs(c){
+ const tok=c.no;
+ document.querySelectorAll('#body .figslot').forEach(s=>{
+  const two=s.dataset.n==='2',cap=two?c.cap2:c.cap;
+  const go=()=>probeImg('img/ep'+c.no+(two?'-2':''),src=>{
+   if(curCh!==tok||!s.isConnected)return;
+   const f=document.createElement('figure');f.className='fig pic'+(two?'':' cover');
+   const im=document.createElement('img');im.src=src;im.decoding='async';im.alt=cap||((isEn()?'Illustration, chapter ':'ภาพประกอบตอนที่ ')+c.no);f.appendChild(im);
+   if(cap){const fc=document.createElement('figcaption');fc.textContent=cap;f.appendChild(fc)}
+   s.replaceWith(f)});
+  if(!two||!('IntersectionObserver' in window))go();
+  else{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{rootMargin:'1500px 0px'});io.observe(s)}
+ });
+}
 function openChapter(n){
  if(!CHS.length){curCh=-n;return}
  const c=CHS.find(x=>x.no===n)||CHS[0];curCh=c.no;
  const en=isEn();
  document.getElementById('rd-n').textContent=(en?'Chapter ':'ตอนที่ ')+c.no;
  document.getElementById('rd-t').textContent=c.title;
- let html='';
+ document.getElementById('rd-time').textContent=minTxt(c);
+ try{localStorage.setItem('pila-last',c.no)}catch(e){}
+ let html='<div class="figslot" data-n="1"></div>';
+ const tot=c.b.reduce((t,b)=>t+(b[1]?b[1].length:0),0)||1;let cum=0,mid=-1,best=1,pmid=-1;
+ c.b.forEach((b,i)=>{cum+=b[1]?b[1].length:0;const r=cum/tot;if(b[0]==='brk'&&r>.25&&r<.75&&Math.abs(r-.5)<best){best=Math.abs(r-.5);mid=i}if(pmid<0&&r>=.5&&b[0]==='p')pmid=i});
+ if(mid<0)mid=pmid;if(Number.isInteger(c.at2))mid=c.at2;
  c.b.forEach((b,i)=>{
   if(b[0]==='pov')html+=`<div class="pov">— ${esc(b[1])} —</div>`;
   else if(b[0]==='loc')html+=`<div class="loc">${esc(b[1])}</div>`;
   else if(b[0]==='brk')html+='<div class="brk">◇</div>';
   else html+=`<p>${esc(b[1])}</p>`;
-  if(c.no===1&&i===8)html+=`<figure class="fig"><svg viewBox="0 0 800 340" preserveAspectRatio="xMidYMid slice"><rect width="800" height="340" fill="#a9b2b7"/><path d="M0 170 Q200 120 400 160 T800 140V340H0Z" fill="#84929c"/><path d="M0 230 Q250 190 500 225 T800 210V340H0Z" fill="#55636e"/><path d="M0 290 Q300 260 800 285V340H0Z" fill="#2b3640"/><circle cx="560" cy="90" r="34" fill="#fff6e0" opacity=".8"/></svg><figcaption>${en?'Illustration · placeholder':'ภาพประกอบ · ภาพจำลอง'}</figcaption></figure>`;
+  if(i===mid)html+='<div class="figslot" data-n="2"></div>';
  });
- document.getElementById('body').innerHTML=html;
+ document.getElementById('body').innerHTML=html;addImgs(c);
  const prev=CHS.find(x=>x.no===c.no-1),next=CHS.find(x=>x.no===c.no+1);
- document.getElementById('endnav').innerHTML=`<a href="${prev?'#read-'+prev.no:'#chapters'}">${prev?(en?'← Previous':'← ตอนก่อนหน้า'):(en?'← Contents':'← สารบัญ')}</a><a href="#chapters">${en?'Contents':'สารบัญ'}</a>${next?`<a href="#read-${next.no}">${en?'Next →':'ตอนถัดไป →'}</a>`:`<span>${en?'To be continued':'โปรดติดตามตอนต่อไป'}</span>`}`;
+ document.getElementById('chnav').innerHTML=`<a href="#read-${prev?prev.no:1}" class="${prev?'':'off'}">‹ ${en?'Prev':'ตอนก่อน'}</a><a href="#chapters">${en?'Contents':'สารบัญ'}</a><a href="#read-${next?next.no:1}" class="${next?'':'off'}">${en?'Next':'ตอนถัดไป'} ›</a>`;
+ const card=next?`<a class="nextcard" href="#read-${next.no}"><small>${en?'Next · Chapter ':'อ่านต่อ ตอนที่ '}${next.no}</small><b>${esc(next.title)}</b>${next.blurb?`<span class="blurb">${esc(next.blurb)}</span>`:''}<span class="go">${en?'Read on':'อ่านตอนถัดไป'} · ${minTxt(next)}</span></a>`:`<p class="endmsg">${en?'To be continued':'โปรดติดตามตอนต่อไป'}</p>`;
+ document.getElementById('endnav').outerHTML=`<div id="endnav">${card}<div class="endnav"><a href="${prev?'#read-'+prev.no:'#chapters'}">${prev?(en?'← Previous':'← ตอนก่อนหน้า'):(en?'← Contents':'← สารบัญ')}</a><a href="#chapters">${en?'Contents':'สารบัญ'}</a><a href="#home">${en?'Home':'หน้าแรก'}</a></div></div>`;
  window.scrollTo(0,0);
 }
 fetch('chapters.json').then(r=>r.json()).then(j=>{CHS=j;renderChList();if(curCh<0)openChapter(-curCh);else if(location.hash.startsWith('#read'))openChapter(parseInt(location.hash.split('-')[1])||1)}).catch(()=>{});
-renderChList();route();
+renderChList();route();renderResume();
 const DE=[['The Hill','Hill district','Houses and shops stepping down the slope, where the evening sun climbs the wall one stone at a time.'],['Farmland','Hill district','Growing fields the city actually eats from, right beside where people live.'],['The Lake','City district','Still water, with vertical-garden towers mirrored on its surface at dusk.'],['The Coast','City district','Salt wind and reflected light from the far side of the city.']];
 const PE=[['Tim','Coffee shop owner','Brews every cup unhurried, and keeps one cup that has never been on the menu.'],['Non','Regular customer','Tall and broad-shouldered, with dark hair cropped short at the sides and a small beauty mark under the left eye. Sits on the short-legged chair beside the counter every day.']];
 function renderDyn(l){
