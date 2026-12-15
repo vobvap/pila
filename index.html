@@ -14,7 +14,7 @@
 <!-- รูปพรีวิวเวลาแชร์ลิงก์: เมื่อมีภาพจริง ใส่ไฟล์ไว้ในโฟลเดอร์นี้แล้วเพิ่มบรรทัด <meta property="og:image" content="https://pathommatas.github.io/pila/ชื่อไฟล์.jpg"> -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+Thai:wght@200;300;400;600&family=Noto+Sans+Thai:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+Thai:wght@200;300;400;600&family=Noto+Sans+Thai:wght@300;400;500&family=Sarabun:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#1a2028;--paper:#212932;--ink:#e6e1d6;--mute:#8f9aa3;--line:#2f3944;--accent:#a9bcc8;--warm:#c9b48f;--fs:1.18rem}
 [data-theme=mist]{--bg:#e6e9ea;--paper:#eef0f0;--ink:#232a31;--mute:#5c666e;--line:#cfd5d8;--accent:#3f5666;--warm:#76624a}
@@ -244,6 +244,23 @@ body.over-hero nav .brand,body.over-hero nav li a,body.over-hero nav button{colo
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast a{display:block;background:var(--paper);border:1px solid var(--warm);border-radius:8px;padding:.7rem 1.3rem;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.25);font-family:'Noto Serif Thai',serif}
 .toast small{display:block;font-family:'Noto Sans Thai',sans-serif;font-size:.75rem;color:var(--warm)}
+
+/* อ่านสบายตา (ฟีดแบ็กผู้อ่าน 15 ธ.ค.) */
+.body{text-align:left}
+.body .brk{margin:3.6rem 0;opacity:.8}
+.loc{margin-bottom:2.6rem}
+[data-theme=paper]{--bg:#f3ede1;--paper:#faf6ec;--ink:#3a332c;--mute:#776d61;--line:#ddd3c1}
+.reader{max-width:35rem}
+.body p{font-family:'Sarabun','Noto Sans Thai',sans-serif;font-weight:400;font-size:var(--fs);line-height:1.95;margin-bottom:1.4em;letter-spacing:0;color:var(--ink)}
+html:not([data-theme]) body.reading{background:#1e2329}
+html:not([data-theme]) .body p{color:#d6cdbd}
+.body .pov+p::first-letter{font-size:1em;color:inherit}
+@media(max-width:640px){.reader{padding-left:1.4rem;padding-right:1.4rem}.body p{line-height:1.9;margin-bottom:1.3em}}
+.tools{padding:.35rem .6rem;gap:.15rem;align-items:center}
+.tools button{font-size:.95rem;color:var(--ink)}
+.tools #fm{font-size:.85rem}.tools #fp{font-size:1.2rem}
+.tools .sep{width:1px;align-self:stretch;margin:.4rem .2rem;background:var(--line)}
+.tools button.cur{background:var(--line);font-weight:500}
 </style>
 </head>
 <body>
@@ -385,8 +402,8 @@ body.over-hero nav .brand,body.over-hero nav li a,body.over-hero nav button{colo
 
 <div class="chnav" id="chnav"></div>
 <div class="tools" id="tools">
-  <button id="fm">ก−</button><button id="fp">ก+</button>
-  <button data-t="" data-en="Night">ค่ำ</button><button data-t="mist" data-en="Mist">หมอก</button><button data-t="paper" data-en="Paper">กระดาษ</button>
+  <button id="fm" aria-label="ตัวอักษรเล็กลง">ก−</button><button id="fp" aria-label="ตัวอักษรใหญ่ขึ้น">ก+</button><span class="sep"></span>
+  <button data-t="" data-en="Night">กลางคืน</button><button data-t="mist" data-en="Mist">หมอก</button><button data-t="paper" data-en="Paper">กระดาษ</button>
 </div>
 <div class="draft" data-en="Draft · all images are placeholders">แบบร่าง · ภาพทั้งหมดเป็นภาพจำลอง</div>
 <footer><img class="logo-foot" src="img/logo.webp" alt="" width="640" height="633" loading="lazy">© Vobvap · พิลานั้นที่ผมรัก (The Gate Keeper)</footer>
@@ -452,7 +469,7 @@ function route(){
  views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('nav [data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='read'?'chapters':v)));
  tools.classList.toggle('on',v==='read');document.getElementById('chnav').classList.toggle('on',v==='read');
- document.body.classList.toggle('reading',v==='read');document.body.classList.remove('scroll-down');
+ document.body.classList.toggle('reading',v==='read');if(typeof applyTheme==='function')applyTheme(v==='read');document.body.classList.remove('scroll-down');
  window.scrollTo(0,0);
  if(v==='read')openChapter(parseInt(h.split('-')[1])||1);
 }
@@ -465,12 +482,14 @@ document.getElementById('body').addEventListener('click',()=>document.body.class
 
 // reader prefs
 let fs=1.18;
-try{fs=parseFloat(localStorage.getItem('pila-fs'))||1.18;const t=localStorage.getItem('pila-th');if(t)document.documentElement.dataset.theme=t}catch(e){}
+try{fs=parseFloat(localStorage.getItem('pila-fs'))||(innerWidth<640?1.22:1.18)}catch(e){}
+function readTheme(){let t=null;try{t=localStorage.getItem('pila-th')}catch(e){}return t===null?'paper':t}
+function applyTheme(on){const t=on?readTheme():'';if(t)document.documentElement.dataset.theme=t;else document.documentElement.removeAttribute('data-theme');tools.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('cur',on&&b.dataset.t===t))}
 const setFs=()=>{document.documentElement.style.setProperty('--fs',fs+'rem');try{localStorage.setItem('pila-fs',fs)}catch(e){}};
 setFs();
-fm.onclick=()=>{fs=Math.max(.95,fs-.08);setFs()};
+fm.onclick=()=>{fs=Math.max(1,fs-.08);setFs()};
 fp.onclick=()=>{fs=Math.min(1.7,fs+.08);setFs()};
-tools.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(t)document.documentElement.dataset.theme=t;else document.documentElement.removeAttribute('data-theme');try{localStorage.setItem('pila-th',t)}catch(e){}});
+tools.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('pila-th',b.dataset.t)}catch(e){}applyTheme(true)});
 
 
 const isEn=()=>document.documentElement.lang==='en';
