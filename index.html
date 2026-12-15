@@ -552,7 +552,7 @@ function openChapter(n){
  c.b.forEach((b,i)=>{
   if(b[0]==='pov')html+=`<div class="pov">— ${esc(b[1])} —</div>`;
   else if(b[0]==='loc')html+=`<div class="loc">${esc(b[1])}</div>`;
-  else if(b[0]==='brk')html+='<div class="brk">◇</div>';
+  else if(b[0]==='brk')html+='<div class="brk">◇◇◇</div>';
   else html+=`<p>${esc(b[1])}</p>`;
   if(i===mid)html+='<div class="figslot" data-n="2"></div>';
  });
