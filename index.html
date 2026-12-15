@@ -158,6 +158,69 @@ body.reading.scroll-down .chnav{transform:translateY(160%);opacity:0;pointer-eve
  .person .role{grid-column:2}
  .person .img{grid-row:1 / span 3}
 }
+
+/* ทรงแบบ Aman 15 ธ.ค.: ภาพเต็มจอ ตัวอักษรน้อย ที่ว่างเยอะ ค่อยๆ เผย */
+nav{position:fixed;left:0;right:0;top:0;transition:background .5s,border-color .5s,transform .3s}
+.view:not(#v-home){padding-top:3.6rem}
+body.over-hero nav{background:transparent;border-color:transparent;backdrop-filter:none}
+body.over-hero nav .brand,body.over-hero nav li a,body.over-hero nav button{color:#f1ede4;border-color:rgba(255,255,255,.35)}
+.ph{position:relative;overflow:hidden;background:#3a4550}
+.ph>svg,.ph>img.real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph>img.real{filter:saturate(.55) contrast(1.03) brightness(.96);animation:fadein 1.2s ease}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,32,40,.05) 40%,rgba(26,32,40,.55));pointer-events:none}
+.ph .tag{z-index:2}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;color:#f1ede4}
+.hero .hero-ph{position:absolute;inset:0;animation:kb 28s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.hero-in{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;z-index:2;text-shadow:0 2px 30px rgba(0,0,0,.3);animation:rise 1.8s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(-44%)}to{opacity:1;transform:translateY(-50%)}}
+.hero-in h1{font-family:'Noto Serif Thai',serif;font-weight:200;font-size:clamp(2.4rem,7vw,5rem);line-height:1.3;margin:.2rem 0 .8rem}
+.hero-in .sub{font-size:clamp(.72rem,1.8vw,.9rem);opacity:.9}
+.hero .cap{z-index:2}
+.cue{position:absolute;left:50%;bottom:2.6rem;transform:translateX(-50%);z-index:2;background:none;border:0;color:#f1ede4;font:inherit;font-size:.78rem;opacity:.8;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.cue i{display:block;width:1px;height:42px;background:linear-gradient(#f1ede4,transparent);animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.intro,.pagehead{max-width:44rem;margin:0 auto;padding:clamp(6rem,16vh,11rem) 1.5rem;text-align:center}
+.pagehead{padding-bottom:clamp(3rem,8vh,6rem)}
+.intro .big{font-family:'Noto Serif Thai',serif;font-weight:300;font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.6;margin:1.2rem 0 1.6rem}
+.intro .lead,.pagehead .lead{color:var(--mute);font-size:1.05rem}
+.intro h2,.pagehead h2,.story h2,.panel h2,.split h2{font-weight:300}
+.panel{position:relative;height:92vh;height:92svh;min-height:480px;overflow:hidden;color:#f1ede4}
+.panel .ph{position:absolute;inset:0;transform:scale(1.12);transition:transform 2.8s cubic-bezier(.2,.7,.2,1)}
+.panel.in .ph{transform:scale(1)}
+.panel .ov{position:absolute;left:clamp(1.5rem,7vw,6rem);bottom:clamp(3rem,10vh,6rem);max-width:28rem;z-index:2;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.panel.right .ov{left:auto;right:clamp(1.5rem,7vw,6rem);text-align:right}
+.panel .ov p{opacity:.88}
+.panel .eyebrow{color:#e3d3b4}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.6rem,1.4vw,1.2rem);padding:0 clamp(1rem,4vw,3rem) clamp(6rem,14vh,9rem)}
+.st-item{display:block}
+.st-item .ph{aspect-ratio:3/4;transform:scale(1.04);transition:transform 1.6s ease}
+.st-item.in .ph{transform:none}
+.st-item:hover .ph>*{transform:scale(1.04);transition:transform 1.2s ease}
+.st-g{display:block;margin-top:1rem;font-size:.75rem;color:var(--warm)}
+.st-n{display:block;font-family:'Noto Serif Thai',serif;font-size:1.2rem;font-weight:300}
+.st-item:nth-child(2){transition-delay:.12s}.st-item:nth-child(3){transition-delay:.24s}.st-item:nth-child(4){transition-delay:.36s}
+@media(max-width:760px){.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.st-item{flex:0 0 72%;min-width:0;scroll-snap-align:start}}
+.split{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;min-height:88vh}
+.split.rev{grid-template-columns:1fr 1.35fr}
+.split.rev .sp-img{order:2}
+.sp-img{height:88vh;min-height:420px;overflow:hidden}
+.sp-img .ph{height:100%;transform:scale(1.1);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
+.split.in .sp-img .ph{transform:none}
+.sp-txt{padding:clamp(2.5rem,6vw,6rem);max-width:34rem}
+.sp-txt p{color:var(--mute);margin-top:.8rem}
+@media(max-width:760px){.split,.split.rev{grid-template-columns:1fr;min-height:0}.split.rev .sp-img{order:0}.sp-img{height:62vh}.sp-txt{padding:2.5rem 1.5rem 4rem}}
+.story{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 1.5rem;background:#141a20;color:#e6e1d6}
+.story>div{max-width:36rem}
+.story .mark{margin-bottom:2rem}
+.story .lead{color:#9aa4ac;margin-top:1rem}
+.story .count{margin-top:2.2rem;font-size:.8rem;color:#8f9aa3}
+.story .resume{display:inline-block;margin-top:1.2rem;font-size:.9rem;color:#e6e1d6;opacity:.85;border-bottom:1px solid rgba(255,255,255,.4)}
+.story .resume[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.hero .hero-ph,.hero-in,.cue i{animation:none}.rv,.panel .ph,.sp-img .ph,.st-item .ph{transition:none;transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -174,8 +237,8 @@ body.reading.scroll-down .chnav{transform:translateY(160%);opacity:0;pointer-eve
 
 <!-- HOME -->
 <section class="view" id="v-home">
-  <div class="hero">
-    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <header class="hero">
+    <div class="ph hero-ph" data-img="img/hero"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#44505b"/><stop offset=".55" stop-color="#8a959d"/><stop offset="1" stop-color="#b9c0c3"/></linearGradient>
         <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#98a4aa"/><stop offset="1" stop-color="#37444f"/></linearGradient>
@@ -210,78 +273,64 @@ body.reading.scroll-down .chnav{transform:translateY(160%);opacity:0;pointer-eve
       <g transform="translate(250 520)"><rect x="52" y="60" width="9" height="140" fill="#2a251f"/><ellipse cx="56" cy="40" rx="62" ry="58" fill="#24313a"/><circle cx="36" cy="64" r="3" fill="#fff" opacity=".8"/><circle cx="82" cy="46" r="3" fill="#fff" opacity=".8"/></g>
       <rect width="1600" height="900" fill="url(#fade)"/>
       <filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .35 0"/></filter><rect width="1600" height="900" filter="url(#gr)" opacity=".16"/>
-    </svg>
-    <div class="txt">
+    </svg></div>
+    <div class="hero-in">
       <svg class="mark" viewBox="0 0 84 44" fill="none" stroke="#e6e1d6" stroke-width="1"><path d="M2 42h80M42 36V4M32 37L26 8M52 37L58 8M23 38L12 14M61 38L72 14M16 40L3 26M68 40L81 26"/></svg>
       <h1>พิลานั้นที่ผมรัก</h1>
       <div class="sub lat">The Gate Keeper</div>
-      <p data-en="A city where the sun keeps the time, and one cup of coffee is never on the menu.">เมืองที่ดูเวลาจากแดด และมีกาแฟแก้วหนึ่งที่ไม่เคยอยู่ในเมนู</p>
-      <a class="btn" href="#read-1" data-en="Begin Chapter 1">เริ่มอ่านตอนที่ 1</a><br>
-      <a class="resume" id="hero-resume" href="#chapters" hidden></a>
     </div>
+    <button class="cue" id="cue" aria-label="scroll"><span data-en="Scroll">เลื่อนลง</span><i></i></button>
     <div class="cap" data-en="Placeholder image · Pila, five in the evening">ภาพจำลอง · พิลา ห้าโมงเย็น</div>
-  </div>
+  </header>
 
-  <!-- เรื่องย่อ: เมื่อเขียนแล้ว ใส่ไว้ตรงนี้ เช่น
-  <div class="wrap narrow" style="padding-bottom:0">
-    <span class="eyebrow">เรื่องย่อ</span>
-    <p class="lead">(เรื่องย่อ 2–3 บรรทัด)</p>
-  </div>
-  -->
-  <div class="wrap narrow">
+  <section class="intro rv">
     <span class="eyebrow" data-en="The city of Pila">เมืองพิลา</span>
-    <h2 data-en="A city in no hurry">เมืองหนึ่งที่ไม่รีบ</h2>
-    <p class="lead" data-en="A hundred thousand people live together on the slopes and along the water, and none of them ever sees a pipe, a cable or a machine. The technology runs decades ahead, yet everything the city is given to use feels as if it had always been there.">ผู้คนหนึ่งแสนอาศัยอยู่บนเนินและริมน้ำ ไม่มีใครเห็นท่อหรือสายไฟสักเส้น เทคโนโลยีที่นี่ล้ำกว่าที่อื่นหลายสิบปี แต่ทุกอย่างเรียบจนเหมือนอยู่ตรงนั้นมาตั้งแต่ต้น</p>
-    <p class="lead" style="margin-top:1.2rem" data-en="A three-wheeled droid blinks its lights at a passing driver, Indian cork blossoms fall on the bench outside a shop, and someone who has spent the whole night running from something walks into the city.">ดรอยด์สามล้อกะพริบไฟทักคนที่ผ่านมา ดอกปีบร่วงลงบนม้านั่งหน้าร้าน แล้วมีคนคนหนึ่งซึ่งเพิ่งวิ่งหนีอะไรมาทั้งคืนเดินเข้ามาในเมืองนี้</p>
-  </div>
+    <p class="big" data-en="A city where the sun keeps the time, and one cup of coffee is never on the menu.">เมืองที่ดูเวลาจากแดด และมีกาแฟแก้วหนึ่งที่ไม่เคยอยู่ในเมนู</p>
+    <p class="lead" data-en="A hundred thousand people live together on the slopes and along the water, and none of them ever sees a pipe or a cable. The technology here runs decades ahead, yet everything is so quiet it feels as if it had always been there.">ผู้คนหนึ่งแสนอาศัยอยู่บนเนินและริมน้ำ ไม่มีใครเห็นท่อหรือสายไฟสักเส้น เทคโนโลยีที่นี่ล้ำกว่าที่อื่นหลายสิบปี แต่ทุกอย่างเรียบจนเหมือนอยู่ตรงนั้นมาตั้งแต่ต้น</p>
+  </section>
 
-  <div class="wide"><div class="wrap">
+  <section class="panel "><div class="ph " data-img="img/shop" data-scene="shop"><span class="tag" data-en="placeholder">ภาพจำลอง</span></div><div class="ov rv"><span class="eyebrow" data-en="Coffee shop · foot of the hill">ร้านกาแฟ · เชิงเนิน</span><h2 data-en="Tim's shop">ร้านของทิม</h2><p data-en="A plaster cottage in charcoal brown-grey, with warm off-white window frames and a tiled roof. The awning slides down on its own when the sun touches the third stone from the top.">คอตเทจปูนฉาบสีเทาถ่านอมน้ำตาล กรอบหน้าต่างสีขาวนวล หลังคามุงกระเบื้อง ผ้าใบหน้าร้านจะเลื่อนลงมาเอง เมื่อแดดแตะหินก้อนที่สามจากข้างบน</p></div></section>
+
+  <section class="intro rv">
     <span class="eyebrow" data-en="Two districts, four quarters">สองเขต สี่ย่าน</span>
     <h2 data-en="Walk the city first">เดินดูเมืองก่อน</h2>
-    <div class="districts" id="dgrid"></div>
-  </div></div>
+  </section>
+  <div class="strip"><a class="st-item rv" href="#places"><div class="ph " data-img="img/hill" data-scene="nern"><span class="tag" data-en="placeholder">ภาพจำลอง</span></div><span class="st-g" data-en="Hill district">เขตเนิน</span><span class="st-n" data-en="The Hill">เนิน</span></a><a class="st-item rv" href="#places"><div class="ph " data-img="img/farm" data-scene="farm"><span class="tag" data-en="placeholder">ภาพจำลอง</span></div><span class="st-g" data-en="Hill district">เขตเนิน</span><span class="st-n" data-en="Farmland">เกษตรกรรม</span></a><a class="st-item rv" href="#places"><div class="ph " data-img="img/lake" data-scene="lake"><span class="tag" data-en="placeholder">ภาพจำลอง</span></div><span class="st-g" data-en="City district">เขตเมือง</span><span class="st-n" data-en="The Lake">ทะเลสาบ</span></a><a class="st-item rv" href="#places"><div class="ph " data-img="img/sea" data-scene="sea"><span class="tag" data-en="placeholder">ภาพจำลอง</span></div><span class="st-g" data-en="City district">เขตเมือง</span><span class="st-n" data-en="The Coast">ชายทะเล</span></a></div>
 
-  <div class="wrap">
-    <div class="feature">
-      <div class="img" id="feat-img"></div>
-      <div>
-        <span class="eyebrow" data-en="Coffee shop · foot of the hill">ร้านกาแฟ · เชิงเนิน</span>
-        <h2 data-en="Tim's shop">ร้านของทิม</h2>
-        <p style="color:var(--mute)" data-en="A plaster cottage in charcoal brown-grey, with warm off-white window frames and a tiled roof. Below it lies the lake, and far beyond, the vertical-garden towers. The awning slides down on its own when the sun touches the third stone from the top.">คอตเทจปูนฉาบสีเทาถ่านอมน้ำตาล กรอบหน้าต่างสีขาวนวล หลังคามุงกระเบื้อง มองลงไปเห็นทะเลสาบ และตึกสวนแนวตั้งที่ไกลออกไป ผ้าใบหน้าร้านจะเลื่อนลงมาเอง เมื่อแดดแตะหินก้อนที่สามจากข้างบน</p>
-        <a class="btn dk" href="#places" data-en="See all places">ดูสถานที่ทั้งหมด</a>
-      </div>
+  <section class="panel right"><div class="ph " data-img="img/lake-wide" data-scene="lake"><span class="tag" data-en="placeholder">ภาพจำลอง</span></div><div class="ov rv"><span class="eyebrow" data-en="City district">เขตเมือง</span><h2 data-en="The Lake">ทะเลสาบ</h2><p data-en="Still water, with vertical-garden towers mirrored on its surface at dusk.">น้ำนิ่ง ตึกสวนแนวตั้งทอดเงาลงบนผิวน้ำยามเย็น</p></div></section>
+
+  <section class="story">
+    <div class="rv">
+      <svg class="mark" viewBox="0 0 84 44" fill="none" stroke="#e6e1d6" stroke-width="1"><path d="M2 42h80M42 36V4M32 37L26 8M52 37L58 8M23 38L12 14M61 38L72 14M16 40L3 26M68 40L81 26"/></svg>
+      <span class="eyebrow" data-en="The story">เรื่องเล่า</span>
+      <h2>พิลานั้นที่ผมรัก</h2>
+      <p class="lead" data-en="A three-wheeled droid blinks its lights at a passer-by, Indian cork blossoms fall on the bench outside a shop, and someone who has spent the whole night running from something walks into the city.">ดรอยด์สามล้อกะพริบไฟทักคนที่ผ่านมา ดอกปีบร่วงลงบนม้านั่งหน้าร้าน แล้วมีคนคนหนึ่งซึ่งเพิ่งวิ่งหนีอะไรมาทั้งคืนเดินเข้ามาในเมืองนี้</p>
+      <a class="btn" href="#read-1" data-en="Begin Chapter 1">เริ่มอ่านตอนที่ 1</a><br>
+      <a class="resume" id="hero-resume" href="#chapters" hidden></a>
+      <div class="count" id="story-count"></div>
     </div>
-  </div>
+  </section>
 </section>
 
 <!-- PLACES -->
 <section class="view" id="v-places">
-  <div class="wrap">
+  <section class="pagehead rv">
     <span class="eyebrow" data-en="Places">สถานที่</span>
     <h2 data-en="A map that opens one quarter at a time">แผนที่ที่ค่อยๆ เปิดทีละย่าน</h2>
-    <p style="color:var(--mute);max-width:34rem" data-en="Pila has two main districts, the Hill and the City, each split into two quarters. This draft uses placeholder images, which can be replaced in place once the real ones are ready.">เมืองพิลาแบ่งเป็นสองเขตหลัก คือเขตเนินกับเขตเมือง และแต่ละเขตแยกเป็นสองย่าน แบบร่างนี้ใช้ภาพจำลองไปก่อน เมื่อได้ภาพจริงจะวางทับได้ในจุดเดียวกัน</p>
-    <div class="districts" id="pgrid" style="margin-top:2.5rem"></div>
-  </div>
-  <div class="wide"><div class="wrap">
-    <div class="feature">
-      <div>
-        <span class="eyebrow" data-en="Coffee shop · the Hill">ร้านกาแฟ · เขตเนิน</span>
-        <h2 data-en="Tim's shop">ร้านของทิม</h2>
-        <p data-en="Three steps lead up to the veranda. The central post at the counter is where everything comes to rest. The tree out front is tall enough to give shade; its flowers open at night and fall by morning.">บันไดสามขั้นพาขึ้นระเบียง เสากลางที่เคาน์เตอร์เป็นจุดที่ทุกอย่างมาจบ ต้นปีบหน้าร้านสูงพอจะให้ร่ม ดอกของมันบานตอนกลางคืนและร่วงตอนเช้า</p>
-        <p style="margin-top:.8rem;color:var(--mute)" data-en="Each outer table has a payment reader set beneath the wood, and a tap of the ring settles the bill. The shop's best cup still has no price.">โต๊ะริมมีเครื่องรับเงินฝังใต้เนื้อไม้ แตะแหวนเบาๆ ก็จ่ายเสร็จ แต่แก้วที่ดีที่สุดของร้านยังคงไม่มีราคา</p>
-      </div>
-      <div class="img" id="feat-img2"></div>
-    </div>
-  </div></div>
+    <p class="lead" data-en="Pila has two main districts, the Hill and the City, each split into two quarters.">เมืองพิลาแบ่งเป็นสองเขตหลัก คือเขตเนินกับเขตเมือง และแต่ละเขตแยกเป็นสองย่าน</p>
+  </section>
+  <section class="split"><div class="sp-img"><div class="ph " data-img="img/shop-2" data-scene="shop"><span class="tag" data-en="placeholder">ภาพจำลอง</span></div></div><div class="sp-txt rv"><span class="eyebrow" data-en="Coffee shop · the Hill">ร้านกาแฟ · เขตเนิน</span><h2 data-en="Tim's shop">ร้านของทิม</h2><p data-en="A plaster cottage in charcoal brown-grey, with warm off-white window frames and a tiled roof. The awning slides down on its own when the sun touches the third stone from the top.">คอตเทจปูนฉาบสีเทาถ่านอมน้ำตาล กรอบหน้าต่างสีขาวนวล หลังคามุงกระเบื้อง ผ้าใบหน้าร้านจะเลื่อนลงมาเอง เมื่อแดดแตะหินก้อนที่สามจากข้างบน</p><p data-en="Three steps lead up to the veranda. The central post at the counter is where everything comes to rest. The tree out front is tall enough to give shade; its flowers open at night and fall by morning.">บันไดสามขั้นพาขึ้นระเบียง เสากลางที่เคาน์เตอร์เป็นจุดที่ทุกอย่างมาจบ ต้นปีบหน้าร้านสูงพอจะให้ร่ม ดอกของมันบานตอนกลางคืนและร่วงตอนเช้า</p></div></section>
+  <section class="split rev"><div class="sp-img"><div class="ph " data-img="img/hill" data-scene="nern"><span class="tag" data-en="placeholder">ภาพจำลอง</span></div></div><div class="sp-txt rv"><span class="eyebrow" data-en="Hill district">เขตเนิน</span><h2 data-en="The Hill">เนิน</h2><p data-en="Houses and shops stepping down the slope, where the evening sun climbs the wall one stone at a time.">บ้านและร้านค้าไล่ระดับตามเชิงเนิน ที่ที่แดดเย็นไต่ขึ้นกำแพงทีละก้อน</p></div></section><section class="split"><div class="sp-img"><div class="ph " data-img="img/farm" data-scene="farm"><span class="tag" data-en="placeholder">ภาพจำลอง</span></div></div><div class="sp-txt rv"><span class="eyebrow" data-en="Hill district">เขตเนิน</span><h2 data-en="Farmland">เกษตรกรรม</h2><p data-en="Growing fields the city actually eats from, right beside where people live.">แปลงปลูกที่เมืองกินได้จริง ติดกับย่านที่คนอาศัยอยู่</p></div></section><section class="split rev"><div class="sp-img"><div class="ph " data-img="img/lake" data-scene="lake"><span class="tag" data-en="placeholder">ภาพจำลอง</span></div></div><div class="sp-txt rv"><span class="eyebrow" data-en="City district">เขตเมือง</span><h2 data-en="The Lake">ทะเลสาบ</h2><p data-en="Still water, with vertical-garden towers mirrored on its surface at dusk.">น้ำนิ่ง ตึกสวนแนวตั้งทอดเงาลงบนผิวน้ำยามเย็น</p></div></section><section class="split"><div class="sp-img"><div class="ph " data-img="img/sea" data-scene="sea"><span class="tag" data-en="placeholder">ภาพจำลอง</span></div></div><div class="sp-txt rv"><span class="eyebrow" data-en="City district">เขตเมือง</span><h2 data-en="The Coast">ชายทะเล</h2><p data-en="Salt wind and reflected light from the far side of the city.">ลมเค็มและแสงสะท้อนจากอีกด้านของเมือง</p></div></section>
 </section>
 
 <!-- PEOPLE -->
 <section class="view" id="v-people">
-  <div class="wrap">
+  <section class="pagehead rv">
     <span class="eyebrow" data-en="People">ผู้คน</span>
     <h2 data-en="Who lives in this city">ใครอยู่ในเมืองนี้บ้าง</h2>
-    <div class="people" id="pgrid2"></div>
-  </div>
+  </section>
+  <section class="split"><div class="sp-img"><div class="ph " data-img="img/tim" data-scene="tim"><span class="tag" data-en="placeholder">ภาพจำลอง</span></div></div><div class="sp-txt rv"><span class="eyebrow" data-en="Coffee shop owner">เจ้าของร้านกาแฟ</span><h2 data-en="Tim">ทิม</h2><p data-en="Brews every cup unhurried, and keeps one cup that has never been on the menu.">ชงกาแฟทุกแก้วอย่างไม่รีบ และมีแก้วหนึ่งที่ไม่เคยอยู่ในเมนู</p></div></section>
+  <section class="split rev"><div class="sp-img"><div class="ph " data-img="img/non" data-scene="non"><span class="tag" data-en="placeholder">ภาพจำลอง</span></div></div><div class="sp-txt rv"><span class="eyebrow" data-en="Regular customer">ลูกค้าประจำ</span><h2 data-en="Non">นน</h2><p data-en="Tall and broad-shouldered, with dark hair cropped short at the sides and a small beauty mark under the left eye. Sits on the short-legged chair beside the counter every day.">ตัวสูง ไหล่กว้าง ผมดำตัดสั้นข้าง มีไฝเม็ดเล็กใต้ตาซ้าย นั่งเก้าอี้ตัวขาสั้นข้างเคาน์เตอร์ทุกวัน</p></div></section>
 </section>
 
 <!-- CHAPTERS -->
@@ -320,30 +369,25 @@ body.reading.scroll-down .chnav{transform:translateY(160%);opacity:0;pointer-eve
 
 <script>
 let CHS=[];
-const tones={
- nern:['#7d8b96','#44525d','#a3adb3'],
- farm:['#8a9590','#4b5a58','#a8b0ac'],
- lake:['#7f93a0','#3f5361','#a6b4bc'],
- sea:['#8fa0aa','#4c606c','#b4c0c7']
-};
-function scene(a,b,c,seed){ // ภาพจำลองแบบชั้นใกล้ไกล
- return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${c}"/><path d="M0 150 Q100 110 200 140 T400 120 V300H0Z" fill="${a}" opacity=".6"/><path d="M0 190 Q120 150 240 185 T400 170 V300H0Z" fill="${b}" opacity=".85"/><path d="M0 245 Q150 215 300 240 T400 232 V300H0Z" fill="${b}"/><circle cx="${90+seed*60}" cy="70" r="26" fill="#fff" opacity=".45"/></svg><span class="tag">ภาพจำลอง</span>`;
-}
-const D=[
- ['เนิน','เขตเนิน','บ้านและร้านค้าไล่ระดับตามเชิงเนิน ที่ที่แดดเย็นไต่ขึ้นกำแพงทีละก้อน','nern'],
- ['เกษตรกรรม','เขตเนิน','แปลงปลูกที่เมืองกินได้จริง ติดกับย่านที่คนอาศัยอยู่','farm'],
- ['ทะเลสาบ','เขตเมือง','น้ำนิ่ง ตึกสวนแนวตั้งสะท้อนผิวน้ำยามเย็น','lake'],
- ['ชายทะเล','เขตเมือง','ลมเค็มและแสงสะท้อนจากอีกด้านของเมือง','sea']];
-const card=(d,i)=>`<div class="card"><div class="img">${scene(...tones[d[3]],i*.3)}</div><div class="b"><h3>${d[0]}</h3><p style="font-size:.7rem;letter-spacing:.15em;color:var(--warm)">${d[1]}</p><p>${d[2]}</p></div></div>`;
-dgrid.innerHTML=D.map(card).join('');
-pgrid.innerHTML=D.map(card).join('');
-const cottage=`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55626d"/><stop offset=".6" stop-color="#a7b0b5"/></linearGradient></defs><rect width="400" height="500" fill="url(#s2)"/><path d="M0 250 Q150 220 400 245V330H0Z" fill="#69767f"/><rect y="290" width="400" height="60" fill="#56676f"/><rect x="250" y="190" width="22" height="100" fill="#7b8991"/><rect x="278" y="170" width="26" height="120" fill="#74828b"/><path d="M0 420 Q200 360 400 400V500H0Z" fill="#26313a"/><g transform="translate(60 300)"><rect y="46" width="250" height="100" fill="#12171c"/><path d="M-14 48 L125 6 L264 48Z" fill="#0c1013"/><rect x="18" y="68" width="52" height="56" fill="#f6cf8c"/><rect x="82" y="68" width="52" height="56" fill="#f6cf8c" opacity=".9"/><rect x="146" y="68" width="52" height="56" fill="#f6cf8c" opacity=".8"/><rect x="8" y="46" width="8" height="102" fill="#222a31"/><rect x="74" y="46" width="8" height="102" fill="#222a31"/><rect x="138" y="46" width="8" height="102" fill="#222a31"/><rect x="202" y="46" width="8" height="102" fill="#222a31"/></g><ellipse cx="350" cy="330" rx="40" ry="50" fill="#222f37"/><rect x="346" y="340" width="7" height="100" fill="#12171b"/></svg><span class="tag">ภาพจำลอง</span>`;
-document.getElementById('feat-img').innerHTML=cottage;
-document.getElementById('feat-img2').innerHTML=cottage;
-const P=[
- ['ทิม','เจ้าของร้านกาแฟ','ชงกาแฟทุกแก้วอย่างไม่รีบ และมีแก้วหนึ่งที่ไม่เคยอยู่ในเมนู',['#8a96a0','#37424c']],
- ['นน','ลูกค้าประจำ','ตัวสูง ไหล่กว้าง ผมดำตัดสั้นข้าง มีไฝเม็ดเล็กใต้ตาซ้าย นั่งเก้าอี้ตัวขาสั้นข้างเคาน์เตอร์ทุกวัน',['#7b8a94','#2c373f']]];
-pgrid2.innerHTML=P.map(p=>`<div class="person"><div class="img"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="${p[3][0]}"/><circle cx="150" cy="150" r="52" fill="${p[3][1]}" opacity=".85"/><path d="M40 400 Q60 250 150 235 Q240 250 260 400Z" fill="${p[3][1]}"/></svg><span class="tag">ภาพจำลอง</span></div><div class="role">${p[1]}</div><h3>${p[0]}</h3><p>${p[2]}</p></div>`).join('');
+const IMGX=['jpg','webp','png'];
+const tones={nern:['#7d8b96','#44525d','#a3adb3'],farm:['#8a9590','#4b5a58','#a8b0ac'],lake:['#7f93a0','#3f5361','#a6b4bc'],sea:['#8fa0aa','#4c606c','#b4c0c7']};
+function scene(a,b,c,s){return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${c}"/><path d="M0 150 Q100 110 200 140 T400 120 V300H0Z" fill="${a}" opacity=".6"/><path d="M0 190 Q120 150 240 185 T400 170 V300H0Z" fill="${b}" opacity=".85"/><path d="M0 245 Q150 215 300 240 T400 232 V300H0Z" fill="${b}"/><circle cx="${90+s*60}" cy="70" r="26" fill="#fff" opacity=".4"/></svg>`}
+const cottage=`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55626d"/><stop offset=".6" stop-color="#a7b0b5"/></linearGradient></defs><rect width="400" height="500" fill="url(#s2)"/><path d="M0 250 Q150 220 400 245V330H0Z" fill="#69767f"/><rect y="290" width="400" height="60" fill="#56676f"/><rect x="250" y="190" width="22" height="100" fill="#7b8991"/><rect x="278" y="170" width="26" height="120" fill="#74828b"/><path d="M0 420 Q200 360 400 400V500H0Z" fill="#26313a"/><g transform="translate(60 300)"><rect y="46" width="250" height="100" fill="#3a3734"/><path d="M-14 48 L125 6 L264 48Z" fill="#2a2826"/><rect x="18" y="68" width="52" height="56" fill="#f6cf8c"/><rect x="82" y="68" width="52" height="56" fill="#f6cf8c" opacity=".9"/><rect x="146" y="68" width="52" height="56" fill="#f6cf8c" opacity=".8"/></g><ellipse cx="350" cy="330" rx="40" ry="50" fill="#222f37"/><rect x="346" y="340" width="7" height="100" fill="#12171b"/></svg>`;
+const figure=(c1,c2)=>`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="${c1}"/><circle cx="150" cy="150" r="52" fill="${c2}" opacity=".85"/><path d="M40 400 Q60 250 150 235 Q240 250 260 400Z" fill="${c2}"/></svg>`;
+const SC={nern:()=>scene(...tones.nern,0),farm:()=>scene(...tones.farm,.6),lake:()=>scene(...tones.lake,1.2),sea:()=>scene(...tones.sea,1.8),shop:()=>cottage,tim:()=>figure('#8a96a0','#37424c'),non:()=>figure('#7b8a94','#2c373f')};
+// ภาพจริง: วางไฟล์ img/hero.jpg img/shop.jpg img/lake.jpg ฯลฯ (.jpg .webp .png) ถ้าไม่มีจะใช้ภาพจำลอง
+document.querySelectorAll('.ph').forEach(el=>{
+ const s=el.dataset.scene;if(s&&SC[s])el.insertAdjacentHTML('afterbegin',SC[s]());
+ const base=el.dataset.img;if(!base)return;
+ probeImg(base,src=>{const im=new Image();im.src=src;im.alt='';im.className='real';el.appendChild(im);el.classList.add('has-real');const tg=el.querySelector('.tag');if(tg)tg.remove();if(el.classList.contains('hero-ph')){const c=document.querySelector('.hero .cap');if(c)c.remove()}});
+});
+// ภาพและข้อความค่อยๆ เผยเมื่อเลื่อนถึง
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('IntersectionObserver' in window&&!RM){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv,.panel,.split,.st-item').forEach(x=>io.observe(x))}
+else document.querySelectorAll('.rv,.panel,.split,.st-item').forEach(x=>x.classList.add('in'));
+cue.onclick=()=>window.scrollTo({top:innerHeight-10,behavior:RM?'auto':'smooth'});
+function navState(){const home=document.getElementById('v-home').classList.contains('on');document.body.classList.toggle('over-hero',home&&scrollY<innerHeight-90)}
+addEventListener('scroll',navState,{passive:true});addEventListener('hashchange',()=>setTimeout(navState,0));
 
 // routing
 const views=['home','places','people','chapters','read'];
@@ -398,7 +442,6 @@ function renderChList(){
 }
 let curCh=0;
 // ภาพประกอบ: ลองหาไฟล์ img/epN.jpg (หรือ .webp .png) ถ้าไม่มีไฟล์ก็ไม่แสดงอะไร
-const IMGX=['jpg','webp','png'];
 function probeImg(base,ok,k=0){if(k>=IMGX.length)return;const im=new Image();im.onload=()=>ok(im.src);im.onerror=()=>probeImg(base,ok,k+1);im.src=base+'.'+IMGX[k]}
 function addImgs(c){
  const tok=c.no;
@@ -440,16 +483,14 @@ function openChapter(n){
  document.getElementById('endnav').outerHTML=`<div id="endnav">${card}<div class="endnav"><a href="${prev?'#read-'+prev.no:'#chapters'}">${prev?(en?'← Previous':'← ตอนก่อนหน้า'):(en?'← Contents':'← สารบัญ')}</a><a href="#chapters">${en?'Contents':'สารบัญ'}</a><a href="#home">${en?'Home':'หน้าแรก'}</a></div></div>`;
  window.scrollTo(0,0);
 }
-fetch('chapters.json').then(r=>r.json()).then(j=>{CHS=j;renderChList();if(curCh<0)openChapter(-curCh);else if(location.hash.startsWith('#read'))openChapter(parseInt(location.hash.split('-')[1])||1)}).catch(()=>{});
-renderChList();route();renderResume();
+fetch('chapters.json').then(r=>r.json()).then(j=>{CHS=j;storyCount();renderChList();if(curCh<0)openChapter(-curCh);else if(location.hash.startsWith('#read'))openChapter(parseInt(location.hash.split('-')[1])||1)}).catch(()=>{});
+function storyCount(){const el=document.getElementById('story-count');if(el&&CHS.length)el.textContent=isEn()?`Part 1 · ${CHS.length} chapters`:`ภาค 1 · ${CHS.length} ตอน`}
+renderChList();route();renderResume();navState();
 const DE=[['The Hill','Hill district','Houses and shops stepping down the slope, where the evening sun climbs the wall one stone at a time.'],['Farmland','Hill district','Growing fields the city actually eats from, right beside where people live.'],['The Lake','City district','Still water, with vertical-garden towers mirrored on its surface at dusk.'],['The Coast','City district','Salt wind and reflected light from the far side of the city.']];
 const PE=[['Tim','Coffee shop owner','Brews every cup unhurried, and keeps one cup that has never been on the menu.'],['Non','Regular customer','Tall and broad-shouldered, with dark hair cropped short at the sides and a small beauty mark under the left eye. Sits on the short-legged chair beside the counter every day.']];
 function renderDyn(l){
+ if(typeof storyCount==="function")storyCount();
  if(typeof renderChList==="function"){renderChList();if(document.getElementById("v-read").classList.contains("on")&&curCh>0)openChapter(curCh)}
- const dd=l==='en'?D.map((d,i)=>[...DE[i],d[3]]).map(d=>[d[0],d[1],d[2],d[3]]):D;
- const h=dd.map(card).join('');dgrid.innerHTML=h;pgrid.innerHTML=h;
- const pp=P.map((p,i)=>l==='en'?[PE[i][0],PE[i][1],PE[i][2],p[3]]:p);
- pgrid2.innerHTML=pp.map(p=>`<div class="person"><div class="img"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="${p[3][0]}"/><circle cx="150" cy="150" r="52" fill="${p[3][1]}" opacity=".85"/><path d="M40 400 Q60 250 150 235 Q240 250 260 400Z" fill="${p[3][1]}"/></svg><span class="tag">${l==='en'?'placeholder':'ภาพจำลอง'}</span></div><div class="role">${p[1]}</div><h3>${p[0]}</h3><p>${p[2]}</p></div>`).join('');
 }
 function setLang(l){
  document.documentElement.lang=l;
