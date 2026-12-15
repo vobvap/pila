@@ -261,6 +261,7 @@ html:not([data-theme]) .body p{color:#9A9A9E;letter-spacing:.01em;line-height:2}
 html:not([data-theme]) .body .loc{color:#CFCFCF;opacity:1}
 .body .pov+p::first-letter{font-size:1em;color:inherit}
 @media(max-width:640px){.reader{padding-left:1.4rem;padding-right:1.4rem}.body p{line-height:1.9;margin-bottom:1.1em}}
+@media(min-width:1024px){.reader{max-width:40rem}.body p{margin-bottom:1.5em}html:not([data-theme]):has(body.reading){--bg:#232326;--paper:#2c2c30}}
 .tools{padding:.35rem .6rem;gap:.15rem;align-items:center}
 .tools button{font-size:.95rem;color:var(--ink)}
 .tools #fm{font-size:.85rem}.tools #fp{font-size:1.2rem}
@@ -487,13 +488,13 @@ document.getElementById('body').addEventListener('click',()=>document.body.class
 
 // reader prefs
 let fs=1.18;
-try{fs=parseFloat(localStorage.getItem('pila-fs'))||(innerWidth<640?1.22:1.18)}catch(e){}
+try{let v=parseFloat(localStorage.getItem('pila-fs'));if(v===1.18&&innerWidth>=1024)v=0;fs=v||(innerWidth<640?1.22:innerWidth>=1024?1.36:1.18)}catch(e){}
 function readTheme(){let t=null;try{t=localStorage.getItem('pila-th')}catch(e){}return t===null?'paper':t}
 function applyTheme(on){const t=on?readTheme():'';if(t)document.documentElement.dataset.theme=t;else document.documentElement.removeAttribute('data-theme');tools.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('cur',on&&b.dataset.t===t))}
-const setFs=()=>{document.documentElement.style.setProperty('--fs',fs+'rem');try{localStorage.setItem('pila-fs',fs)}catch(e){}};
+const setFs=save=>{document.documentElement.style.setProperty('--fs',fs+'rem');if(save)try{localStorage.setItem('pila-fs',fs)}catch(e){}};
 setFs();
-fm.onclick=()=>{fs=Math.max(1,fs-.08);setFs()};
-fp.onclick=()=>{fs=Math.min(1.7,fs+.08);setFs()};
+fm.onclick=()=>{fs=Math.max(1,fs-.08);setFs(1)};
+fp.onclick=()=>{fs=Math.min(1.7,fs+.08);setFs(1)};
 tools.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('pila-th',b.dataset.t)}catch(e){}applyTheme(true)});
 
 
