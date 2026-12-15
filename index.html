@@ -221,6 +221,23 @@ body.over-hero nav .brand,body.over-hero nav li a,body.over-hero nav button{colo
 .story .resume{display:inline-block;margin-top:1.2rem;font-size:.9rem;color:#e6e1d6;opacity:.85;border-bottom:1px solid rgba(255,255,255,.4)}
 .story .resume[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.hero .hero-ph,.hero-in,.cue i{animation:none}.rv,.panel .ph,.sp-img .ph,.st-item .ph{transition:none;transform:none;opacity:1}}
+
+/* การ์ดตัวละคร */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:clamp(1.2rem,3vw,2.4rem);padding:0 clamp(1rem,5vw,4rem) clamp(6rem,14vh,9rem);max-width:80rem;margin:0 auto}
+.ccard .ph{aspect-ratio:3/4}
+.ccard .role{display:block;margin-top:1.1rem;font-size:.78rem;color:var(--warm)}
+.ccard h3{font-family:'Noto Serif Thai',serif;font-weight:300;font-size:1.45rem;margin-top:.1rem}
+.ccard p{color:var(--mute);font-size:.95rem;margin-top:.4rem}
+.ccard .since{display:block;margin-top:.7rem;font-size:.75rem;color:var(--mute);opacity:.8}
+.ccard .new{position:absolute;left:.7rem;top:.7rem;z-index:2;background:var(--warm);color:#1a2028;font-size:.72rem;padding:.1rem .6rem;border-radius:99px}
+.ccard.locked h3{color:var(--mute)}
+.ccard .q{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif Thai',serif;font-size:3rem;color:#56616b;z-index:2}
+.ccard{animation:cardin .9s ease both}
+@keyframes cardin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.toast{position:fixed;left:50%;top:4.6rem;transform:translate(-50%,-20px);opacity:0;pointer-events:none;transition:.5s;z-index:40}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast a{display:block;background:var(--paper);border:1px solid var(--warm);border-radius:8px;padding:.7rem 1.3rem;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.25);font-family:'Noto Serif Thai',serif}
+.toast small{display:block;font-family:'Noto Sans Thai',sans-serif;font-size:.75rem;color:var(--warm)}
 </style>
 </head>
 <body>
@@ -328,10 +345,11 @@ body.over-hero nav .brand,body.over-hero nav li a,body.over-hero nav button{colo
   <section class="pagehead rv">
     <span class="eyebrow" data-en="People">ผู้คน</span>
     <h2 data-en="Who lives in this city">ใครอยู่ในเมืองนี้บ้าง</h2>
+    <p class="lead" data-en="Characters appear here as you read. Each chapter you reach may bring someone new.">การ์ดตัวละครจะค่อยๆ ปรากฏตามตอนที่คุณอ่านถึง อ่านต่อไป แล้วคุณจะได้พบคนใหม่</p>
   </section>
-  <section class="split"><div class="sp-img"><div class="ph " data-img="img/tim" data-scene="tim"><span class="tag" data-en="placeholder">ภาพจำลอง</span></div></div><div class="sp-txt rv"><span class="eyebrow" data-en="Coffee shop owner">เจ้าของร้านกาแฟ</span><h2 data-en="Tim">ทิม</h2><p data-en="Brews every cup unhurried, and keeps one cup that has never been on the menu.">ชงกาแฟทุกแก้วอย่างไม่รีบ และมีแก้วหนึ่งที่ไม่เคยอยู่ในเมนู</p></div></section>
-  <section class="split rev"><div class="sp-img"><div class="ph " data-img="img/non" data-scene="non"><span class="tag" data-en="placeholder">ภาพจำลอง</span></div></div><div class="sp-txt rv"><span class="eyebrow" data-en="Regular customer">ลูกค้าประจำ</span><h2 data-en="Non">นน</h2><p data-en="Tall and broad-shouldered, with dark hair cropped short at the sides and a small beauty mark under the left eye. Sits on the short-legged chair beside the counter every day.">ตัวสูง ไหล่กว้าง ผมดำตัดสั้นข้าง มีไฝเม็ดเล็กใต้ตาซ้าย นั่งเก้าอี้ตัวขาสั้นข้างเคาน์เตอร์ทุกวัน</p></div></section>
+  <div class="cgrid" id="cgrid"></div>
 </section>
+<div class="toast" id="toast"></div>
 
 <!-- CHAPTERS -->
 <section class="view" id="v-chapters">
@@ -370,6 +388,35 @@ body.over-hero nav .brand,body.over-hero nav li a,body.over-hero nav button{colo
 <script>
 let CHS=[];
 const IMGX=['jpg','webp','png'];
+// การ์ดตัวละคร ปลดล็อกตามตอนที่อ่านถึง (ไม่มีข้อมูลเกินตอนที่ปลดล็อก)
+const CARDS=[
+ {id:'tim',ch:1,n:'ทิม',ne:'Tim',r:'เจ้าของร้านกาแฟ',re:'Coffee shop owner',d:'ชงกาแฟทุกแก้วอย่างไม่รีบ และมีแก้วหนึ่งที่ไม่เคยอยู่ในเมนู',de:'Brews every cup unhurried, and keeps one cup that has never been on the menu.',c:['#8a96a0','#37424c']},
+ {id:'non',ch:1,n:'นน',ne:'Non',r:'ลูกค้าประจำ',re:'Regular customer',d:'ตัวสูง ไหล่กว้าง ผมดำตัดสั้นข้าง มีไฝเม็ดเล็กใต้ตาซ้าย นั่งเก้าอี้ตัวขาสั้นข้างเคาน์เตอร์ทุกวัน',de:'Tall and broad-shouldered, with dark hair cropped short at the sides and a small beauty mark under the left eye. Sits on the short-legged chair by the counter every day.',c:['#7b8a94','#2c373f']},
+ {id:'pailin',ch:2,n:'คุณยายไพลิน',ne:'Grandma Pailin',r:'คุณยาย',re:'Grandmother',d:'หญิงสูงวัยผู้สวมแว่น พูดน้อย และเป็นญาติที่ทิมเพิ่งรู้ว่ามีอยู่',de:'An elderly woman in glasses, sparing with words, and a relative Tim never knew he had.',c:['#8d959b','#3b4349']},
+ {id:'wit',ch:2,n:'วิทย์',ne:'Wit',r:'อาของนน',re:"Non's uncle figure",d:'ผู้ชายตัวใหญ่ที่นนเรียกว่าอา จ้องคนนิ่งๆ ได้นาน และบอกให้ทิมเรียกเขาสั้นๆ ว่าวิทย์',de:'A big man whom Non calls uncle. He can hold a stare for a long time, and asks Tim to call him simply Wit.',c:['#7f8b92','#30393f']},
+ {id:'linda',ch:3,n:'ป้าลินดา',ne:'Auntie Linda',r:'คนในบ้านคุณยาย',re:"Of Grandma's house",d:'อยู่บ้านคุณยายมาตั้งแต่ยังเด็ก หัวเราะเสียงแหบเหมือนคนที่ไม่ได้หัวเราะแบบนี้มานาน',de:"Has lived in Grandma's house since she was a girl, and laughs with the husky voice of someone who hasn't laughed like that in a long time.",c:['#959b9d','#454c50']},
+ {id:'naris',ch:7,n:'นริส',ne:'Naris',r:'น้องชายนน',re:"Non's little brother",d:'ยกมือไหว้แบบเด็กนักเรียน ก้มหัวลึกจนเห็นขวัญ และมีไฝใต้ตาซ้ายตำแหน่งเดียวกับพี่',de:'Greets with a schoolboy wai, bowing so low you can see the crown of his head, and has a beauty mark under the left eye exactly where his brother does.',c:['#8c99a2','#3a4650']},
+ {id:'sun',ch:11,n:'ซัน',ne:'Sun',r:'รองหัวหน้าหน่วยสาม',re:'Deputy leader, Unit Three',d:'เพื่อนของนน ยิ้มกว้างจนตาหยี จับมือแน่นกว่าคนทั่วไปนิดหนึ่ง',de:"Non's friend. Smiles until his eyes disappear, and shakes hands a little harder than most.",c:['#87939b','#343e46']},
+ {id:'oil',ch:11,n:'แม่ออยล์',ne:'Mother Oil',r:'แม่ของนน',re:"Non's mother",d:'ยืนหลังตรง มองเครื่องชงก่อนมองหน้าคน มาพร้อมปิ่นโตทาร์ต และอยากชิมกาแฟของทิม',de:"Stands straight and looks at the machine before the person. Arrives with a tiffin of tarts, wanting to taste Tim's coffee.",c:['#929a9f','#40474d']}
+];
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const maxRead=()=>parseInt(LS('pila-max'))||0;
+const seen=()=>{try{return JSON.parse(LS('pila-seen')||'[]')}catch(e){return[]}};
+function renderCards(){
+ const en=isEn(),m=Math.max(1,maxRead()),sn=seen(),g=document.getElementById('cgrid');if(!g)return;
+ const open=CARDS.filter(c=>c.ch<=m),locked=CARDS.filter(c=>c.ch>m);
+ let h=open.map(c=>`<div class="ccard in" id="card-${c.id}"><div class="ph" data-img="img/char-${c.id}">${figure(c.c[0],c.c[1])}<span class="tag">${en?'placeholder':'ภาพจำลอง'}</span>${sn.includes(c.id)?'':`<span class="new">${en?'New':'ใหม่'}</span>`}</div><span class="role">${en?c.re:c.r}</span><h3>${en?c.ne:c.n}</h3><p>${en?c.de:c.d}</p><span class="since">${en?'Appears in chapter ':'พบครั้งแรก ตอนที่ '}${c.ch}</span></div>`).join('');
+ if(locked.length){const nx=locked[0].ch;h+=`<div class="ccard locked"><div class="ph"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#252d35"/><circle cx="150" cy="150" r="52" fill="#2f3842"/><path d="M40 400 Q60 250 150 235 Q240 250 260 400Z" fill="#2f3842"/></svg><span class="q">?</span></div><span class="role">${en?locked.length+' more to meet':'ยังมีอีก '+locked.length+' คน'}</span><h3>${en?'Read to chapter '+nx:'อ่านถึงตอนที่ '+nx}</h3><p>${en?'Someone new is waiting further along the story.':'มีคนใหม่รออยู่ข้างหน้าในเรื่อง'}</p></div>`}
+ g.innerHTML=h;
+ g.querySelectorAll('.ph[data-img]').forEach(el=>probeImg(el.dataset.img,src=>{const im=new Image();im.src=src;im.alt='';im.className='real';el.appendChild(im);const tg=el.querySelector('.tag');if(tg)tg.remove()}));
+ if(document.getElementById('v-people').classList.contains('on'))setTimeout(()=>LS('pila-seen',JSON.stringify(open.map(c=>c.id))),1500);
+}
+function noteRead(n){
+ const prev=maxRead();if(n<=prev)return;LS('pila-max',n);
+ const fresh=CARDS.filter(c=>c.ch>Math.max(1,prev)&&c.ch<=n);
+ if(fresh.length&&prev>0){const en=isEn(),el=document.getElementById('toast');el.innerHTML=`<a href="#people"><small>${en?'New character card':'ปลดล็อกการ์ดตัวละครใหม่'}</small>${fresh.map(c=>en?c.ne:c.n).join(' · ')}</a>`;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),7000)}
+}
+addEventListener('hashchange',()=>{if(location.hash==='#people')renderCards()});
 const tones={nern:['#7d8b96','#44525d','#a3adb3'],farm:['#8a9590','#4b5a58','#a8b0ac'],lake:['#7f93a0','#3f5361','#a6b4bc'],sea:['#8fa0aa','#4c606c','#b4c0c7']};
 function scene(a,b,c,s){return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${c}"/><path d="M0 150 Q100 110 200 140 T400 120 V300H0Z" fill="${a}" opacity=".6"/><path d="M0 190 Q120 150 240 185 T400 170 V300H0Z" fill="${b}" opacity=".85"/><path d="M0 245 Q150 215 300 240 T400 232 V300H0Z" fill="${b}"/><circle cx="${90+s*60}" cy="70" r="26" fill="#fff" opacity=".4"/></svg>`}
 const cottage=`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55626d"/><stop offset=".6" stop-color="#a7b0b5"/></linearGradient></defs><rect width="400" height="500" fill="url(#s2)"/><path d="M0 250 Q150 220 400 245V330H0Z" fill="#69767f"/><rect y="290" width="400" height="60" fill="#56676f"/><rect x="250" y="190" width="22" height="100" fill="#7b8991"/><rect x="278" y="170" width="26" height="120" fill="#74828b"/><path d="M0 420 Q200 360 400 400V500H0Z" fill="#26313a"/><g transform="translate(60 300)"><rect y="46" width="250" height="100" fill="#3a3734"/><path d="M-14 48 L125 6 L264 48Z" fill="#2a2826"/><rect x="18" y="68" width="52" height="56" fill="#f6cf8c"/><rect x="82" y="68" width="52" height="56" fill="#f6cf8c" opacity=".9"/><rect x="146" y="68" width="52" height="56" fill="#f6cf8c" opacity=".8"/></g><ellipse cx="350" cy="330" rx="40" ry="50" fill="#222f37"/><rect x="346" y="340" width="7" height="100" fill="#12171b"/></svg>`;
@@ -464,7 +511,7 @@ function openChapter(n){
  document.getElementById('rd-n').textContent=(en?'Chapter ':'ตอนที่ ')+c.no;
  document.getElementById('rd-t').textContent=c.title;
  document.getElementById('rd-time').textContent=minTxt(c);
- try{localStorage.setItem('pila-last',c.no)}catch(e){}
+ try{localStorage.setItem('pila-last',c.no)}catch(e){}noteRead(c.no);
  let html='<div class="figslot" data-n="1"></div>';
  const tot=c.b.reduce((t,b)=>t+(b[1]?b[1].length:0),0)||1;let cum=0,mid=-1,best=1,pmid=-1;
  c.b.forEach((b,i)=>{cum+=b[1]?b[1].length:0;const r=cum/tot;if(b[0]==='brk'&&r>.25&&r<.75&&Math.abs(r-.5)<best){best=Math.abs(r-.5);mid=i}if(pmid<0&&r>=.5&&b[0]==='p')pmid=i});
@@ -485,10 +532,13 @@ function openChapter(n){
 }
 fetch('chapters.json').then(r=>r.json()).then(j=>{CHS=j;storyCount();renderChList();if(curCh<0)openChapter(-curCh);else if(location.hash.startsWith('#read'))openChapter(parseInt(location.hash.split('-')[1])||1)}).catch(()=>{});
 function storyCount(){const el=document.getElementById('story-count');if(el&&CHS.length)el.textContent=isEn()?`Part 1 · ${CHS.length} chapters`:`ภาค 1 · ${CHS.length} ตอน`}
-renderChList();route();renderResume();navState();
+renderChList();route();renderResume();navState();renderCards();
 const DE=[['The Hill','Hill district','Houses and shops stepping down the slope, where the evening sun climbs the wall one stone at a time.'],['Farmland','Hill district','Growing fields the city actually eats from, right beside where people live.'],['The Lake','City district','Still water, with vertical-garden towers mirrored on its surface at dusk.'],['The Coast','City district','Salt wind and reflected light from the far side of the city.']];
 const PE=[['Tim','Coffee shop owner','Brews every cup unhurried, and keeps one cup that has never been on the menu.'],['Non','Regular customer','Tall and broad-shouldered, with dark hair cropped short at the sides and a small beauty mark under the left eye. Sits on the short-legged chair beside the counter every day.']];
+
+
 function renderDyn(l){
+ renderCards();
  if(typeof storyCount==="function")storyCount();
  if(typeof renderChList==="function"){renderChList();if(document.getElementById("v-read").classList.contains("on")&&curCh>0)openChapter(curCh)}
 }
