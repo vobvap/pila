@@ -248,14 +248,16 @@ body.over-hero nav .brand,body.over-hero nav li a,body.over-hero nav button{colo
 /* อ่านสบายตา (ฟีดแบ็กผู้อ่าน 15 ธ.ค.) */
 .body{text-align:left}
 .body .brk{margin:3.6rem 0;opacity:.8}
+.body p{text-indent:2em}
+.body .pov+p,.body .loc+p,.body .brk+p{text-indent:0}
 .loc{margin-bottom:2.6rem}
 [data-theme=paper]{--bg:#f3ede1;--paper:#faf6ec;--ink:#3a332c;--mute:#776d61;--line:#ddd3c1}
 .reader{max-width:35rem}
-.body p{font-family:'Sarabun','Noto Sans Thai',sans-serif;font-weight:400;font-size:var(--fs);line-height:1.95;margin-bottom:1.4em;letter-spacing:0;color:var(--ink)}
+.body p{font-family:'Sarabun','Noto Sans Thai',sans-serif;font-weight:400;font-size:var(--fs);line-height:1.95;margin-bottom:1.15em;letter-spacing:0;color:var(--ink)}
 html:not([data-theme]) body.reading{background:#1e2329}
 html:not([data-theme]) .body p{color:#cdd1d4}
 .body .pov+p::first-letter{font-size:1em;color:inherit}
-@media(max-width:640px){.reader{padding-left:1.4rem;padding-right:1.4rem}.body p{line-height:1.9;margin-bottom:1.3em}}
+@media(max-width:640px){.reader{padding-left:1.4rem;padding-right:1.4rem}.body p{line-height:1.9;margin-bottom:1.1em}}
 .tools{padding:.35rem .6rem;gap:.15rem;align-items:center}
 .tools button{font-size:.95rem;color:var(--ink)}
 .tools #fm{font-size:.85rem}.tools #fp{font-size:1.2rem}
