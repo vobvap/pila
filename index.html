@@ -267,6 +267,36 @@ html:not([data-theme]) .body .loc{color:#CFCFCF;opacity:1}
 .tools #fm{font-size:.85rem}.tools #fp{font-size:1.2rem}
 .tools .sep{width:1px;align-self:stretch;margin:.4rem .2rem;background:var(--line)}
 .tools button.cur{background:var(--line);font-weight:500}
+/* gallery */
+.g-parts{position:sticky;top:3.4rem;z-index:5;display:flex;justify-content:center;gap:.5rem;padding:.7rem 1rem;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px)}
+.g-parts button{font:inherit;font-size:.9rem;color:var(--mute);background:none;border:1px solid var(--line);border-radius:2rem;padding:.35rem 1.1rem;cursor:pointer;transition:color .3s,border-color .3s}
+.g-parts button.on{color:var(--ink);border-color:var(--warm)}
+.g-parts button.shut{opacity:.55}
+.g-wrap{max-width:80rem;margin:0 auto;padding:1.5rem clamp(1rem,5vw,4rem) clamp(6rem,14vh,9rem)}
+.g-sub{text-align:center;font-family:'Noto Serif Thai',serif;color:var(--mute);max-width:38rem;margin:0 auto 2rem}
+.g-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin-bottom:2rem}
+.g-chips button{font:inherit;font-size:.82rem;color:var(--mute);background:var(--paper);border:0;border-radius:2rem;padding:.3rem .9rem;cursor:pointer}
+.g-chips button.on{color:var(--bg);background:var(--warm)}
+.g-chips small{opacity:.7;margin-left:.3rem}
+.g-grid{columns:16rem;column-gap:1rem}
+.g-it{break-inside:avoid;margin:0 0 1rem;cursor:zoom-in;position:relative;overflow:hidden;background:var(--paper);border-radius:2px}
+.g-it img{display:block;width:100%;height:auto;filter:saturate(.7);transition:filter .6s,transform 1.2s ease}
+.g-it:hover img{filter:none;transform:scale(1.03)}
+.g-it figcaption{font-size:.8rem;color:var(--mute);padding:.45rem .6rem .6rem;line-height:1.6}
+.g-wait{aspect-ratio:4/3;display:grid;place-items:center;border:1px dashed var(--line);color:var(--mute);font-size:.8rem;letter-spacing:.1em;margin:0 0 1rem;break-inside:avoid}
+.g-wait:nth-child(3n+2){aspect-ratio:3/4}
+.g-more{display:block;margin:1.5rem auto 0;font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:2rem;padding:.5rem 1.6rem;cursor:pointer}
+.g-shut{text-align:center;padding:4rem 1rem;color:var(--mute)}
+.g-shut .lat{display:block;font-size:2.4rem;color:var(--line);margin-bottom:1rem}
+.g-lock{color:var(--mute);text-align:center;font-size:.85rem;margin-top:1rem}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,12,15,.94);display:flex;align-items:center;justify-content:center}
+.lb[hidden]{display:none}
+.lb figure{max-width:92vw;max-height:90vh;text-align:center}
+.lb img{max-width:92vw;max-height:80vh;object-fit:contain}
+.lb figcaption{color:#cfd3d6;font-size:.9rem;margin-top:.8rem;font-family:'Noto Serif Thai',serif}
+.lb button{position:absolute;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer;opacity:.7;padding:1rem}
+.lb-x{top:.2rem;right:.6rem}.lb-p{left:.2rem}.lb-n{right:.2rem}
+@media (max-width:600px){.g-grid{columns:2;column-gap:.6rem}.g-it{margin-bottom:.6rem}.lb-p,.lb-n{display:none}}
 </style>
 </head>
 <body>
@@ -277,6 +307,7 @@ html:not([data-theme]) .body .loc{color:#CFCFCF;opacity:1}
     <li><a href="#home" data-v="home" data-en="City">เมือง</a></li>
     <li><a href="#places" data-v="places" data-en="Places">สถานที่</a></li>
     <li><a href="#people" data-v="people" data-en="People">ผู้คน</a></li>
+    <li><a href="#gallery" data-v="gallery" data-en="Gallery">ภาพ</a></li>
     <li><a href="#chapters" data-v="chapters" data-en="Read">อ่านเรื่อง</a></li>
   <li><button id="lang" aria-label="language">EN</button></li></ul>
 </nav>
@@ -379,6 +410,18 @@ html:not([data-theme]) .body .loc{color:#CFCFCF;opacity:1}
   <div class="cgrid" id="cgrid"></div>
 </section>
 <div class="toast" id="toast"></div>
+
+<!-- GALLERY: ข้อมูลภาพอยู่ใน gallery.json -->
+<section class="view" id="v-gallery">
+  <section class="pagehead rv">
+    <span class="eyebrow" data-en="Gallery">ภาพ</span>
+    <h2 data-en="The air of each Part">บรรยากาศของแต่ละภาค</h2>
+    <p class="lead" data-en="Light, places and people from the story, gathered Part by Part. Some pictures open only once you have read far enough.">แสง สถานที่ และผู้คนในเรื่อง รวมไว้ทีละภาค ภาพบางภาพจะเปิดให้เห็นเมื่อคุณอ่านถึงตอนนั้นแล้ว</p>
+  </section>
+  <div class="g-parts" id="g-parts" role="tablist"></div>
+  <div class="g-wrap" id="g-wrap"></div>
+</section>
+<div class="lb" id="lb" hidden><button class="lb-x" id="lb-x" aria-label="close">×</button><button class="lb-p" id="lb-p" aria-label="previous">‹</button><figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure><button class="lb-n" id="lb-n" aria-label="next">›</button></div>
 
 <!-- CHAPTERS -->
 <section class="view" id="v-chapters">
@@ -505,7 +548,7 @@ function navState(){const home=document.getElementById('v-home').classList.conta
 addEventListener('scroll',navState,{passive:true});addEventListener('hashchange',()=>setTimeout(navState,0));
 
 // routing
-const views=['home','places','people','chapters','read'];
+const views=['home','places','people','gallery','chapters','read'];
 function route(){
  let h=(location.hash||'#home').slice(1);
  let v=h.startsWith('read')?'read':(views.includes(h)?h:'home');
@@ -607,8 +650,54 @@ const DE=[['The Hill','Hill district','Houses and shops stepping down the slope,
 const PE=[['Tim','Coffee shop owner','Brews every cup unhurried, and keeps one cup that has never been on the menu.'],['Non','Regular customer','Tall and broad-shouldered, with dark hair cropped short at the sides and a small beauty mark under the left eye. Sits on the short-legged chair beside the counter every day.']];
 
 
+// ภาพรวมแต่ละภาค: อ่านจาก gallery.json · ภาพเต็ม img/gallery/<f>.webp · ภาพย่อ img/gallery/thumb/<f>.webp
+let GAL=null,gPart=1,gGroup='all',gShow=60,gList=[],gIdx=0;
+fetch('gallery.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{GAL=d;renderGallery()}).catch(()=>{});
+const gE=s=>esc(String(s||'')).replace(/"/g,'&quot;');
+const gThai=['','หนึ่ง','สอง','สาม','สี่','ห้า'];
+function gItem(it){
+ if(it.card){const c=CARDS.find(x=>x.id===it.card);if(!c)return null;const src='img/char-'+c.id+'.jpg';return{src,thumb:src,cap:c.n,cap_en:c.ne,ch:c.ch||0}}
+ return{src:'img/gallery/'+it.f+'.webp',thumb:'img/gallery/thumb/'+it.f+'.webp',cap:it.cap||'',cap_en:it.cap_en||it.cap||'',ch:it.ch||0};
+}
+function renderGallery(){
+ const tabs=document.getElementById('g-parts'),w=document.getElementById('g-wrap');if(!tabs||!GAL)return;
+ const en=isEn(),m=Math.max(1,maxRead());
+ tabs.innerHTML=GAL.parts.map(p=>`<button role="tab" data-p="${p.no}" class="${p.no===gPart?'on':''}${p.open?'':' shut'}">${en?'Part '+p.no:'ภาค '+p.no}</button>`).join('');
+ tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{gPart=+b.dataset.p;gGroup='all';gShow=60;renderGallery();scrollTo({top:tabs.offsetTop-60,behavior:'smooth'})});
+ const p=GAL.parts.find(x=>x.no===gPart)||GAL.parts[0];
+ if(!p.open){w.innerHTML=`<div class="g-shut"><span class="lat">${['','I','II','III','IV','V'][p.no]||p.no}</span>${en?'The pictures of this Part will open when the story gets there.':'ภาพของภาค'+(gThai[p.no]||p.no)+'จะเปิดเมื่อเรื่องเดินมาถึง'}</div>`;return}
+ const groups=p.groups.map(g=>{const all=g.items.map(gItem).filter(Boolean);const open=SETUP?all:all.filter(x=>x.ch<=m);return{...g,all,open}});
+ const pick=gGroup==='all'?groups:groups.filter(g=>g.id===gGroup);
+ gList=pick.flatMap(g=>g.open);
+ const locked=pick.reduce((n,g)=>n+g.all.length-g.open.length,0);
+ let h=(en?p.sub_en:p.sub)?`<p class="g-sub">${en?p.sub_en:p.sub}</p>`:'';
+ h+=`<div class="g-chips"><button data-g="all" class="${gGroup==='all'?'on':''}">${en?'All':'ทั้งหมด'}</button>${groups.map(g=>`<button data-g="${g.id}" class="${gGroup===g.id?'on':''}">${en?g.en:g.name}${g.open.length?`<small>${g.open.length}</small>`:''}</button>`).join('')}</div>`;
+ if(gList.length){
+  h+=`<div class="g-grid">${gList.slice(0,gShow).map((x,i)=>`<figure class="g-it" data-i="${i}"><img src="${x.thumb}" alt="${gE(en?x.cap_en:x.cap)}" loading="lazy" decoding="async" onerror="this.closest('.g-it').remove()">${(en?x.cap_en:x.cap)?`<figcaption>${gE(en?x.cap_en:x.cap)}</figcaption>`:''}</figure>`).join('')}</div>`;
+  if(gList.length>gShow)h+=`<button class="g-more" id="g-more">${en?'Show more':'ดูเพิ่ม'} (${gList.length-gShow})</button>`;
+ }else{
+  h+=`<div class="g-grid">${Array.from({length:6},()=>`<div class="g-wait">${en?'Pictures coming soon':'ภาพกำลังมา'}</div>`).join('')}</div>`;
+ }
+ if(locked)h+=`<p class="g-lock">${en?`${locked} more open as you read on`:`อีก ${locked} ภาพจะเปิดเมื่อคุณอ่านต่อ`}</p>`;
+ w.innerHTML=h;
+ w.querySelectorAll('.g-chips button').forEach(b=>b.onclick=()=>{gGroup=b.dataset.g;gShow=60;renderGallery()});
+ const mo=document.getElementById('g-more');if(mo)mo.onclick=()=>{gShow+=60;renderGallery()};
+ w.querySelectorAll('.g-it').forEach(f=>f.onclick=()=>lbOpen(+f.dataset.i));
+}
+const lb=document.getElementById('lb');
+function lbOpen(i){if(!gList.length)return;gIdx=(i+gList.length)%gList.length;const x=gList[gIdx],en=isEn();const im=document.getElementById('lb-img');im.src=x.src;im.onerror=()=>{im.onerror=null;im.src=x.thumb};im.alt=en?x.cap_en:x.cap;document.getElementById('lb-cap').textContent=en?x.cap_en:x.cap;lb.hidden=false;document.body.style.overflow='hidden'}
+function lbClose(){lb.hidden=true;document.body.style.overflow=''}
+document.getElementById('lb-x').onclick=lbClose;
+document.getElementById('lb-p').onclick=e=>{e.stopPropagation();lbOpen(gIdx-1)};
+document.getElementById('lb-n').onclick=e=>{e.stopPropagation();lbOpen(gIdx+1)};
+lb.onclick=e=>{if(e.target===lb)lbClose()};
+addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbOpen(gIdx-1);if(e.key==='ArrowRight')lbOpen(gIdx+1)});
+let lbX=null;lb.addEventListener('touchstart',e=>{lbX=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(lbX===null)return;const d=e.changedTouches[0].clientX-lbX;if(Math.abs(d)>50)lbOpen(gIdx+(d<0?1:-1));lbX=null});
+addEventListener('hashchange',()=>{if(location.hash==='#gallery')renderGallery()});
 function renderDyn(l){
  renderCards();
+ if(typeof renderGallery==="function")renderGallery();
  if(typeof storyCount==="function")storyCount();
  if(typeof renderChList==="function"){renderChList();if(document.getElementById("v-read").classList.contains("on")&&curCh>0)openChapter(curCh)}
 }

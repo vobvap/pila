@@ -1,0 +1,21 @@
+{
+  "_วิธีใส่ภาพ": "วางไฟล์ภาพเต็มที่ img/gallery/ชื่อไฟล์.webp และภาพย่อที่ img/gallery/thumb/ชื่อไฟล์.webp แล้วเพิ่มบรรทัดใน items ของหมวดนั้น เช่น {\"f\":\"p1-city-001\",\"cap\":\"คำบรรยาย\",\"ch\":3} ใส่ ch เมื่อภาพเผยเรื่องของตอนนั้น คนอ่านจะเห็นภาพเมื่ออ่านถึงตอนนั้นแล้ว ถ้าเป็นการ์ดตัวละครใช้ {\"card\":\"tim\"}",
+  "parts": [
+    {
+      "no": 1, "open": true,
+      "sub": "เมืองที่ดูเวลาจากแดด ร้านกาแฟเชิงเนิน และคนที่เพิ่งเดินเข้ามา",
+      "sub_en": "A city that tells time by the sun, a coffee shop at the foot of the hill, and someone who has only just arrived.",
+      "groups": [
+        {"id": "city", "name": "เมืองและย่าน", "en": "The city", "items": []},
+        {"id": "shop", "name": "ร้านของทิม", "en": "Tim's shop", "items": []},
+        {"id": "people", "name": "ผู้คน", "en": "People", "items": [
+          {"card": "tim"}, {"card": "non"}, {"card": "pailin"}, {"card": "komen"}, {"card": "sing"},
+          {"card": "oil"}, {"card": "sun"}, {"card": "wit"}, {"card": "naris"}, {"card": "nim"}
+        ]},
+        {"id": "moments", "name": "ช่วงเวลาในเรื่อง", "en": "Moments", "items": []}
+      ]
+    },
+    {"no": 2, "open": false, "groups": []},
+    {"no": 3, "open": false, "groups": []}
+  ]
+}
