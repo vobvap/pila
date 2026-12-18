@@ -79,6 +79,7 @@ h2{font-family:'Noto Serif Thai',serif;font-weight:400;font-size:clamp(1.6rem,4v
 .chlist .m{margin-left:auto;font-size:.8rem;color:var(--mute)}
 .chlist li a:hover{background:var(--paper)}
 .chlist li.soon{opacity:.45}
+.chlist li.sphead{padding:2.2rem .2rem .7rem;border-bottom:1px solid var(--line);font-size:.8rem;letter-spacing:.08em;color:var(--warm)}
 /* reader */
 .reader{max-width:36rem;margin:0 auto;padding:clamp(2.5rem,7vw,5rem) 1.3rem 6rem}
 .reader .head{text-align:center;margin-bottom:3rem}
@@ -597,7 +598,7 @@ function renderChList(){
  const en=isEn(),ul=document.getElementById('chlist');
  if(!CHS.length){ul.innerHTML='<li class="soon"><span class="t">'+(en?'Loading…':'กำลังโหลด…')+'</span></li>';return}
  const last=getLast();
- ul.innerHTML=CHS.map(c=>`<li${c.no===last?' class="last"':''}><a href="#read-${c.no}"><span class="n">${en?'Chapter':'ตอนที่'} ${c.no}</span><span class="meta"><span class="t">${esc(c.title)}${c.no===last?`<span class="here">${en?'you are here':'ค้างไว้ตรงนี้'}</span>`:''}</span>${c.blurb?`<span class="blurb">${esc(c.blurb)}</span>`:''}</span><span class="m">${c.draft?(en?'draft · ':'ร่าง · '):''}${minTxt(c)}</span></a></li>`).join('');
+ ul.innerHTML=CHS.map((c,i)=>`${c.sp&&!(CHS[i-1]&&CHS[i-1].sp)?`<li class="sphead">${en?'Special chapters · after Part 3':'ตอนพิเศษ · หลังภาค 3'}</li>`:''}<li${c.no===last?' class="last"':''}><a href="#read-${c.no}"><span class="n">${c.sp?(en?'Special':'ตอนพิเศษ'):(en?'Chapter':'ตอนที่')+' '+c.no}</span><span class="meta"><span class="t">${esc(c.title)}${c.no===last?`<span class="here">${en?'you are here':'ค้างไว้ตรงนี้'}</span>`:''}</span>${c.blurb?`<span class="blurb">${esc(c.blurb)}</span>`:''}</span><span class="m">${c.draft?(en?'draft · ':'ร่าง · '):''}${minTxt(c)}</span></a></li>`).join('');
  renderResume();
 }
 let curCh=0;
@@ -621,10 +622,10 @@ function openChapter(n){
  if(!CHS.length){curCh=-n;return}
  const c=CHS.find(x=>x.no===n)||CHS[0];curCh=c.no;
  const en=isEn();
- document.getElementById('rd-n').textContent=(en?'Chapter ':'ตอนที่ ')+c.no;
+ document.getElementById('rd-n').textContent=c.sp?(en?'Special chapter':'ตอนพิเศษ'):(en?'Chapter ':'ตอนที่ ')+c.no;
  document.getElementById('rd-t').textContent=c.title;
  document.getElementById('rd-time').textContent=minTxt(c);
- try{localStorage.setItem('pila-last',c.no)}catch(e){}noteRead(c.no);
+ if(!c.sp){try{localStorage.setItem('pila-last',c.no)}catch(e){}noteRead(c.no)}
  let html='<div class="figslot" data-n="1"></div>';
  const tot=c.b.reduce((t,b)=>t+(b[1]?b[1].length:0),0)||1;let cum=0,mid=-1,best=1,pmid=-1;
  c.b.forEach((b,i)=>{cum+=b[1]?b[1].length:0;const r=cum/tot;if(b[0]==='brk'&&r>.25&&r<.75&&Math.abs(r-.5)<best){best=Math.abs(r-.5);mid=i}if(pmid<0&&r>=.5&&b[0]==='p')pmid=i});
@@ -639,12 +640,12 @@ function openChapter(n){
  document.getElementById('body').innerHTML=html;addImgs(c);
  const prev=CHS.find(x=>x.no===c.no-1),next=CHS.find(x=>x.no===c.no+1);
  document.getElementById('chnav').innerHTML=`<a href="#read-${prev?prev.no:1}" class="${prev?'':'off'}">‹ ${en?'Prev':'ตอนก่อน'}</a><a href="#chapters">${en?'Contents':'สารบัญ'}</a><a href="#read-${next?next.no:1}" class="${next?'':'off'}">${en?'Next':'ตอนถัดไป'} ›</a>`;
- const card=next?`<a class="nextcard" href="#read-${next.no}"><small>${en?'Next · Chapter ':'อ่านต่อ ตอนที่ '}${next.no}</small><b>${esc(next.title)}</b>${next.blurb?`<span class="blurb">${esc(next.blurb)}</span>`:''}<span class="go">${en?'Read on':'อ่านตอนถัดไป'} · ${minTxt(next)}</span></a>`:`<p class="endmsg">${en?'To be continued':'โปรดติดตามตอนต่อไป'}</p>`;
+ const card=next?`<a class="nextcard" href="#read-${next.no}"><small>${next.sp?(en?'Next · Special':'อ่านต่อ ตอนพิเศษ'):(en?'Next · Chapter ':'อ่านต่อ ตอนที่ ')+next.no}</small><b>${esc(next.title)}</b>${next.blurb?`<span class="blurb">${esc(next.blurb)}</span>`:''}<span class="go">${en?'Read on':'อ่านตอนถัดไป'} · ${minTxt(next)}</span></a>`:`<p class="endmsg">${en?'To be continued':'โปรดติดตามตอนต่อไป'}</p>`;
  document.getElementById('endnav').outerHTML=`<div id="endnav">${card}<div class="endnav"><a href="${prev?'#read-'+prev.no:'#chapters'}">${prev?(en?'← Previous':'← ตอนก่อนหน้า'):(en?'← Contents':'← สารบัญ')}</a><a href="#chapters">${en?'Contents':'สารบัญ'}</a><a href="#home">${en?'Home':'หน้าแรก'}</a></div></div>`;
  window.scrollTo(0,0);
 }
 fetch('chapters.json').then(r=>r.json()).then(j=>{CHS=j;storyCount();renderChList();if(curCh<0)openChapter(-curCh);else if(location.hash.startsWith('#read'))openChapter(parseInt(location.hash.split('-')[1])||1)}).catch(()=>{});
-function storyCount(){const el=document.getElementById('story-count');if(el&&CHS.length)el.textContent=isEn()?`Part 1 · ${CHS.length} chapters`:`ภาค 1 · ${CHS.length} ตอน`}
+function storyCount(){const el=document.getElementById('story-count'),n=CHS.filter(c=>!c.sp).length;if(el&&n)el.textContent=isEn()?`Part 1 · ${n} chapters`:`ภาค 1 · ${n} ตอน`}
 renderChList();route();renderResume();navState();renderCards();
 const DE=[['The Hill','Hill district','Houses and shops stepping down the slope, where the evening sun climbs the wall one stone at a time.'],['Farmland','Hill district','Growing fields the city actually eats from, right beside where people live.'],['The Lake','City district','Still water, with vertical-garden towers mirrored on its surface at dusk.'],['The Coast','City district','Salt wind and reflected light from the far side of the city.']];
 const PE=[['Tim','Coffee shop owner','Brews every cup unhurried, and keeps one cup that has never been on the menu.'],['Non','Regular customer','Tall and broad-shouldered, with dark hair cropped short at the sides and a small beauty mark under the left eye. Sits on the short-legged chair beside the counter every day.']];
