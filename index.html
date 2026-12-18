@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+Thai:wght@200;300;400;600&family=Noto+Sans+Thai:wght@300;400;500&family=Sarabun:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#000000;--paper:#212932;--ink:#e6e1d6;--mute:#8f9aa3;--line:#2f3944;--accent:#a9bcc8;--warm:#c9b48f;--fs:1.18rem}
+:root{--bg:#121212;--paper:#212932;--ink:#e6e1d6;--mute:#8f9aa3;--line:#2f3944;--accent:#a9bcc8;--warm:#c9b48f;--fs:1.18rem}
 [data-theme=mist]{--bg:#e6e9ea;--paper:#eef0f0;--ink:#232a31;--mute:#5c666e;--line:#cfd5d8;--accent:#3f5666;--warm:#76624a}
 [data-theme=paper]{--bg:#ebe6db;--paper:#f2eee4;--ink:#2e2b27;--mute:#6b645c;--line:#d9d1c0;--accent:#46565e;--warm:#7a6446}
 .lat{font-family:'Marcellus',serif;letter-spacing:.3em;text-transform:uppercase}
@@ -104,7 +104,7 @@ h2{font-family:'Noto Serif Thai',serif;font-weight:400;font-size:clamp(1.6rem,4v
 .logo-hero{display:block;width:clamp(150px,19vw,220px);height:auto;margin:0 auto 1rem;filter:drop-shadow(0 2px 18px rgba(0,0,0,.35))}
 .logo-story{display:block;width:clamp(170px,26vw,250px);height:auto;margin:0 auto 2rem;opacity:.9}
 .logo-foot{display:block;width:76px;height:auto;margin:0 auto 1.1rem;opacity:.7}
-[data-theme=mist] .logo-foot,[data-theme=paper] .logo-foot{opacity:.8}
+[data-theme=mist] .logo-foot,[data-theme=paper] .logo-foot,[data-theme=sepia] .logo-foot{opacity:.8}
 footer{text-align:center;padding:3rem 1rem 4rem;color:var(--mute);font-size:.8rem;letter-spacing:.1em}
 .draft{position:fixed;left:.8rem;bottom:.8rem;font-size:.7rem;color:var(--mute);background:var(--paper);border:1px solid var(--line);padding:.2rem .7rem;border-radius:99px;z-index:20}
 
@@ -252,17 +252,18 @@ body.over-hero nav .brand,body.over-hero nav li a,body.over-hero nav button{colo
 .body p{text-indent:2em}
 .body .pov+p,.body .loc+p,.body .brk+p{text-indent:0}
 .loc{margin-bottom:2.6rem}
-[data-theme=paper]{--bg:#e4e4e4;--paper:#eeeeee;--ink:#3a3936;--mute:#5f5c57;--line:#cdcdcd}
+[data-theme=paper]{--bg:#f4f1ea;--paper:#fbf9f4;--ink:#2e2e2e;--mute:#5c574f;--line:#ddd6c8}
+[data-theme=sepia]{--bg:#f1e5cc;--paper:#f7eedc;--ink:#3b2e22;--mute:#665440;--line:#dccba8;--accent:#5a4530;--warm:#7a5a36}
 html{background:var(--bg)}
 
 .reader{max-width:35rem}
-.body p{font-family:'Sarabun','Noto Sans Thai',sans-serif;font-weight:400;font-size:var(--fs);line-height:1.95;margin-bottom:1.15em;letter-spacing:0;color:var(--ink)}
-html:not([data-theme]):has(body.reading){--bg:#000000;--paper:#27272a;--line:#36363a;--mute:#9a9a9e}
-html:not([data-theme]) .body p{color:#9A9A9E;letter-spacing:.01em;line-height:2}
+.body p{font-family:'Sarabun','Noto Sans Thai',sans-serif;font-weight:400;font-size:var(--fs);line-height:2.1;margin-bottom:1.15em;letter-spacing:0;color:var(--ink)}
+html:not([data-theme]):has(body.reading){--bg:#121212;--paper:#27272a;--line:#36363a;--mute:#9a9a9e}
+html:not([data-theme]) .body p{color:#dedede;letter-spacing:.01em;line-height:2.1}
 html:not([data-theme]) .body .loc{color:#CFCFCF;opacity:1}
 .body .pov+p::first-letter{font-size:1em;color:inherit}
-@media(max-width:640px){.reader{padding-left:1.4rem;padding-right:1.4rem}.body p{line-height:1.9;margin-bottom:1.1em}}
-@media(min-width:1024px){.reader{max-width:40rem}.body p{margin-bottom:1.5em;font-family:"Leelawadee UI","Leelawadee","Tahoma","Noto Sans Thai Looped","Sarabun",sans-serif}html:not([data-theme]):has(body.reading){--bg:#000000;--paper:#2c2c30}}
+@media(max-width:640px){.reader{padding-left:1.4rem;padding-right:1.4rem}.body p{line-height:2.05;margin-bottom:1.1em}}
+@media(min-width:1024px){.reader{max-width:40rem}.body p{margin-bottom:1.5em;font-family:"Leelawadee UI","Leelawadee","Tahoma","Noto Sans Thai Looped","Sarabun",sans-serif}html:not([data-theme]):has(body.reading){--bg:#121212;--paper:#2c2c30}}
 .tools{padding:.35rem .6rem;gap:.15rem;align-items:center}
 .tools button{font-size:.95rem;color:var(--ink)}
 .tools #fm{font-size:.85rem}.tools #fp{font-size:1.2rem}
@@ -453,7 +454,7 @@ html:not([data-theme]) .body .loc{color:#CFCFCF;opacity:1}
 <div class="chnav" id="chnav"></div>
 <div class="tools" id="tools">
   <button id="fm" aria-label="ตัวอักษรเล็กลง">ก−</button><button id="fp" aria-label="ตัวอักษรใหญ่ขึ้น">ก+</button><span class="sep"></span>
-  <button data-t="" data-en="Night">กลางคืน</button><button data-t="mist" data-en="Mist">หมอก</button><button data-t="paper" data-en="Paper">กระดาษ</button>
+  <button data-t="" data-en="Night">กลางคืน</button><button data-t="mist" data-en="Mist">หมอก</button><button data-t="paper" data-en="Paper">กระดาษ</button><button data-t="sepia" data-en="Sepia">ซีเปีย</button>
 </div>
 <div class="draft" data-en="Draft · all images are placeholders">แบบร่าง · ภาพทั้งหมดเป็นภาพจำลอง</div>
 <footer><img class="logo-foot" src="img/logo.webp" alt="" width="640" height="633" loading="lazy">© Vobvap · พิลานั้นที่ผมรัก (The Gate Keeper)</footer>
@@ -570,7 +571,7 @@ document.getElementById('body').addEventListener('click',()=>document.body.class
 
 // reader prefs
 let fs=1.18;
-try{let v=parseFloat(localStorage.getItem('pila-fs'));if(v===1.18&&innerWidth>=1024)v=0;fs=v||(innerWidth<640?1.22:innerWidth>=1024?1.36:1.18)}catch(e){}
+try{let v=parseFloat(localStorage.getItem('pila-fs'));if(v===1.18&&innerWidth>=1024)v=0;fs=v||(innerWidth<640?1.3:innerWidth>=1024?1.44:1.26)}catch(e){}
 function readTheme(){let t=null;try{t=localStorage.getItem('pila-th')}catch(e){}return t===null?'paper':t}
 function applyTheme(on){const t=on?readTheme():'';if(t)document.documentElement.dataset.theme=t;else document.documentElement.removeAttribute('data-theme');tools.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('cur',on&&b.dataset.t===t))}
 const setFs=save=>{document.documentElement.style.setProperty('--fs',fs+'rem');if(save)try{localStorage.setItem('pila-fs',fs)}catch(e){}};
