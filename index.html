@@ -14,7 +14,7 @@
 <!-- รูปพรีวิวเวลาแชร์ลิงก์: เมื่อมีภาพจริง ใส่ไฟล์ไว้ในโฟลเดอร์นี้แล้วเพิ่มบรรทัด <meta property="og:image" content="https://vobvap.github.io/pila/ชื่อไฟล์.jpg"> -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+Thai:wght@200;300;400;600&family=Noto+Sans+Thai:wght@300;400;500&family=Sarabun:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+Thai:wght@200;300;400;600&family=Noto+Sans+Thai:wght@300;400;500&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#121212;--paper:#212932;--ink:#e6e1d6;--mute:#8f9aa3;--line:#2f3944;--accent:#a9bcc8;--warm:#c9b48f;--fs:1.18rem}
 [data-theme=mist]{--bg:#e6e9ea;--paper:#eef0f0;--ink:#232a31;--mute:#5c666e;--line:#cfd5d8;--accent:#3f5666;--warm:#76624a}
@@ -104,7 +104,7 @@ h2{font-family:'Noto Serif Thai',serif;font-weight:400;font-size:clamp(1.6rem,4v
 .logo-hero{display:block;width:clamp(150px,19vw,220px);height:auto;margin:0 auto 1rem;filter:drop-shadow(0 2px 18px rgba(0,0,0,.35))}
 .logo-story{display:block;width:clamp(170px,26vw,250px);height:auto;margin:0 auto 2rem;opacity:.9}
 .logo-foot{display:block;width:76px;height:auto;margin:0 auto 1.1rem;opacity:.7}
-[data-theme=mist] .logo-foot,[data-theme=paper] .logo-foot,[data-theme=sepia] .logo-foot{opacity:.8}
+[data-theme=mist] .logo-foot,[data-theme=paper] .logo-foot,[data-theme=sepia] .logo-foot,[data-theme=lavender] .logo-foot{opacity:.8}
 footer{text-align:center;padding:3rem 1rem 4rem;color:var(--mute);font-size:.8rem;letter-spacing:.1em}
 .draft{position:fixed;left:.8rem;bottom:.8rem;font-size:.7rem;color:var(--mute);background:var(--paper);border:1px solid var(--line);padding:.2rem .7rem;border-radius:99px;z-index:20}
 
@@ -254,6 +254,8 @@ body.over-hero nav .brand,body.over-hero nav li a,body.over-hero nav button{colo
 .loc{margin-bottom:2.6rem}
 [data-theme=paper]{--bg:#f4f1ea;--paper:#fbf9f4;--ink:#2e2e2e;--mute:#5c574f;--line:#ddd6c8}
 [data-theme=sepia]{--bg:#f1e5cc;--paper:#f7eedc;--ink:#3b2e22;--mute:#665440;--line:#dccba8;--accent:#5a4530;--warm:#7a5a36}
+[data-theme=lavender]{--bg:#dcdbf3;--paper:#e8e7f8;--ink:#000000;--mute:#3d3b5c;--line:#c3c1e3;--accent:#3a3870;--warm:#4a3f7a}
+[data-theme=lavender] .body p{font-weight:600;font-size:calc(var(--fs) * 1.12)}
 html{background:var(--bg)}
 
 .reader{max-width:35rem}
@@ -454,7 +456,7 @@ html:not([data-theme]) .body .loc{color:#CFCFCF;opacity:1}
 <div class="chnav" id="chnav"></div>
 <div class="tools" id="tools">
   <button id="fm" aria-label="ตัวอักษรเล็กลง">ก−</button><button id="fp" aria-label="ตัวอักษรใหญ่ขึ้น">ก+</button><span class="sep"></span>
-  <button data-t="" data-en="Night">กลางคืน</button><button data-t="mist" data-en="Mist">หมอก</button><button data-t="paper" data-en="Paper">กระดาษ</button><button data-t="sepia" data-en="Sepia">ซีเปีย</button>
+  <button data-t="" data-en="Night">กลางคืน</button><button data-t="mist" data-en="Mist">หมอก</button><button data-t="paper" data-en="Paper">กระดาษ</button><button data-t="sepia" data-en="Sepia">ซีเปีย</button><button data-t="lavender" data-en="Lavender">ม่วงฟ้า</button>
 </div>
 <div class="draft" data-en="Draft · all images are placeholders">แบบร่าง · ภาพทั้งหมดเป็นภาพจำลอง</div>
 <footer><img class="logo-foot" src="img/logo.webp" alt="" width="640" height="633" loading="lazy">© Vobvap · พิลานั้นที่ผมรัก (The Gate Keeper)</footer>
