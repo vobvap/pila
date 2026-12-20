@@ -662,7 +662,8 @@ const gE=s=>esc(String(s||'')).replace(/"/g,'&quot;');
 const gThai=['','หนึ่ง','สอง','สาม','สี่','ห้า'];
 function gItem(it){
  if(it.card){const c=CARDS.find(x=>x.id===it.card);if(!c)return null;const src='img/char-'+c.id+'.jpg';return{src,thumb:src,cap:c.n,cap_en:c.ne,ch:c.ch||0}}
- return{src:'img/gallery/'+it.f+'.webp',thumb:'img/gallery/thumb/'+it.f+'.webp',cap:it.cap||'',cap_en:it.cap_en||it.cap||'',ch:it.ch||0};
+ const ext=it.ext||'webp';
+ return{src:'img/gallery/'+it.f+'.'+ext,thumb:'img/gallery/thumb/'+it.f+'.'+ext,cap:it.cap||'',cap_en:it.cap_en||it.cap||'',ch:it.ch||0};
 }
 function renderGallery(){
  const tabs=document.getElementById('g-parts'),w=document.getElementById('g-wrap');if(!tabs||!GAL)return;
