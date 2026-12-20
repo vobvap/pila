@@ -12,7 +12,18 @@
           {"card": "tim"}, {"card": "non"}, {"card": "pailin"}, {"card": "komen"}, {"card": "sing"},
           {"card": "oil"}, {"card": "sun"}, {"card": "wit"}, {"card": "naris"}, {"card": "nim"}
         ]},
-        {"id": "moments", "name": "ช่วงเวลาในเรื่อง", "en": "Moments", "items": []}
+        {"id": "moments", "name": "ช่วงเวลาในเรื่อง", "en": "Moments", "items": [
+          {"f": "p1-ep01-01", "ext": "jpg", "ch": 1, "cap": "ตอนที่ 1 · รถทัวร์จากโคราชสู่เขาใหญ่ 11.30 น.", "cap_en": "Ep. 1 · Tour bus from Korat to Khao Yai, 11:30 AM"},
+          {"f": "p1-ep01-02", "ext": "jpg", "ch": 1, "cap": "ตอนที่ 1 · หน้าประตูรั้วบ้านร้าง คืนที่แหวนของตาร้อนวาบ", "cap_en": "Ep. 1 · At the abandoned iron gate when Grandfather's ring burned red"},
+          {"f": "p1-ep01-03", "ext": "jpg", "ch": 1, "cap": "ตอนที่ 1 · หลุดเข้าป่าเหนือ ดึงมีดเดินป่าสีเงินเก่าออกจากลำต้นไม้", "cap_en": "Ep. 1 · Pulling the weathered silver forest knife from a mossy trunk"},
+          {"f": "p1-ep01-04", "ext": "jpg", "ch": 1, "cap": "ตอนที่ 1 · มีดเดินป่าด้ามเงินแกะสลัก และแหวนพลอยโกเมน", "cap_en": "Ep. 1 · The ornate silver-hilted Thai forest knife and garnet ring"},
+          {"f": "p1-ep01-05", "ext": "jpg", "ch": 1, "cap": "ตอนที่ 1 · ฟ้าม่วงบนกิ่งต้นไม้ เหลาปลายไม้แหลมท่ามกลางความหนาว", "cap_en": "Ep. 1 · Violet dusk high in the tree, whittling a wooden spear"},
+          {"f": "p1-ep01-06", "ext": "jpg", "ch": 1, "cap": "ตอนที่ 1 · กลางดึก เสมิญย์หมอบจ้องขึ้นมาจากเงามืดใต้ต้นไม้", "cap_en": "Ep. 1 · Midnight — the giant tiger crouching in the shadows below"},
+          {"f": "p1-ep01-07", "ext": "jpg", "ch": 1, "cap": "ตอนที่ 1 · ยันตัวยืนบนกิ่งสูง แทงไม้แหลมสวนลงหว่างคิ้วเสือ", "cap_en": "Ep. 1 · Braced high on the branch, thrusting the wooden spear downward"},
+          {"f": "p1-ep01-08", "ext": "jpg", "ch": 1, "cap": "ตอนที่ 1 · ท่านพิลาบนหลังควายเผือก ชี้ทางออกจากป่าเข้าสู่หมอก", "cap_en": "Ep. 1 · Lord Pila atop the albino buffalo pointing the way out"},
+          {"f": "p1-ep01-09", "ext": "jpg", "ch": 1, "cap": "ตอนที่ 1 · รุ่งเช้าในหมอกขาว เดินโซเซถือมีดลากไม้แหลม", "cap_en": "Ep. 1 · Early dawn white mist, stumbling onward through the forest"},
+          {"f": "p1-ep01-10", "ext": "jpg", "ch": 1, "cap": "ตอนที่ 1 · ริมบึงน้ำใสป่าไผ่ เจอ “นน” เป็นครั้งแรก", "cap_en": "Ep. 1 · By the crystal-clear forest pond — meeting Non for the first time"}
+        ]}
       ]
     },
     {"no": 2, "open": false, "groups": []},
