@@ -1,13 +1,21 @@
 {
-  "_วิธีใส่ภาพ": "วางไฟล์ภาพเต็มที่ img/gallery/ชื่อไฟล์.webp และภาพย่อที่ img/gallery/thumb/ชื่อไฟล์.webp แล้วเพิ่มบรรทัดใน items ของหมวดนั้น เช่น {\"f\":\"p1-city-001\",\"cap\":\"คำบรรยาย\",\"ch\":3} ใส่ ch เมื่อภาพเผยเรื่องของตอนนั้น คนอ่านจะเห็นภาพเมื่ออ่านถึงตอนนั้นแล้ว ถ้าเป็นการ์ดตัวละครใช้ {\"card\":\"tim\"}",
+  "_วิธีใส่ภาพ": "วางไฟล์ภาพเต็มที่ img/gallery/ชื่อไฟล์.jpg (หรือ .webp) และภาพย่อที่ img/gallery/thumb/ชื่อไฟล์.jpg แล้วเพิ่มบรรทัดใน items ของหมวดนั้น เช่น {\"f\":\"p1-city-01\",\"ext\":\"jpg\",\"cap\":\"คำบรรยาย\",\"ch\":1} ใส่ ch เมื่อภาพเผยเรื่องของตอนนั้น คนอ่านจะเห็นภาพเมื่ออ่านถึงตอนนั้นแล้ว ถ้าเป็นการ์ดตัวละครใช้ {\"card\":\"tim\"}",
   "parts": [
     {
       "no": 1, "open": true,
-      "sub": "เมืองที่ดูเวลาจากแดด ร้านกาแฟเชิงเนิน และคนที่เพิ่งเดินเข้ามา",
-      "sub_en": "A city that tells time by the sun, a coffee shop at the foot of the hill, and someone who has only just arrived.",
+      "sub": "เมืองที่ดูเวลาจากแดด เก็บวิธีอยู่ ทิ้งความลำบาก และกาแฟแก้วหนึ่งที่ไม่เคยอยู่ในเมนู",
+      "sub_en": "A city that tells time by the sun, keeps the warmth of Thai living without its hardships, and serves one cup never on the menu.",
       "groups": [
-        {"id": "city", "name": "เมืองและย่าน", "en": "The city", "items": []},
-        {"id": "shop", "name": "ร้านของทิม", "en": "Tim's shop", "items": []},
+        {"id": "city", "name": "เมืองและย่าน", "en": "The city", "items": [
+          {"f": "p1-city-01", "ext": "jpg", "ch": 1, "cap": "ริมทะเลสาบพิลา ยามห้าโมงเย็น — ตึกสวนแนวตั้งและทางเดินหินไร้สายไฟ", "cap_en": "Pila lakeside at 5 PM — vertical-garden towers and spotless stone paths with zero overhead wires"},
+          {"f": "p1-city-02", "ext": "jpg", "ch": 1, "cap": "เขตเนิน — บ้านเรือนไทยร่วมสมัยไล่ระดับตามเชิงเนินภายใต้แสงแดดอุ่น", "cap_en": "The Hill district — contemporary Thai-Indochine houses stepping gently down the sunlit slope"},
+          {"f": "p1-city-03", "ext": "jpg", "ch": 1, "cap": "ย่านเกษตรกรรม — แปลงปลูกขั้นบันไดที่เมืองกินได้จริง พร้อมดรอยด์ผู้ช่วย", "cap_en": "Farmland quarter — terraced edible gardens right beside hillside homes with a quiet helper droid"},
+          {"f": "p1-city-04", "ext": "jpg", "ch": 1, "cap": "เขตชายทะเล — รถไฟฟ้าสายชายทะเลเลียบหน้าผาสู่ทะเลสีเงินอมม่วง", "cap_en": "The Coast — the silent coastal train curving along sunlit cliffs over silver-violet water"}
+        ]},
+        {"id": "shop", "name": "ร้านของทิม", "en": "Tim's shop", "items": [
+          {"f": "p1-shop-01", "ext": "jpg", "ch": 1, "cap": "ร้านกาแฟเชิงเนิน — คอตเทจปูนฉาบ บันไดสามขั้น และต้นปีบหน้าร้านยามแดดห้าโมง", "cap_en": "Tim's shop at the foot of the hill — warm plaster cottage, three stone steps, and the Indian cork tree at 5 PM"},
+          {"f": "p1-shop-02", "ext": "jpg", "ch": 1, "cap": "แสงแดดลอดม่านโปร่ง — แก้วสีทับทิมข้างหน้าต่างไม้สัก และความเงียบที่อบอุ่นระหว่างทิมกับนน", "cap_en": "Afternoon light through sheer curtains — ruby iced drink on teak wood and quiet warmth between Tim and Non"}
+        ]},
         {"id": "people", "name": "ผู้คน", "en": "People", "items": [
           {"card": "tim"}, {"card": "non"}, {"card": "pailin"}, {"card": "komen"}, {"card": "sing"},
           {"card": "oil"}, {"card": "sun"}, {"card": "wit"}, {"card": "naris"}, {"card": "nim"}
@@ -22,7 +30,7 @@
           {"f": "p1-ep01-07", "ext": "jpg", "ch": 1, "cap": "ตอนที่ 1 · ยันตัวยืนบนกิ่งสูง แทงไม้แหลมสวนลงหว่างคิ้วเสือ", "cap_en": "Ep. 1 · Braced high on the branch, thrusting the wooden spear downward"},
           {"f": "p1-ep01-08", "ext": "jpg", "ch": 1, "cap": "ตอนที่ 1 · ท่านพิลาบนหลังควายเผือก ชี้ทางออกจากป่าเข้าสู่หมอก", "cap_en": "Ep. 1 · Lord Pila atop the albino buffalo pointing the way out"},
           {"f": "p1-ep01-09", "ext": "jpg", "ch": 1, "cap": "ตอนที่ 1 · รุ่งเช้าในหมอกขาว เดินโซเซถือมีดลากไม้แหลม", "cap_en": "Ep. 1 · Early dawn white mist, stumbling onward through the forest"},
-          {"f": "p1-ep01-10", "ext": "jpg", "ch": 1, "cap": "ตอนที่ 1 · ริมบึงน้ำใสป่าไผ่ เจอ “นน” เป็นครั้งแรก", "cap_en": "Ep. 1 · By the crystal-clear forest pond — meeting Non for the first time"}
+          {"f": "p1-ep01-10-wai", "ext": "jpg", "ch": 1, "cap": "ตอนที่ 1 · ริมบึงน้ำใสป่าไผ่ นนคุกเข่าพนมมือไหว้ป่าเหนือ — พบกันครั้งแรก", "cap_en": "Ep. 1 · By the emerald bamboo pond, Non kneeling in quiet prayer — their first meeting"}
         ]}
       ]
     },
