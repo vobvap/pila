@@ -11,64 +11,61 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500&family=Noto+Serif+Thai:wght@300;400;500;600&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e8d8b2;--surface:#efe2c0;--paper:#dccb9f;--ink:#3a3936;--mute:#5a5340;--line:#c9b88a;--warm:#6f4a1a;--deep:#2c2a24;--garnet:#8f242e;--fs:1.24rem}
-[data-theme=night]{--bg:#1c1c1e;--surface:#252527;--paper:#2c2c2e;--ink:#c9b48f;--mute:#a89c84;--line:#3a3a3c;--warm:#c9b48f;--deep:#d9c7a3}
-[data-theme=mist]{--bg:#e7ecea;--surface:#f1f5f3;--paper:#dce3e0;--ink:#232b29;--mute:#55615e;--line:#c7d1cd;--warm:#7c6548;--deep:#1e2b27}
-[data-theme=sepia]{--bg:#efe3ca;--surface:#f6ecd8;--paper:#e6d6b5;--ink:#34291e;--mute:#64533f;--line:#d4c09c;--warm:#7d582e;--deep:#2d2419}
+:root{--bg:#f3f1ec;--surface:#f8f7f3;--paper:#e7e4dc;--ink:#34332f;--mute:#5c5a53;--line:#d7d3c9;--warm:#6b6558;--deep:#2a2927;--garnet:#8f242e;--fs:1.28rem}
+[data-theme=night]{--bg:#1f1f21;--surface:#272729;--paper:#2d2d30;--ink:#cbc7bf;--mute:#9d988e;--line:#3a3a3d;--warm:#b0aa9e;--deep:#dedad2}
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Thai',system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+body{background:var(--bg);color:var(--ink);font-family:'Sarabun','IBM Plex Sans Thai',system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:46rem;margin:0 auto;padding:2.2rem 1.35rem 6rem}
+.wrap{max-width:42rem;margin:0 auto;padding:2.2rem 1.35rem 7rem}
 .top{display:flex;justify-content:space-between;font-size:.88rem;color:var(--mute);margin-bottom:2rem}
 .top a:hover{color:var(--warm)}
-h1{font-family:'Noto Serif Thai',serif;font-weight:400;font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.4}
+h1{font-family:'Sarabun',sans-serif;font-weight:400;font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.4}
 .note{margin:1rem 0 2rem;padding:.9rem 1.1rem;background:var(--surface);border:1px dashed var(--line);border-radius:6px;font-size:.92rem;color:var(--mute)}
-h2.cat{font-family:'Noto Serif Thai',serif;font-weight:500;font-size:1.3rem;margin:2.6rem 0 .4rem;color:var(--warm)}
+h2.cat{font-family:'Sarabun',sans-serif;font-weight:400;font-size:1.3rem;margin:2.6rem 0 .4rem;color:var(--warm)}
 ul{list-style:none;padding:0}
 li a{display:flex;gap:1rem;align-items:baseline;padding:.85rem .5rem;border-bottom:1px solid var(--line)}
 li a:hover,li.last a{background:var(--surface)}
-.n{font-family:'Noto Serif Thai',serif;color:var(--warm);min-width:5.4rem;font-size:.88rem}
-.t{font-family:'Noto Serif Thai',serif;font-size:1.05rem;flex:1}
-.m{font-size:.78rem;color:var(--mute);white-space:nowrap}
+.n{color:var(--mute);min-width:6rem;font-size:.98rem}
+.t{font-size:1.18rem;flex:1}
+.m{font-size:.88rem;color:var(--mute);white-space:nowrap}
 .here{font-size:.7rem;color:#faf6ec;background:var(--garnet);border-radius:99px;padding:.05rem .5rem;margin-left:.4rem}
-.reader{max-width:41rem;margin:0 auto;padding:1.5rem 1.35rem 8rem}
-.reader h1{margin-top:.4rem}
-.kick{font-size:.82rem;color:var(--warm);letter-spacing:.04em}
+.reader{max-width:calc(var(--fs) * 30);margin:0 auto;padding:1.5rem 1.35rem 8rem;font-size:var(--fs)}
+.reader h1{margin-top:.4rem;font-size:1.5em}
+.kick{font-size:.95rem;color:var(--mute)}
 .body{margin-top:2rem;text-align:left}
-.body p{font-family:'Sarabun','IBM Plex Sans Thai',sans-serif;font-weight:400;font-size:var(--fs);line-height:2;margin-bottom:1.15em;text-indent:2em;color:var(--ink)}
-.body .pov{text-align:center;margin:3.2rem 0 1.2rem;font-size:1.02rem;font-weight:500;color:var(--warm)}
-.body .loc{text-align:center;font-family:'Noto Serif Thai',serif;font-size:1rem;line-height:1.7;color:var(--mute);margin:-.2rem 0 2.2rem}
+.body p{font-family:'Sarabun','IBM Plex Sans Thai',sans-serif;font-weight:400;font-size:1em;line-height:2;margin-bottom:1.15em;text-indent:2em;color:var(--ink)}
+.body .pov{text-align:center;margin:3.2rem 0 1.2rem;font-size:1.05em;font-weight:500;color:var(--warm)}
+.body .loc{text-align:center;font-family:'Sarabun',sans-serif;font-size:1em;line-height:1.7;color:var(--mute);margin:-.2rem 0 2.2rem}
 .body .brk{text-align:center;color:var(--warm);margin:3rem 0;letter-spacing:.45em;font-size:.82rem;opacity:.85}
 .body .pov+p,.body .loc+p,.body .brk+p{text-indent:0}
 .endnav{display:flex;justify-content:space-between;gap:.6rem;margin-top:3rem;font-size:.92rem}
 .endnav a{flex:1;text-align:center;border:1px solid var(--line);border-radius:6px;padding:.8rem .4rem;background:var(--surface)}
 .endnav a.off{visibility:hidden}
-.tools{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));display:none;gap:.1rem;background:color-mix(in srgb,var(--surface) 95%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;padding:.3rem .5rem;transition:transform .25s,opacity .25s}
-.tools.on{display:flex}
+.tools{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));display:flex;gap:.1rem;background:color-mix(in srgb,var(--surface) 95%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;padding:.3rem .5rem;transition:transform .25s,opacity .25s}
 .tools.hide{transform:translateY(160%);opacity:0;pointer-events:none}
 .tools button{background:none;border:0;color:var(--ink);font:inherit;font-size:.86rem;padding:.3rem .7rem;border-radius:99px;min-height:2.5rem;cursor:pointer}
 .tools button.cur{background:var(--deep);color:var(--bg)}
-@media(min-width:1024px){.reader{max-width:41rem}.body p{font-size:1.36rem}}
+@media(min-width:740px){.wrap{max-width:46rem}.note{font-size:1rem}}
 @media(max-width:680px){.tools{max-width:calc(100vw - 2rem);overflow-x:auto}}
 </style>
 </head>
 <body>
 <div id="list" class="wrap"></div>
 <div id="read" class="reader" style="display:none"></div>
-<div class="tools" id="tools"><button id="fm">ก−</button><button id="fp">ก+</button><button data-t="paper">กระดาษ</button><button data-t="sepia">ซีเปีย</button><button data-t="mist">หมอก</button><button data-t="night">กลางคืน</button></div>
+<div class="tools" id="tools"><button id="fm">ก−</button><button id="fp">ก+</button><button data-t="paper">กลางวัน</button><button data-t="night">กลางคืน</button></div>
 <script>
 const K='old-';
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-let IDX=[],fs=parseFloat(LS(K+'fs'))||(innerWidth<640?1.24:innerWidth>=1024?1.36:1.22);
+let IDX=[],fs=parseFloat(LS(K+'fs2'))||(innerWidth<640?1.24:innerWidth>=1024?1.36:innerWidth>=740?1.42:1.28);
 const PARTS={1:'ภาค 1',2:'ภาค 2',3:'ภาค 3'};
 const min=c=>Math.max(1,Math.round(c/900))+' นาที';
 const lab=c=>c.kind==='main'?'ตอนที่ '+c.no:'พิเศษ '+c.sp;
-function theme(){let t=LS('pila-th');if(!t){try{t=matchMedia('(prefers-color-scheme: light)').matches?'paper':'night'}catch(e){t='night'}}document.documentElement.dataset.theme=t;document.querySelectorAll('#tools [data-t]').forEach(b=>b.classList.toggle('cur',b.dataset.t===t));document.documentElement.style.setProperty('--fs',fs+'rem')}
+function theme(){let t=LS('pila-th');if(t!=='paper'&&t!=='night')t=null;if(!t){try{t=matchMedia('(prefers-color-scheme: light)').matches?'paper':'night'}catch(e){t='night'}}document.documentElement.dataset.theme=t;document.querySelectorAll('#tools [data-t]').forEach(b=>b.classList.toggle('cur',b.dataset.t===t));document.documentElement.style.setProperty('--fs',fs+'rem')}
 document.querySelectorAll('#tools [data-t]').forEach(b=>b.onclick=()=>{LS('pila-th',b.dataset.t);theme()});
-fm.onclick=()=>{fs=Math.max(1,+(fs-.08).toFixed(2));LS(K+'fs',fs);theme()};
-fp.onclick=()=>{fs=Math.min(1.72,+(fs+.08).toFixed(2));LS(K+'fs',fs);theme()};
+fm.onclick=()=>{fs=Math.max(1,+(fs-.08).toFixed(2));LS(K+'fs2',fs);theme()};
+fp.onclick=()=>{fs=Math.min(1.72,+(fs+.08).toFixed(2));LS(K+'fs2',fs);theme()};
 function renderList(){
   const last=parseInt(LS(K+'last'));
   let h=`<div class="top"><a href="../">← กลับหน้าพิลา</a><span>ฉบับทับซ้อน</span></div><h1>ฉบับทับซ้อน · ต้นฉบับเดิม</h1><div class="note">นี่คือนิยายฉบับเดิมที่เขียนไว้ก่อนปรับโครงภาค 1 ใหม่ ลงไว้เป็นหมวดแยกเพื่อทดลองอ่านให้ลื่นไหล เนื้อเรื่องอาจต่างจากฉบับหลักและมีสปอยล์ทั้งเรื่อง</div>`;
@@ -95,8 +92,8 @@ let cur=-1,lastY=0;
 addEventListener('scroll',()=>{if(cur<0)return;const d=document.documentElement,m=d.scrollHeight-d.clientHeight;if(m>0)LS(K+'sc-'+cur,(scrollY/m).toFixed(3));if(scrollY>lastY+8&&scrollY>200)tools.classList.add('hide');else if(scrollY<lastY-8)tools.classList.remove('hide');lastY=scrollY},{passive:true});
 function route(){
   const m=/^#r(\d+)$/.exec(location.hash);
-  if(m){cur=+m[1];list.style.display='none';read.style.display='';tools.classList.add('on');tools.classList.remove('hide');openCh(cur)}
-  else{cur=-1;read.style.display='none';list.style.display='';tools.classList.remove('on');document.title='ฉบับทับซ้อน · พิลานั้นที่ผมรัก';renderList()}
+  if(m){cur=+m[1];list.style.display='none';read.style.display='';tools.classList.remove('hide');openCh(cur)}
+  else{cur=-1;read.style.display='none';list.style.display='';tools.classList.remove('hide');document.title='ฉบับทับซ้อน · พิลานั้นที่ผมรัก';renderList()}
 }
 theme();
 fetch('index.json?v='+(window.V||1)).then(r=>r.json()).then(j=>{IDX=j;route();addEventListener('hashchange',route)});
