@@ -39,9 +39,9 @@
   --fs:1.18rem;
 }
 /* Reader Themes (all 5 eye-comfort modes preserved) */
-[data-theme=night]{--bg:#1c1c1e;--surface:#252527;--paper:#2c2c2e;--ink:#c9b48f;--mute:#a89c84;--line:#3a3a3c;--olive:#9a8e6e;--deep:#d9c7a3;--warm:#c9b48f;--garnet:#b34045}
+[data-theme=night]{--bg:#1f1f21;--surface:#272729;--paper:#2d2d30;--ink:#cbc7bf;--mute:#9d988e;--line:#3a3a3d;--olive:#9d988e;--deep:#dedad2;--warm:#b0aa9e;--garnet:#b34045}
 [data-theme=mist]{--bg:#e7ecea;--surface:#f1f5f3;--paper:#dce3e0;--ink:#232b29;--mute:#55615e;--line:#c7d1cd;--olive:#465f57;--deep:#1e2b27;--warm:#7c6548;--garnet:#8f242e}
-[data-theme=paper]{--bg:#e8d8b2;--surface:#efe2c0;--paper:#dccb9f;--ink:#3a3936;--mute:#5a5340;--line:#c9b88a;--olive:#546247;--deep:#2c2a24;--warm:#6f4a1a;--garnet:#8f242e}
+[data-theme=paper]{--bg:#f3f1ec;--surface:#f8f7f3;--paper:#e7e4dc;--ink:#34332f;--mute:#5c5a53;--line:#d7d3c9;--olive:#5c5a53;--deep:#2a2927;--warm:#6b6558;--garnet:#8f242e}
 [data-theme=sepia]{--bg:#efe3ca;--surface:#f6ecd8;--paper:#e6d6b5;--ink:#34291e;--mute:#64533f;--line:#d4c09c;--olive:#5a5238;--deep:#2d2419;--warm:#7d582e;--garnet:#8a272f}
 [data-theme=lavender]{--bg:#dcdbf3;--surface:#e8e7f8;--paper:#d0cef0;--ink:#000000;--mute:#3d3b5c;--line:#bcb9df;--olive:#3a3870;--deep:#262452;--warm:#4a3f7a;--garnet:#7d1f36}
 [data-theme=lavender] .body p{font-weight:600;font-size:calc(var(--fs) * 1.12)}
@@ -287,8 +287,15 @@ h2{font-family:'Noto Serif Thai',serif;font-weight:400;font-size:clamp(1.65rem,3
 .cat-links span{font-size:.82rem;color:var(--mute);line-height:1.5}
 @media(max-width:520px){.cat-links{gap:.6rem}.cat-links a{padding:.85rem .85rem}.cat-links b{font-size:1rem}.cat-links span{font-size:.78rem}}
 @media(max-width:780px){nav li.nav-x{display:none}}
+
+/* Plain sans (no loops) in contents + reader, normal weight */
+#v-chapters h2,#v-chapters .chlist .n,#v-chapters .chlist .t,#v-chapters .resumecard b,#v-chapters .cat-links b,#v-read h1,.body .loc,.nextcard b,.endmsg,.engage-bar b{font-family:'Sarabun','IBM Plex Sans Thai',sans-serif;font-weight:400}
+#v-chapters .chlist .n{color:var(--mute);font-size:.95rem}
+#v-chapters .chlist .t{font-size:1.18rem}
+#v-chapters .chlist .m{font-size:.88rem;color:var(--mute)}
+@media(min-width:740px){#v-chapters .ch-wrap{max-width:46rem}#v-chapters .chlist .t{font-size:1.3rem}#v-chapters .chlist .n{font-size:1rem}.body .loc{font-size:1.15rem}}
 /* Reader */
-.reader{max-width:38rem;margin:0 auto;padding:clamp(2.5rem,7vw,4.8rem) 1.35rem 6.5rem}
+/*W*/.reader{max-width:calc(var(--fs) * 30);margin:0 auto;padding:clamp(2.5rem,7vw,4.8rem) 1.35rem 6.5rem}
 .reader .head{text-align:center;margin-bottom:2.8rem}
 .reader .head .eyebrow{display:block;color:var(--olive)}
 .reader h1{font-family:'Noto Serif Thai',serif;font-weight:400;font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.45;margin-top:.45rem;color:var(--ink)}
@@ -304,7 +311,7 @@ h2{font-family:'Noto Serif Thai',serif;font-weight:400;font-size:clamp(1.65rem,3
 .fig img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:var(--paper);box-shadow:0 10px 28px rgba(35,40,34,.12)}
 .fig figcaption{font-size:.8rem;color:var(--mute);text-align:center;margin-top:.55rem;font-family:'Noto Serif Thai',serif}
 @media(max-width:640px){.reader{padding-inline:1.35rem}.fig{margin-inline:-1.35rem}.fig img{border-radius:0}}
-@media(min-width:1024px){.reader{max-width:41rem}.body p{margin-bottom:1.4em;font-family:"Leelawadee UI","Leelawadee","Sarabun","IBM Plex Sans Thai",sans-serif}}
+@media(min-width:1024px){.body p{margin-bottom:1.4em;font-family:"Leelawadee UI","Leelawadee","Sarabun","IBM Plex Sans Thai",sans-serif}}
 
 /* Floating Reader Controls */
 .tools,.chnav{position:fixed;bottom:1rem;display:none;align-items:center;background:color-mix(in srgb,var(--surface) 95%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;padding:.3rem .5rem;box-shadow:0 8px 26px rgba(24,28,22,.12);z-index:25;transition:transform .3s,opacity .3s}
@@ -683,7 +690,7 @@ footer{text-align:center;padding:3rem 1.2rem 4.2rem;color:var(--mute);font-size:
   <button id="fm" aria-label="ตัวอักษรเล็กลง">ก−</button>
   <button id="fp" aria-label="ตัวอักษรใหญ่ขึ้น">ก+</button>
   <span class="sep"></span>
-  <button data-t="paper" data-en="Paper">กระดาษ</button>
+  <button data-t="paper" data-en="Day">กลางวัน</button>
   <button data-t="sepia" data-en="Sepia">ซีเปีย</button>
   <button data-t="mist" data-en="Mist">หมอก</button>
   <button data-t="lavender" data-en="Lavender">ม่วงฟ้า</button>
@@ -930,14 +937,14 @@ function renderChList(){
 
 /* Reader */
 let fs=1.18;
-try{let v=parseFloat(LS('pila-fs'));if(v===1.18&&innerWidth>=1024)v=0;fs=v||(innerWidth<640?1.24:innerWidth>=1024?1.36:1.22)}catch(e){}
+try{let v=parseFloat(LS('pila-fs2'));fs=v||(innerWidth<640?1.24:innerWidth>=1024?1.36:innerWidth>=740?1.42:1.28)}catch(e){}
 function readTheme(){let t=LS('pila-th');if(t)return t;try{return matchMedia('(prefers-color-scheme: light)').matches?'paper':'night'}catch(e){return 'night'}}
-function applyTheme(on){
+function applyTheme(on){/*on = reader or contents*/
   const t=on?readTheme():'';
   if(t)document.documentElement.dataset.theme=t;else document.documentElement.removeAttribute('data-theme');
   document.querySelectorAll('#tools [data-t]').forEach(b=>b.classList.toggle('cur',on&&b.dataset.t===t));
 }
-const setFs=save=>{document.documentElement.style.setProperty('--fs',fs+'rem');if(save)LS('pila-fs',fs)};
+const setFs=save=>{document.documentElement.style.setProperty('--fs',fs+'rem');if(save)LS('pila-fs2',fs)};
 setFs();
 document.getElementById('fm').onclick=()=>{fs=Math.max(1,+(fs-.08).toFixed(2));setFs(1)};
 document.getElementById('fp').onclick=()=>{fs=Math.min(1.72,+(fs+.08).toFixed(2));setFs(1)};
@@ -1020,10 +1027,10 @@ function route(){
   let v=h.startsWith('read')?'read':(views.includes(h)?h:'home');
   views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('nav [data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='read'?'chapters':v)));
-  document.getElementById('tools').classList.toggle('on',v==='read');
+  document.getElementById('tools').classList.toggle('on',v==='read'||v==='chapters');
   document.getElementById('chnav').classList.toggle('on',v==='read');
   document.body.classList.toggle('reading',v==='read');
-  applyTheme(v==='read');
+  applyTheme(v==='read'||v==='chapters');
   document.body.classList.remove('scroll-down');
   if(v==='read')openChapter(parseInt(h.split('-')[1])||1);
   else{
