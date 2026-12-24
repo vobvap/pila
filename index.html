@@ -39,9 +39,9 @@
   --fs:1.18rem;
 }
 /* Reader Themes (all 5 eye-comfort modes preserved) */
-[data-theme=night]{--bg:#1a1d13;--surface:#24271a;--paper:#2e2d1c;--ink:#ece4d4;--mute:#bfb29e;--line:#48452a;--olive:#9a8e6e;--deep:#f2eadb;--warm:#c8b489;--garnet:#b34045}
+[data-theme=night]{--bg:#1c1c1e;--surface:#252527;--paper:#2c2c2e;--ink:#c9b48f;--mute:#a89c84;--line:#3a3a3c;--olive:#9a8e6e;--deep:#d9c7a3;--warm:#c9b48f;--garnet:#b34045}
 [data-theme=mist]{--bg:#e7ecea;--surface:#f1f5f3;--paper:#dce3e0;--ink:#232b29;--mute:#55615e;--line:#c7d1cd;--olive:#465f57;--deep:#1e2b27;--warm:#7c6548;--garnet:#8f242e}
-[data-theme=paper]{--bg:#f4efe4;--surface:#faf7f0;--paper:#eae3d2;--ink:#232822;--mute:#5d6359;--line:#d8cfbc;--olive:#546247;--deep:#2c3527;--warm:#9e7031;--garnet:#8f242e}
+[data-theme=paper]{--bg:#e8d8b2;--surface:#efe2c0;--paper:#dccb9f;--ink:#3a3936;--mute:#5a5340;--line:#c9b88a;--olive:#546247;--deep:#2c2a24;--warm:#6f4a1a;--garnet:#8f242e}
 [data-theme=sepia]{--bg:#efe3ca;--surface:#f6ecd8;--paper:#e6d6b5;--ink:#34291e;--mute:#64533f;--line:#d4c09c;--olive:#5a5238;--deep:#2d2419;--warm:#7d582e;--garnet:#8a272f}
 [data-theme=lavender]{--bg:#dcdbf3;--surface:#e8e7f8;--paper:#d0cef0;--ink:#000000;--mute:#3d3b5c;--line:#bcb9df;--olive:#3a3870;--deep:#262452;--warm:#4a3f7a;--garnet:#7d1f36}
 [data-theme=lavender] .body p{font-weight:600;font-size:calc(var(--fs) * 1.12)}
@@ -282,7 +282,7 @@ h2{font-family:'Noto Serif Thai',serif;font-weight:400;font-size:clamp(1.65rem,3
 .reader .rtime{display:block;margin-top:.65rem;font-size:.84rem;color:var(--mute)}
 .reader .head .orn{width:2.8rem;height:1.5px;background:var(--warm);margin:1.5rem auto 0}
 .body{text-align:left}
-.body p{font-family:'Sarabun','IBM Plex Sans Thai',sans-serif;font-weight:400;font-size:var(--fs);line-height:2.08;margin-bottom:1.15em;text-indent:2em;color:var(--ink)}
+.body p{font-family:'Sarabun','IBM Plex Sans Thai',sans-serif;font-weight:400;font-size:var(--fs);line-height:2;margin-bottom:1.15em;text-indent:2em;color:var(--ink)}
 .body .pov{text-align:center;margin:3.2rem 0 1.2rem;font-family:'IBM Plex Sans Thai',sans-serif;font-size:1.02rem;font-weight:500;color:var(--warm)}
 .body .loc{text-align:center;font-family:'Noto Serif Thai',serif;font-size:1rem;color:var(--mute);margin:-.2rem 0 2.2rem}
 .body .brk{text-align:center;color:var(--warm);margin:3rem 0;letter-spacing:.45em;font-size:.82rem;opacity:.85}
@@ -700,7 +700,7 @@ footer{text-align:center;padding:3rem 1.2rem 4.2rem;color:var(--mute);font-size:
 <footer>
   <img class="logo-foot" src="img/logo.webp" alt="ดอกพิลา" width="54" height="54" loading="lazy">
   <div>© Vobvap · พิลานั้นที่ผมรัก (The Gate Keeper)</div>
-  <div style="margin-top:.5rem;font-size:.82rem"><a href="old/" style="opacity:.75;text-decoration:underline">ฉบับทับซ้อน (ต้นฉบับเดิม)</a></div>
+  <div style="margin-top:.5rem;font-size:.82rem"><a href="draft/" style="opacity:.75;text-decoration:underline">ร่างภาค 1 ใหม่</a> · <a href="old/" style="opacity:.75;text-decoration:underline">ฉบับทับซ้อน (ต้นฉบับเดิม)</a></div>
 </footer>
 
 <script>
@@ -914,7 +914,7 @@ function renderChList(){
 /* Reader */
 let fs=1.18;
 try{let v=parseFloat(LS('pila-fs'));if(v===1.18&&innerWidth>=1024)v=0;fs=v||(innerWidth<640?1.24:innerWidth>=1024?1.36:1.22)}catch(e){}
-function readTheme(){let t=LS('pila-th');if(t==='')return 'night';return t||'night'}
+function readTheme(){let t=LS('pila-th');if(t)return t;try{return matchMedia('(prefers-color-scheme: light)').matches?'paper':'night'}catch(e){return 'night'}}
 function applyTheme(on){
   const t=on?readTheme():'';
   if(t)document.documentElement.dataset.theme=t;else document.documentElement.removeAttribute('data-theme');
