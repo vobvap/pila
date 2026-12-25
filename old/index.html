@@ -48,11 +48,13 @@ li a:hover,li.last a{background:var(--surface)}
 .tools button.cur{background:var(--deep);color:var(--bg)}
 @media(min-width:740px){.wrap{max-width:46rem}.note{font-size:1rem}}
 @media(max-width:680px){.tools{max-width:calc(100vw - 2rem);overflow-x:auto}}
+
 </style>
 </head>
 <body>
 <div id="list" class="wrap"></div>
 <div id="read" class="reader" style="display:none"></div>
+
 <div class="tools" id="tools"><button id="fm">ก−</button><button id="fp">ก+</button><button data-t="paper">กลางวัน</button><button data-t="night">กลางคืน</button></div>
 <script>
 const K='old-';
@@ -88,6 +90,7 @@ async function openCh(i){
   const sv=parseFloat(LS(K+'sc-'+i))||0;
   if(sv>.03&&sv<.94)setTimeout(()=>{const d=document.documentElement;scrollTo(0,sv*(d.scrollHeight-d.clientHeight))},60);else scrollTo(0,0);
 }
+
 let cur=-1,lastY=0;
 addEventListener('scroll',()=>{if(cur<0)return;const d=document.documentElement,m=d.scrollHeight-d.clientHeight;if(m>0)LS(K+'sc-'+cur,(scrollY/m).toFixed(3));if(scrollY>lastY+8&&scrollY>200)tools.classList.add('hide');else if(scrollY<lastY-8)tools.classList.remove('hide');lastY=scrollY},{passive:true});
 function route(){
