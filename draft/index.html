@@ -48,11 +48,45 @@ li a:hover,li.last a{background:var(--surface)}
 .tools button.cur{background:var(--deep);color:var(--bg)}
 @media(min-width:740px){.wrap{max-width:46rem}.note{font-size:1rem}}
 @media(max-width:680px){.tools{max-width:calc(100vw - 2rem);overflow-x:auto}}
+.edit-btn{border:1px solid var(--line);border-radius:99px;padding:.25rem .9rem;color:var(--ink);background:var(--surface)}
+.body [contenteditable]{white-space:pre-wrap;outline:none;border-radius:4px;-webkit-user-select:text;user-select:text}
+.body [contenteditable]:focus{background:color-mix(in srgb,var(--warm) 14%,transparent)}
+body.editing .body p{text-indent:0}
+body.editing .tools{display:none}
+.edbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);font-size:.95rem}
+.edbar.on{display:flex}
+#edmsg{flex:1 1 14rem;color:var(--mute)}
+#edmsg.bad{color:var(--garnet)}
+.edbar button,.setup button{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:.55rem 1.1rem;min-height:2.6rem;cursor:pointer}
+.edbar #edsave{background:var(--deep);color:var(--bg);border-color:var(--deep)}
+#edconf{display:none;gap:.5rem;flex:1 1 100%}
+.setup{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45);padding:1rem}
+.setup .box{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;max-width:34rem;width:100%;max-height:92vh;overflow:auto;padding:1.3rem 1.3rem 1.1rem}
+.setup h3{font-weight:500;font-size:1.25rem;margin-bottom:.6rem}
+.setup ol{padding-left:1.3rem;margin:.6rem 0 1rem;line-height:1.75}
+.setup input{width:100%;font:inherit;padding:.65rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.setup .row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.setup a{text-decoration:underline}
+#tkmsg{margin-top:.6rem;color:var(--garnet);font-size:.92rem}
+.body .pov[contenteditable]::before{content:'— '}.body .pov[contenteditable]::after{content:' —'}
+
 </style>
 </head>
 <body>
 <div id="list" class="wrap"></div>
 <div id="read" class="reader" style="display:none"></div>
+<div class="edbar" id="edbar"><span id="edmsg"></span><span style="display:flex;gap:.5rem"><button id="edkey" title="ตั้งค่ากุญแจ">กุญแจ</button><button id="edcancel">ยกเลิก</button><button id="edsave">บันทึก</button></span><div id="edconf"><button id="edsep">เก็บข้อความของฉันเป็นฉบับแยก</button></div></div>
+<div class="setup" id="setup"><div class="box"><h3>ตั้งค่ากุญแจแก้ไข (ทำครั้งเดียว)</h3>
+<p>กุญแจนี้ให้เว็บบันทึกการแก้ของเอล์มลงในโปรเจกต์ pila เก็บไว้ในเครื่องนี้เท่านั้น ถ้าใช้หลายเครื่องต้องวางทีละเครื่อง</p>
+<ol><li>เปิด <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (ล็อกอินบัญชี vobvap)</li>
+<li>ช่อง Token name พิมพ์ <b>pila-edit</b> · Expiration เลือก 1 year</li>
+<li>Repository access เลือก <b>Only select repositories</b> แล้วเลือก <b>pila</b></li>
+<li>ตรง Permissions กด Add permissions เลือก <b>Contents</b> แล้วเปลี่ยนเป็น <b>Read and write</b></li>
+<li>กด Generate token แล้วคัดลอกข้อความที่ขึ้นต้น github_pat_ มาวางข้างล่าง</li></ol>
+<input id="tk" type="password" placeholder="วาง github_pat_… ที่นี่" autocomplete="off" autocapitalize="off">
+<div id="tkmsg"></div>
+<div class="row"><button id="tksave" style="background:var(--deep);color:var(--bg)">บันทึกกุญแจ</button><button id="tkcancel">ปิด</button><button id="tkclear">ลบกุญแจออกจากเครื่องนี้</button></div></div></div>
+
 <div class="tools" id="tools"><button id="fm">ก−</button><button id="fp">ก+</button><button data-t="paper">กลางวัน</button><button data-t="night">กลางคืน</button></div>
 <script>
 const K='draft-';
@@ -73,20 +107,108 @@ function renderList(){
   h+=`<h2 class="cat">${IDX.length} ตอน</h2><ul>${IDX.map(row).join('')}</ul>`;
   list.innerHTML=h;
 }
+/* ---------- chapter text parsing (same rules as draft/build.py) ---------- */
+const R_TIME=new RegExp('เช้า|สาย|บ่าย|เย็น|ค่ำ|คืน|ดึก|โมง|ตี[หสอ]|เที่ยง|วัน(?:จันทร์|อังคาร|พุธ|พฤหัส|ศุกร์|เสาร์|อาทิตย์)|ทุ่ม|ครึ่ง|ฟ้าสาง'),R_PLACE=new RegExp('^(ร้าน|บ้าน|ห้อง|โรงพยาบาล|ศูนย์|ถนน|ท่า|ลาน|ริม|ระเบียง|เคาน์เตอร์|อาคาร|ตลาด|ป่า|ใน|หน้า|หลัง|สภา|ทะเลสาบ|วิหาร|โรงอาหาร|บึง|ปีก|สถานี|โรงสี|ชายทะเล|ลู่|ทาง|บันได|ใต้|ซอย|รถ|ชั้น|เขต)'),R_VERB=new RegExp('ฉัน|ผม|เรา|ไม่|มี|ยัง|ไป|มา|ตก|เปิด|ปิด|โทร|จอด|ลุก|ตื่น|ขับ|เป็น|คือ|ว่าง|นน|ทิม|นริส|ลุง|ป้า|คน|ได้|แล้ว|กิน|ทา|นั่ง|ยืน|เดิน|พูด|บอก'),R_PV=new RegExp('ฉัน|ผม|เรา|ไม่|มี|ยัง|ไป|มา|ตก|เปิด|ปิด|โทร|จอด|ลุก|ตื่น|ขับ|เป็น|คือ|ว่าง|นริส|ลุงเพียร|ได้|แล้ว|ออก|เจอ|เห็น');
+function blindLoc(l){const s=l.join(' ');return l.length<=3&&l.every(x=>x.length<=48)&&!/[“”"]/.test(s)&&!/[?!…]$/.test(s)}
+function isLoc(l){const s=l.join(' ');if(l.length>3||l.some(x=>x.length>48))return false;if(/[“”"]/.test(s)||/[?!…]$/.test(s))return false;
+  if(R_PLACE.test(s))return !R_PV.test(s.replace('ลองเชิง','').replace('บ้านนน','บ้าน'));
+  return R_TIME.test(s)&&!R_VERB.test(s)&&s.length<=30}
+function parseText(text){const out=[];let prev=null;
+  for(const blk of text.trim().split(/\n\s*\n/)){const l=blk.split('\n').map(x=>x.trim()).filter(Boolean);if(!l.length)continue;const s=l.join(' ');
+    if(l.length===1&&/^— .+ —$/.test(s)){out.push(['pov',s.replace(/^— | —$/g,'').trim()]);prev='pov';continue}
+    if(/^[◇\s*\-]+$/.test(s)){out.push(['brk','']);prev='brk';continue}
+    if((prev==='pov'||prev==='brk')&&(isLoc(l)||(prev==='pov'&&blindLoc(l)))){out.push(['loc',l.join('\n')]);prev='loc';continue}
+    for(const x of l)out.push(['p',x.replace(/\*\*/g,'').replace(/\*/g,'')]);prev='p'}
+  return out}
+function splitSrc(raw){raw=raw.replace(/^\uFEFF/,'').replace(/\r/g,'');const i=raw.indexOf('\n');return{head:raw.slice(0,i),body:raw.slice(i+1)}}
+/* ---------- GitHub (only with the author's own token, kept on this device) ---------- */
+const GH='https://api.github.com/repos/vobvap/pila/contents/';
+const tok=()=>LS('pila-gh-token')||'';
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const b64e=t=>{const u=new TextEncoder().encode(t);let b='';for(let i=0;i<u.length;i+=8000)b+=String.fromCharCode.apply(null,u.subarray(i,i+8000));return btoa(b)};
+const ghH=()=>({Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json'});
+async function ghGet(path){const r=await fetch(GH+path+'?ref=main&_='+Date.now(),{headers:ghH()});if(!r.ok)throw new Error('GET '+r.status);const j=await r.json();return{sha:j.sha,text:b64d(j.content)}}
+async function ghPut(path,text,msg,sha){const body={message:msg,content:b64e(text),branch:'main'};if(sha)body.sha=sha;
+  const r=await fetch(GH+path,{method:'PUT',headers:{...ghH(),'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(r.status===409||r.status===422){const e=new Error('conflict');e.conflict=true;throw e}
+  if(!r.ok)throw new Error('PUT '+r.status);return(await r.json()).content.sha}
+/* ---------- reading ---------- */
+let editing=false,curSrc=null;
+function renderBody(b){let h='';for(const [t,x] of b)h+=t==='pov'?`<div class="pov">— ${esc(x)} —</div>`:t==='loc'?`<div class="loc">${esc(x).replace(/\n/g,'<br>')}</div>`:t==='brk'?'<div class="brk">◇ ◇ ◇</div>':`<p>${esc(x)}</p>`;return h}
 async function openCh(i){
   const c=IDX[i];if(!c)return location.hash='';
-  LS(K+'last',i);
+  editing=false;LS(K+'last',i);document.body.classList.remove('editing');
   read.innerHTML='<p style="text-align:center;color:var(--mute)">กำลังเปิด…</p>';
-  const b=await fetch('c/'+i+'.json?v='+(window.V||1)).then(r=>r.json());
-  const group=IDX;
-  const pos=group.findIndex(x=>x.i===i),prev=group[pos-1],next=group[pos+1];
-  let body='';
-  for(const [t,x] of b)body+=t==='pov'?`<div class="pov">— ${esc(x)} —</div>`:t==='loc'?`<div class="loc">${esc(x).replace(/\n/g,'<br>')}</div>`:t==='brk'?'<div class="brk">◇ ◇ ◇</div>':`<p>${esc(x)}</p>`;
-  read.innerHTML=`<div class="top"><a href="#">← สารบัญ</a><span>ร่างภาค 1 ใหม่</span></div><div class="kick">ตอนที่ ${c.label} · ${min(c.chars)}</div><h1>${esc(c.title)}</h1><div class="body">${body}</div><div class="endnav"><a class="${prev?'':'off'}" href="#r${prev?prev.i:i}">← ตอนก่อน</a><a href="#">สารบัญ</a><a class="${next?'':'off'}" href="#r${next?next.i:i}">ตอนถัดไป →</a></div>`;
+  let raw=await fetch('src/'+c.file+'?v='+Math.floor(Date.now()/60000)).then(r=>r.text());
+  let note='';const pk='draft-pending:'+c.file;let pend=null;try{pend=JSON.parse(LS(pk)||'null')}catch(e){}
+  if(pend){const same=splitSrc(raw).body.trim()===pend.text.trim();
+    if(same||Date.now()-pend.ts>30*60000)LS(pk,'');
+    else{raw=splitSrc(raw).head+'\n'+pend.text;note='<div class="note">บันทึกแล้ว กำลังรอเว็บอัปเดต ข้อความข้างล่างคือฉบับที่เอล์มเพิ่งแก้</div>'}}
+  curSrc={i,c,raw};
+  const b=parseText(splitSrc(raw).body);
+  const pos=i,prev=IDX[pos-1],next=IDX[pos+1];
+  read.innerHTML=`<div class="top"><a href="#">← สารบัญ</a><span><a href="#" id="ed-open" class="edit-btn">แก้ไข</a></span></div><div class="kick">ตอนที่ ${esc(c.label)} · ${min(c.chars)}</div><h1>${esc(c.title)}</h1>${note}<div class="body" id="bodyel">${renderBody(b)}</div><div class="endnav"><a class="${prev?'':'off'}" href="#r${prev?prev.i:i}">← ตอนก่อน</a><a href="#">สารบัญ</a><a class="${next?'':'off'}" href="#r${next?next.i:i}">ตอนถัดไป →</a></div>`;
   document.title=c.title+' · ร่างภาค 1 ใหม่';
+  document.getElementById('ed-open').onclick=e=>{e.preventDefault();startEdit()};
   const sv=parseFloat(LS(K+'sc-'+i))||0;
   if(sv>.03&&sv<.94)setTimeout(()=>{const d=document.documentElement;scrollTo(0,sv*(d.scrollHeight-d.clientHeight))},60);else scrollTo(0,0);
 }
+/* ---------- editing ---------- */
+const edbar=document.getElementById('edbar'),edmsg=document.getElementById('edmsg'),setup=document.getElementById('setup');
+function say(t,bad){edmsg.textContent=t;edmsg.className=bad?'bad':''}
+function serialize(){const out=[];document.querySelectorAll('#bodyel [data-t]').forEach(el=>{const t=el.dataset.t,x=el.innerText.replace(/\u00a0/g,' ').replace(/\r/g,'');
+  if(t==='brk')out.push('◇ ◇ ◇');
+  else if(t==='pov'){const v=x.replace(/\n/g,' ').replace(/^—\s*|\s*—$/g,'').trim();if(v)out.push('— '+v+' —')}
+  else if(t==='loc'){const v=x.split('\n').map(y=>y.trim()).filter(Boolean).join('\n');if(v)out.push(v)}
+  else x.split('\n').map(y=>y.trim()).filter(Boolean).forEach(y=>out.push(y))});
+  return out.join('\n\n')+'\n'}
+async function startEdit(){
+  if(!tok()){showSetup();return}
+  const {c}=curSrc;say('กำลังโหลดฉบับล่าสุด…');edbar.classList.add('on');
+  try{const cur=await ghGet('draft/src/'+c.file);curSrc.sha=cur.sha;curSrc.head=splitSrc(cur.text).head;
+    let body=splitSrc(cur.text).body;
+    let loc=null;try{loc=JSON.parse(LS('draft-edit:'+c.file)||'null')}catch(e){}
+    let restored=false;
+    if(loc&&loc.text&&loc.text.trim()!==body.trim()){if(loc.sha===cur.sha){body=loc.text;restored=true}else{curSrc.stale=loc}}
+    const b=parseText(body);let h='';
+    for(const [t,x] of b){if(t==='brk')h+='<div class="brk" data-t="brk">◇ ◇ ◇</div>';else h+=`<${t==='p'?'p':'div'} class="${t}" data-t="${t}" contenteditable="plaintext-only" spellcheck="false">${esc(x)}</${t==='p'?'p':'div'}>`}
+    bodyel.innerHTML=h;editing=true;document.body.classList.add('editing');curSrc.dirty=false;
+    bodyel.oninput=()=>{curSrc.dirty=true;say('ยังไม่ได้บันทึก');clearTimeout(curSrc.t);curSrc.t=setTimeout(()=>LS('draft-edit:'+c.file,JSON.stringify({sha:curSrc.sha,text:serialize(),ts:Date.now()})),600)};
+    say(restored?'กู้ข้อความที่พิมพ์ค้างไว้แล้ว แตะย่อหน้าเพื่อแก้ แล้วกดบันทึก':(curSrc.stale?'มีข้อความค้างจากครั้งก่อน แต่ตอนนี้ถูกอัปใหม่แล้ว จึงไม่ได้กู้ให้ (ยังอยู่ในเครื่อง)':'แตะย่อหน้าเพื่อพิมพ์แก้ แล้วกดบันทึก'));
+  }catch(e){say(e.message==='GET 401'||e.message==='GET 403'?'กุญแจใช้ไม่ได้ (หมดอายุหรือสิทธิ์ไม่พอ) กดตั้งค่ากุญแจใหม่':'โหลดไม่สำเร็จ: '+e.message,true);edbar.classList.add('on')}
+}
+async function saveEdit(){
+  const {c}=curSrc;const text=serialize();const full=curSrc.head+'\n\n'+text;
+  say('กำลังบันทึก…');
+  try{const nsha=await ghPut('draft/src/'+c.file,full,'เอล์มแก้ในเว็บ: ตอน '+c.label+' '+c.title,curSrc.sha);
+    LS('draft-edit:'+c.file,'');LS('draft-pending:'+c.file,JSON.stringify({text,ts:Date.now()}));
+    editing=false;document.body.classList.remove('editing');edbar.classList.remove('on');openCh(curSrc.i)}
+  catch(e){if(e.conflict){say('ตอนนี้ถูกอัปใหม่ระหว่างที่แก้ จึงยังไม่ได้บันทึกทับ ข้อความของเอล์มยังอยู่ครบ',true);document.getElementById('edconf').style.display='flex'}
+    else say('บันทึกไม่สำเร็จ ('+e.message+') ข้อความยังอยู่ในเครื่อง ลองกดอีกครั้ง',true)}
+}
+async function saveSeparate(){
+  const {c}=curSrc;const d=new Date(),p=n=>String(n).padStart(2,'0');
+  const path='draft/elm/'+c.file.replace('.txt','')+'-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'.txt';
+  say('กำลังเก็บเป็นฉบับแยก…');
+  try{await ghPut(path,curSrc.head+'\n\n'+serialize(),'เอล์มแก้ในเว็บ (เก็บเป็นฉบับแยก เพราะชนกับการอัปใหม่): ตอน '+c.label+' '+c.title);
+    LS('draft-edit:'+c.file,'');say('เก็บไว้แล้วที่ '+path+' ทิมจะนำไปรวมให้');document.getElementById('edconf').style.display='none'}
+  catch(e){say('เก็บไม่สำเร็จ ('+e.message+')',true)}
+}
+function cancelEdit(){if(curSrc.dirty&&!confirmCancel()){return}LS('draft-edit:'+curSrc.c.file,'');edbar.classList.remove('on');document.getElementById('edconf').style.display='none';openCh(curSrc.i)}
+let askedCancel=false;function confirmCancel(){if(askedCancel){askedCancel=false;return true}askedCancel=true;say('ยังมีข้อความที่ไม่ได้บันทึก กดยกเลิกอีกครั้งถ้าจะทิ้ง',true);setTimeout(()=>askedCancel=false,4000);return false}
+function showSetup(){setup.style.display='flex';document.getElementById('tk').value=''}
+document.getElementById('edsave').onclick=saveEdit;
+document.getElementById('edcancel').onclick=cancelEdit;
+document.getElementById('edsep').onclick=saveSeparate;
+document.getElementById('edkey').onclick=showSetup;
+document.getElementById('tkcancel').onclick=()=>setup.style.display='none';
+document.getElementById('tkclear').onclick=()=>{LS('pila-gh-token','');document.getElementById('tkmsg').textContent='ลบกุญแจออกจากเครื่องนี้แล้ว'};
+document.getElementById('tksave').onclick=async()=>{const v=document.getElementById('tk').value.trim(),m=document.getElementById('tkmsg');if(!v)return;m.textContent='กำลังตรวจ…';
+  try{const r=await fetch('https://api.github.com/repos/vobvap/pila',{headers:{Authorization:'Bearer '+v,Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error(r.status);const j=await r.json();
+    if(!(j.permissions&&j.permissions.push))throw new Error('no-push');LS('pila-gh-token',v);setup.style.display='none';if(curSrc)startEdit()}
+  catch(e){m.textContent=e.message==='no-push'?'กุญแจนี้เปิดอ่านได้อย่างเดียว ต้องให้สิทธิ์ Contents: Read and write':'กุญแจใช้ไม่ได้ ลองสร้างใหม่ตามขั้นตอน'}}
+addEventListener('beforeunload',e=>{if(editing&&curSrc&&curSrc.dirty){e.preventDefault();e.returnValue=''}});
+
 let cur=-1,lastY=0;
 addEventListener('scroll',()=>{if(cur<0)return;const d=document.documentElement,m=d.scrollHeight-d.clientHeight;if(m>0)LS(K+'sc-'+cur,(scrollY/m).toFixed(3));if(scrollY>lastY+8&&scrollY>200)tools.classList.add('hide');else if(scrollY<lastY-8)tools.classList.remove('hide');lastY=scrollY},{passive:true});
 function route(){

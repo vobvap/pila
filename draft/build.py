@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build draft/index.json and draft/c/*.json from draft/src/*.txt
+"""Build draft/index.json (chapter list) from draft/src/*.txt.
+The reader page reads draft/src/*.txt directly, so only index.json needs rebuilding.
 
 Each source file is one chapter (or one part of a chapter). Sorted by file name.
 First line:  # <label> | <title>      e.g.  # 22 | จุดบอด     or   # 15 (ต่อ) | ไฟดวงเดียว
@@ -17,6 +18,8 @@ TIME = re.compile(r'เช้า|สาย|บ่าย|เย็น|ค่ำ|�
 PLACE = re.compile(r'^(ร้าน|บ้าน|ห้อง|โรงพยาบาล|ศูนย์|ถนน|ท่า|ลาน|ริม|ระเบียง|เคาน์เตอร์|อาคาร|ตลาด|ป่า|ใน|หน้า|หลัง|สภา|ทะเลสาบ|วิหาร|โรงอาหาร|บึง|ปีก|สถานี|โรงสี|ชายทะเล|ลู่|ทาง|บันได|ใต้|ซอย|รถ|ชั้น|เขต)')
 VERB = re.compile(r'ฉัน|ผม|เรา|ไม่|มี|ยัง|ไป|มา|ตก|เปิด|ปิด|โทร|จอด|ลุก|ตื่น|ขับ|เป็น|คือ|ว่าง|นน|ทิม|นริส|ลุง|ป้า|คน|ได้|แล้ว|กิน|ทา|นั่ง|ยืน|เดิน|พูด|บอก')
 
+PVERB = r'ฉัน|ผม|เรา|ไม่|มี|ยัง|ไป|มา|ตก|เปิด|ปิด|โทร|จอด|ลุก|ตื่น|ขับ|เป็น|คือ|ว่าง|นริส|ลุงเพียร|ได้|แล้ว|ออก|เจอ|เห็น'
+
 def blind_loc(lines):
     s = ' '.join(lines)
     return len(lines) <= 3 and all(len(x) <= 48 for x in lines) and not any(c in s for c in '“”"') and not s.endswith(('?', '!', '…'))
@@ -26,7 +29,7 @@ def is_loc(lines):
     if len(lines) > 3 or any(len(x) > 48 for x in lines): return False
     if any(c in s for c in '“”"') or s.endswith(('?', '!', '…')): return False
     if PLACE.match(s):
-        return not re.search(r'ฉัน|ผม|เรา|ไม่|มี|ยัง|ไป|มา|ตก|เปิด|ปิด|โทร|จอด|ลุก|ตื่น|ขับ|เป็น|คือ|ว่าง|นริส|ลุงเพียร|ได้|แล้ว|ออก|เจอ|เห็น', s.replace('ลองเชิง', '').replace('บ้านนน','บ้าน'))
+        return not re.search(PVERB, s.replace('ลองเชิง', '').replace('บ้านนน','บ้าน'))
     return bool(TIME.search(s)) and not VERB.search(s) and len(s) <= 30
 
 def parse(text):
@@ -48,15 +51,12 @@ def parse(text):
 
 def main():
     idx = []
-    for f in os.listdir(os.path.join(here, 'c')):
-        os.remove(os.path.join(here, 'c', f))
     for n, f in enumerate(sorted(glob.glob(os.path.join(here, 'src', '*.txt')))):
         raw = open(f, encoding='utf-8').read().lstrip('\ufeff')
         head, _, body = raw.partition('\n')
         m = re.match(r'#\s*(.+?)\s*\|\s*(.+)', head)
         if not m: sys.exit('bad header in ' + f)
         b = parse(body)
-        json.dump(b, open(os.path.join(here, 'c', f'{n}.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         idx.append(dict(i=n, label=m.group(1), title=m.group(2), chars=sum(len(x[1]) for x in b), file=os.path.basename(f)))
     json.dump(idx, open(os.path.join(here, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(len(idx), 'chapters')
