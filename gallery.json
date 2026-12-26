@@ -20,7 +20,7 @@
           {"f": "p1-city-04", "ext": "jpg", "ch": 1, "cap": "เขตชายทะเล — รถไฟฟ้าสายชายทะเลเลียบหน้าผาสู่ทะเลสีเงินอมม่วง", "cap_en": "The Coast — the silent coastal train curving along sunlit cliffs over silver-violet water"}
         ]},
         {"id": "shop", "name": "ร้านของทิม", "en": "Tim's shop", "items": [
-          {"f": "p1-shop-01", "ext": "jpg", "ch": 1, "cap": "ร้านกาแฟเชิงเนิน — คอตเทจปูนฉาบ บันไดสามขั้น และต้นปีบหน้าร้านยามแดดห้าโมง", "cap_en": "Tim's shop at the foot of the hill — warm plaster cottage, three stone steps, and the Indian cork tree at 5 PM"},
+          {"f": "p1-shop-01", "ext": "jpg", "ch": 1, "cap": "ร้านกาแฟเชิงเนิน — คอตเทจปูนฉาบ บันไดสามขั้น และต้นพิลาใหญ่หน้าร้านยามแดดห้าโมง", "cap_en": "Tim's shop at the foot of the hill — warm plaster cottage, three stone steps, and the great Pila tree at 5 PM"},
           {"f": "p1-shop-02", "ext": "jpg", "ch": 1, "cap": "แสงแดดลอดม่านโปร่ง — แก้วสีทับทิมข้างหน้าต่างไม้สัก และความเงียบที่อบอุ่นระหว่างทิมกับนน", "cap_en": "Afternoon light through sheer curtains — ruby iced drink on teak wood and quiet warmth between Tim and Non"}
         ]},
         {"id": "people", "name": "ผู้คน", "en": "People", "items": [
