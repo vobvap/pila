@@ -318,6 +318,7 @@ h2{font-family:'Noto Serif Thai',serif;font-weight:400;font-size:clamp(1.65rem,3
 .chlist .blurb{font-size:.88rem;color:var(--mute);margin-top:.2rem}
 .chlist .m{margin-left:auto;font-size:.8rem;color:var(--mute);white-space:nowrap}
 .chlist li.last a{background:var(--surface)}
+.chlist .entag{font-size:.68rem;color:var(--deep);border:1px solid var(--line);border-radius:99px;padding:.02rem .5rem;margin-left:.45rem;vertical-align:middle;letter-spacing:.08em}
 .chlist .here{font-size:.72rem;color:#faf6ec;background:var(--garnet);border-radius:99px;padding:.05rem .55rem;margin-left:.45rem;vertical-align:middle}
 .sp-spoiler{margin-top:2.2rem;background:var(--surface);border:1px dashed var(--line);border-radius:6px;padding:.9rem 1.1rem}
 .sp-spoiler summary{cursor:pointer;font-size:.9rem;color:var(--warm);font-weight:500;list-style:none;display:flex;align-items:center;justify-content:space-between}
@@ -806,6 +807,7 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
     <p style="color:var(--mute);margin-top:.25rem" data-en="By Vobvap · Part 1">เรื่องโดย Vobvap · ภาค 1</p>
     <a class="resumecard" id="ch-resume" href="#chapters" hidden></a>
     <a class="quizcard" href="nim-quiz/"><span class="qi"><img src="img/nim-quiz.webp" alt="นิม" width="58" height="58" loading="lazy"></span><span><b data-en="Play the quiz with Nim">เล่นควิซกับนิม</b><small data-en="Answer right and Nim hands you a little gift">ตอบถูก นิมมีของมาให้</small></span><span class="go">›</span></a>
+    <p class="ennote" style="margin:1.2rem 0 0">Chapter 1 is now available in English. The other chapters are still in Thai — more translations are on the way.</p>
     <ul class="chlist" id="chlist"></ul>
     <div id="sp-wrap"></div>
   </div>
@@ -822,7 +824,7 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
       <div class="orn"></div>
     </div>
     <div class="body" id="body"></div>
-    <p class="ennote">The chapter text is currently in Thai. An English translation is planned.</p>
+    <p class="ennote" id="rd-ennote">This chapter is currently in Thai. An English translation is on the way.</p>
     <div id="endnav"></div>
   </article>
 </section>
@@ -896,16 +898,18 @@ const SUPPORT = {
 };
 
 // 3. ภาพประกอบในหน้าอ่านตอน (เชื่อมภาพฉากจริงเข้าตอนที่ 1 แบบเนียนตา)
+/* ตอนที่แปลอังกฤษแล้ว: ไฟล์ draft/en/<ชื่อไฟล์เดียวกับ draft/src> + ชื่อตอนภาษาอังกฤษ (คนอ่านไทยไม่เห็นอะไรเปลี่ยน) */
+const EN_TR = {'00.txt':'The Day I Was Sent Back'};
 const EP_IMGS = {
   1: [
-    { at: 6, m: 'ราวกับว่าที่ผ่',   src: 'img/gallery/p1-ep01-01.jpg', cap: 'สถานีขนส่งผู้โดยสารแห่งที่ 2 — โคราช 11.30 น.', cap_en: 'Korat Bus Terminal 2, 11:30 AM' },
-    { at: 26, m: 'แหวนที่นิ้วร้อ',  src: 'img/gallery/p1-ep01-02.jpg', cap: 'หน้าประตูรั้วบ้านร้าง — คืนที่แหวนของตาร้อนวาบ', cap_en: 'At the abandoned gate when Grandfather’s ring burned red' },
-    { at: 44, m: 'ต้องขึ้นที่สูง',  src: 'img/gallery/p1-ep01-04.jpg', cap: 'มีดเดินป่าด้ามเงินแกะสลัก และแหวนพลอยโกเมน', cap_en: 'The silver-hilted Thai forest knife and garnet ring' },
-    { at: 54, m: 'ชีวิตสถาปนิกตก',  src: 'img/gallery/p1-ep01-05.jpg', cap: 'ฟ้าม่วงบนกิ่งต้นไม้ เหลาปลายไม้แหลมท่ามกลางความหนาว', cap_en: 'Violet twilight on the branch, whittling a wooden spear' },
-    { at: 63, m: 'มันกำลังจ้องฉั',  src: 'img/gallery/p1-ep01-06.jpg', cap: 'กลางดึก — เสมิญย์หมอบจ้องขึ้นมาจากเงามืดใต้ต้นไม้', cap_en: 'Midnight — the giant tiger crouching below' },
-    { at: 85, m: 'ควายเผือกตัวหน',  src: 'img/gallery/p1-ep01-08.jpg', cap: 'ท่านพิลาบนหลังควายเผือก ชี้ทางออกจากป่าเข้าสู่หมอก', cap_en: 'Lord Pila atop the albino buffalo pointing the way out' },
-    { at: 108, m: 'แล้วฉันก็ได้ยิ', src: 'img/gallery/p1-ep01-09.jpg', cap: 'รุ่งเช้าในหมอกขาว เดินโซเซถือมีดลากไม้แหลม', cap_en: 'White dawn mist, stumbling onward with knife and spear' },
-    { at: 113, m: '“คน…” เสียงแหบ', src: 'img/gallery/p1-ep01-10-wai.jpg', cap: 'ริมบึงน้ำใสป่าไผ่ — พบ “นน” เป็นครั้งแรก', cap_en: 'By the emerald bamboo pond — meeting Non for the first time' }
+    { at: 6, m: 'ราวกับว่าที่ผ่', m_en: 'As if everything that came before',   src: 'img/gallery/p1-ep01-01.jpg', cap: 'สถานีขนส่งผู้โดยสารแห่งที่ 2 — โคราช 11.30 น.', cap_en: 'Korat Bus Terminal 2, 11:30 AM' },
+    { at: 26, m: 'แหวนที่นิ้วร้อ', m_en: 'The ring flared hot',  src: 'img/gallery/p1-ep01-02.jpg', cap: 'หน้าประตูรั้วบ้านร้าง — คืนที่แหวนของตาร้อนวาบ', cap_en: 'At the abandoned gate when Grandfather’s ring burned red' },
+    { at: 44, m: 'ต้องขึ้นที่สูง', m_en: 'I had to get up high.',  src: 'img/gallery/p1-ep01-04.jpg', cap: 'มีดเดินป่าด้ามเงินแกะสลัก และแหวนพลอยโกเมน', cap_en: 'The silver-hilted Thai forest knife and garnet ring' },
+    { at: 54, m: 'ชีวิตสถาปนิกตก', m_en: 'The life of a washed-up architect',  src: 'img/gallery/p1-ep01-05.jpg', cap: 'ฟ้าม่วงบนกิ่งต้นไม้ เหลาปลายไม้แหลมท่ามกลางความหนาว', cap_en: 'Violet twilight on the branch, whittling a wooden spear' },
+    { at: 63, m: 'มันกำลังจ้องฉั', m_en: 'It was staring at me.',  src: 'img/gallery/p1-ep01-06.jpg', cap: 'กลางดึก — เสมิญย์หมอบจ้องขึ้นมาจากเงามืดใต้ต้นไม้', cap_en: 'Midnight — the giant tiger crouching below' },
+    { at: 85, m: 'ควายเผือกตัวหน', m_en: 'A white buffalo walked out',  src: 'img/gallery/p1-ep01-08.jpg', cap: 'ท่านพิลาบนหลังควายเผือก ชี้ทางออกจากป่าเข้าสู่หมอก', cap_en: 'Lord Pila atop the albino buffalo pointing the way out' },
+    { at: 108, m: 'แล้วฉันก็ได้ยิ', m_en: 'And then I heard water.', src: 'img/gallery/p1-ep01-09.jpg', cap: 'รุ่งเช้าในหมอกขาว เดินโซเซถือมีดลากไม้แหลม', cap_en: 'White dawn mist, stumbling onward with knife and spear' },
+    { at: 113, m: '“คน…” เสียงแหบ', m_en: '“A person…”', src: 'img/gallery/p1-ep01-10-wai.jpg', cap: 'ริมบึงน้ำใสป่าไผ่ — พบ “นน” เป็นครั้งแรก', cap_en: 'By the emerald bamboo pond — meeting Non for the first time' }
   ]
 };
 
@@ -1097,7 +1101,7 @@ function renderChList(){
   if(!IDX.length){ul.innerHTML='<li class="soon"><span class="t">'+(en?'Loading…':'กำลังโหลดสารบัญ…')+'</span></li>';return}
   const last=getLast();
   const main=IDX.filter(c=>!c.sp), sp=IDX.filter(c=>c.sp);
-  const row=c=>`<li${c.no===last?' class="last"':''}><a href="#read-${c.no}"><span class="n">${chTxt(c)}</span><span class="meta"><span class="t">${esc(c.title)}${c.no===last?`<span class="here">${en?'reading':'อ่านค้างไว้'}</span>`:''}</span>${c.blurb?`<span class="blurb">${esc(c.blurb)}</span>`:''}</span><span class="m">${minTxt(c)}</span></a></li>`;
+  const row=c=>`<li${c.no===last?' class="last"':''}><a href="#read-${c.no}"><span class="n">${chTxt(c)}</span><span class="meta"><span class="t">${esc(en&&EN_TR[c.file]?EN_TR[c.file]:c.title)}${en&&EN_TR[c.file]?'<span class="entag">EN</span>':''}${c.no===last?`<span class="here">${en?'reading':'อ่านค้างไว้'}</span>`:''}</span>${c.blurb?`<span class="blurb">${esc(c.blurb)}</span>`:''}</span><span class="m">${minTxt(c)}</span></a></li>`;
   ul.innerHTML=main.map(row).join('');
   if(spw){
     spw.innerHTML=sp.length?`<details class="sp-spoiler"><summary>${en?`Special chapters · after Part 3 (${sp.length} chapters · spoilers)`:`ตอนพิเศษ · หลังภาค 3 (${sp.length} ตอน · มีสปอยล์ แตะเพื่อเปิดดู)`}</summary><ul class="chlist">${sp.map(row).join('')}</ul></details>`:'';
@@ -1163,13 +1167,16 @@ function openChapter(n){if(gateBlocks(n)){location.replace('nim-quiz/?gate=10'+(
   const c=IDX[pos];curCh=c.no;
   const en=isEn();
   document.getElementById('rd-n').textContent=c.special?(en?'Special Chapter':'ตอนพิเศษ'):(en?'Chapter ':'ตอนที่ ')+enLab(c.label);
-  document.getElementById('rd-t').textContent=c.title;
+  const tr=en&&!!EN_TR[c.file];
+  document.getElementById('rd-t').textContent=tr?EN_TR[c.file]:c.title;
+  document.getElementById('rd-ennote').style.display=tr?'none':'';
   document.getElementById('rd-time').textContent=minTxt(c);
-  document.getElementById('ed-open').style.display=canEdit()?'':'none';
+  document.getElementById('ed-open').style.display=canEdit()&&!tr?'':'none';
   bodyEl.innerHTML=`<p style="text-align:center;text-indent:0;color:var(--mute)">${en?'Loading chapter…':'กำลังเปิดตอน…'}</p>`;
   document.getElementById('chnav').innerHTML='';document.getElementById('endnav').innerHTML='';
-  fetch('draft/src/'+c.file+'?v='+Math.floor(Date.now()/60000)).then(r=>{if(!r.ok)throw 0;return r.text()}).then(raw=>{
+  fetch((tr?'draft/en/':'draft/src/')+c.file+'?v='+Math.floor(Date.now()/60000)).then(r=>{if(!r.ok)throw 0;return r.text()}).then(raw=>{
     if(my!==openTok)return;
+    if(tr){curSrc=null;showChapter(c,pos,parseText(splitSrc(raw).body),'',true);return}
     let note='';const pk='draft-pending:'+c.file;let pend=null;try{pend=JSON.parse(LS(pk)||'null')}catch(e){}
     if(pend){const same=splitSrc(raw).body.trim()===pend.text.trim();
       if(same||Date.now()-pend.ts>30*60000)LS(pk,'');
@@ -1178,13 +1185,13 @@ function openChapter(n){if(gateBlocks(n)){location.replace('nim-quiz/?gate=10'+(
     showChapter(c,pos,parseText(splitSrc(raw).body),note);
   }).catch(()=>{if(my===openTok)bodyEl.innerHTML=`<p style="text-align:center;text-indent:0;color:var(--mute)">${en?'Could not load this chapter.':'เปิดตอนนี้ไม่สำเร็จ ลองรีเฟรชอีกครั้ง'}</p>`});
 }
-function showChapter(c,pos,b,note){
+function showChapter(c,pos,b,note,tr){
   const bodyEl=document.getElementById('body'),en=isEn();
   const chars=b.reduce((t,x)=>t+(x[1]?x[1].length:0),0);
   document.getElementById('rd-time').textContent=minTxt({chars});
-  LS('pila-last2',c.no);noteRead(c.no);gcCount('/ตอน/'+c.label,'ตอนที่ '+c.label+' '+c.title);
+  LS('pila-last2',c.no);noteRead(c.no);gcCount((tr?'/en':'')+'/ตอน/'+c.label,(tr?'[EN] ':'')+'ตอนที่ '+c.label+' '+c.title);
   // curated illustrations (anchored to the paragraph text, so edits above do not shift them)
-  const picAt={};(EP_IMGS[c.no]||[]).forEach(p=>{let i=b.findIndex(x=>p.m&&x[1].startsWith(p.m));if(i<0)i=p.at;if(i<b.length&&!picAt[i])picAt[i]=p});
+  const picAt={};(EP_IMGS[c.no]||[]).forEach(p=>{const mm=tr?p.m_en:p.m;let i=b.findIndex(x=>mm&&x[1].startsWith(mm));if(i<0)i=p.at;if(i<b.length&&!picAt[i])picAt[i]=p});
   let html=note||'';
   b.forEach((x,i)=>{
     if(x[0]==='pov')html+=`<div class="pov">— ${esc(x[1])} —</div>`;
