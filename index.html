@@ -190,7 +190,24 @@ h2{font-family:'Noto Serif Thai',serif;font-weight:400;font-size:clamp(1.65rem,3
 .pagehead .lead{margin-inline:auto}
 
 /* Places List */
+.places-maps{margin:0 auto clamp(3.2rem,6vw,4.8rem);padding:0 clamp(1.2rem,5vw,3rem);max-width:74rem}
+.places-maps-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.75rem 1.5rem;margin-bottom:1.4rem;padding-bottom:.9rem;border-bottom:1px solid var(--line)}
+.places-maps-head h3{font-family:'Noto Serif Thai',serif;font-weight:400;font-size:clamp(1.3rem,2.4vw,1.7rem);margin-top:.15rem}
+.places-maps-head p{color:var(--mute);font-size:.88rem;max-width:34rem}
+.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem}
+.map-grid-sub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:1.15rem}
+@media(max-width:900px){.map-grid-sub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.map-grid,.map-grid-sub{grid-template-columns:1fr}}
+.map-card{position:relative;border-radius:5px;overflow:hidden;background:var(--surface);border:1px solid var(--line);cursor:zoom-in;display:flex;flex-direction:column;transition:border-color .25s ease,transform .25s ease}
+.map-card:hover{border-color:var(--warm);transform:translateY(-2px)}
+.map-card .m-img{aspect-ratio:4/3;overflow:hidden;background:var(--paper)}
+.map-grid-sub .map-card .m-img{aspect-ratio:16/10}
+.map-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.map-card:hover img{transform:scale(1.04)}
+.map-card figcaption{padding:.7rem .9rem .8rem;font-size:.84rem;color:var(--ink);line-height:1.45;display:flex;flex-direction:column;gap:.15rem}
+.map-card figcaption small{font-size:.73rem;color:var(--warm)}
 .places-stack{display:flex;flex-direction:column;gap:clamp(3rem,6vw,4.8rem);padding-bottom:clamp(4rem,8vw,6rem)}
+#v-places .split-media{cursor:zoom-in}
 
 /* People / Characters Grid */
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:1.6rem;padding:0 clamp(1.2rem,5vw,3rem) 2.5rem;max-width:74rem;margin:0 auto}
@@ -591,6 +608,46 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
     <h2 data-en="A map that opens one quarter at a time">แผนที่ที่ค่อยๆ เปิดทีละย่าน</h2>
     <p class="lead" data-en="Pila is divided into two main districts — the Hill and the City — linked by an underground MRT whose ceiling mirrors the real sky above.">เมืองพิลาแบ่งเป็นสองเขตหลัก คือเขตเนินกับเขตเมือง เชื่อมถึงกันด้วยรถไฟฟ้าใต้ดินที่มีเพดาน “ฟ้าใต้ดิน” เปลี่ยนสีตามท้องฟ้าจริงข้างบน</p>
   </section>
+
+  <!-- Aerial Satellite Maps of Pila -->
+  <div class="places-maps rv">
+    <div class="places-maps-head">
+      <div>
+        <span class="eyebrow" data-en="Aerial Atlas · Click to Zoom">แผนที่มุมสูง · แตะเพื่อขยายเต็มจอ</span>
+        <h3 data-en="Pila from Above">ผังเมืองพิลาจากท้องฟ้า</h3>
+      </div>
+      <p data-en="From the northern forest reservoir down through the Hill, Farmland, Lake, and Coast.">ภาพมุมสูงของเมืองพิลา ตั้งแต่ป่าเหนือและอ่างเก็บน้ำ ไล่ลงมาสู่เขตเนิน ทุ่งเกษตร ทะเลสาบ และชายทะเล</p>
+    </div>
+    <div class="map-grid">
+      <figure class="map-card" data-lb-src="img/gallery/p1-map-overview.jpg?v=3" data-lb-cap="แผนที่พิลา 100% — มุมมองกว้างจากป่าเหนือและอ่างเก็บน้ำ จรดทะเลสาบ ทุ่งเกษตร และชายฝั่ง" data-lb-cap-en="Pila Full Overview Map — from the northern forest reservoir down to the lake, farmland and coast">
+        <div class="m-img"><img src="img/gallery/thumb/p1-map-overview.jpg?v=3" alt="แผนที่พิลา 100%" loading="lazy"></div>
+        <figcaption><small data-en="Full Overview">ภาพรวมทั้งเมือง</small><span data-en="Pila 100% Map">แผนที่พิลา 100%</span></figcaption>
+      </figure>
+      <figure class="map-card" data-lb-src="img/gallery/p1-map-city.jpg?v=3" data-lb-cap="แผนที่พิลา (เขตเมือง) — เมืองริมทะเลสาบที่เนินเขา ทุ่งเกษตร นาเกลือ และทะเลโอบอยู่รอบด้าน" data-lb-cap-en="Pila City Map — the lakeside city held between hills, fields, salt pans and sea">
+        <div class="m-img"><img src="img/gallery/thumb/p1-map-city.jpg?v=3" alt="แผนที่พิลา เขตเมือง" loading="lazy"></div>
+        <figcaption><small data-en="City &amp; Coast">เขตเมืองและชายฝั่ง</small><span data-en="Pila City Map">แผนที่พิลา (เขตเมือง)</span></figcaption>
+      </figure>
+    </div>
+    <div class="map-grid-sub">
+      <figure class="map-card" data-lb-src="img/gallery/p1-map-hill.jpg?v=3" data-lb-cap="เขตเนิน — ตลาดครึ่งวงกลม บ้านหลังคาขาวเรียงตามทางลาด และสวนบนเนิน" data-lb-cap-en="The Hill — a half-ring market, white-roofed houses along the slope, and hillside gardens">
+        <div class="m-img"><img src="img/gallery/thumb/p1-map-hill.jpg?v=3" alt="แผนที่เขตเนิน" loading="lazy"></div>
+        <figcaption><small data-en="Hill District">เขตเนิน</small><span data-en="The Hill &amp; Market">เขตเนินและตลาดเชิงเนิน</span></figcaption>
+      </figure>
+      <figure class="map-card" data-lb-src="img/gallery/p1-map-farm.jpg?v=3" data-lb-cap="เขตเกษตรกรรม — แปลงนาและสวนผลไม้สะอาดตาโอบล้อมเมือง จรดแนวชายหาด" data-lb-cap-en="Farmland District — patchwork rice paddies and orchards stretching to the shoreline">
+        <div class="m-img"><img src="img/gallery/thumb/p1-map-farm.jpg?v=3" alt="แผนที่เขตเกษตรกรรม" loading="lazy"></div>
+        <figcaption><small data-en="Farmland">เขตเกษตร</small><span data-en="Farmland District">แปลงเกษตรและสวนผลไม้</span></figcaption>
+      </figure>
+      <figure class="map-card" data-lb-src="img/gallery/p1-map-lake.jpg?v=3" data-lb-cap="เขตทะเลสาบ — ตึกริมน้ำ ลู่วิ่ง โรงพยาบาล และบ้านเรือนที่ล้อมน้ำไว้" data-lb-cap-en="The Lake district — waterfront towers, running track, hospital, and homes ringed around the water">
+        <div class="m-img"><img src="img/gallery/thumb/p1-map-lake.jpg?v=3" alt="แผนที่เขตทะเลสาบ" loading="lazy"></div>
+        <figcaption><small data-en="Lake District">เขตทะเลสาบ</small><span data-en="Lakeside &amp; Hospital">ทะเลสาบและโรงพยาบาลพิลา</span></figcaption>
+      </figure>
+      <figure class="map-card" data-lb-src="img/gallery/p1-map-sea.jpg?v=3" data-lb-cap="เขตชายทะเล — ท่าเรือ ย่านการค้า และพิลาโฮเทลริมหาด" data-lb-cap-en="The Coast — harbour, trading streets and Pila Hotel by the bay">
+        <div class="m-img"><img src="img/gallery/thumb/p1-map-sea.jpg?v=3" alt="แผนที่เขตชายทะเล" loading="lazy"></div>
+        <figcaption><small data-en="Coastal District">เขตชายทะเล</small><span data-en="Harbour &amp; Pila Hotel">ท่าเรือและพิลาโฮเทล</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
   <div class="container places-stack">
     <article class="split-card rv">
       <div class="split-media"><img src="img/shop.jpg?v=3" alt="ทิมคาเฟ่ ร้านกาแฟของทิม" loading="lazy"></div>
@@ -1257,6 +1314,24 @@ lb.addEventListener('touchend',e=>{if(lbX===null)return;const d=e.changedTouches
 document.querySelectorAll('.cine-frame').forEach((el,idx,all)=>{
   el.onclick=()=>{
     gList=Array.from(all).map(x=>({src:x.dataset.lbSrc,thumb:x.dataset.lbSrc,cap:x.dataset.lbCap,cap_en:x.dataset.lbCap}));
+    lbOpen(idx);
+  };
+});
+
+/* Places Maps & Landmarks Lightbox binding */
+document.querySelectorAll('#v-places .map-card').forEach((el,idx,all)=>{
+  el.onclick=()=>{
+    gList=Array.from(all).map(x=>({src:x.dataset.lbSrc,thumb:x.querySelector('img')?.src||x.dataset.lbSrc,cap:x.dataset.lbCap,cap_en:x.dataset.lbCapEn||x.dataset.lbCap}));
+    lbOpen(idx);
+  };
+});
+document.querySelectorAll('#v-places .split-media').forEach((el,idx,all)=>{
+  el.onclick=()=>{
+    gList=Array.from(all).map(x=>{
+      const im=x.querySelector('img'),card=x.closest('.split-card');
+      const h2=card?.querySelector('h2'),cap=h2?.textContent||im?.alt||'',capEn=h2?.dataset?.en||cap;
+      return{src:im.src,thumb:im.src,cap,cap_en:capEn};
+    });
     lbOpen(idx);
   };
 });
