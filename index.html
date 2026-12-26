@@ -838,7 +838,7 @@ const seen=()=>{try{return JSON.parse(LS('pila-seen')||'[]')}catch(e){return[]}}
 })();
 
 /* Image probing */
-function probeImg(base,ok,k=0){if(k>=IMGX.length)return;const im=new Image();im.onload=()=>ok(im.src);im.onerror=()=>probeImg(base,ok,k+1);im.src=base+'.'+IMGX[k]}
+function probeImg(base,ok,k=0){if(k>=IMGX.length)return;const im=new Image();im.onload=()=>ok(im.src);im.onerror=()=>probeImg(base,ok,k+1);im.src=base+'.'+IMGX[k]+'?v=2'}
 const figure=(c1,c2)=>`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="${c1}"/><circle cx="150" cy="148" r="50" fill="${c2}" opacity=".75"/><path d="M40 400 Q65 250 150 236 Q235 250 260 400Z" fill="${c2}"/></svg>`;
 
 /* Characters (Spoiler-safe by default!) */
