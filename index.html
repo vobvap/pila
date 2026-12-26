@@ -572,11 +572,11 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
       <div class="support-card rv" id="support-card" style="margin-top:clamp(3rem,6vw,4.5rem)" hidden>
         <div>
           <span class="eyebrow" data-en="Support the Creator">สนับสนุนนิยายพิลา</span>
-          <h3 data-en="Buy Tim a Cup of Coffee">เลี้ยงกาแฟร้านทิม</h3>
-          <p data-en="Pila is an independent Thai novel. Every cup of coffee helps fund artwork and upcoming chapters.">พิลาเป็นนิยายอิสระที่เขียนด้วยใจ ทุกแก้วที่คุณเลี้ยงช่วยเป็นทุนทำภาพประกอบและตอนใหม่ๆ</p>
+          <h3 data-en="Buy Tim a Cup of Coffee">เลี้ยงกาแฟทิมกับนน</h3>
+          <p data-en="Pila is an independent Thai novel. Every cup of coffee helps fund artwork and upcoming chapters.">พิลาเป็นนิยายอิสระที่เขียนด้วยใจ ภาค 1 อ่านฟรีเหมือนเดิม ทุกแก้วที่คุณเลี้ยงช่วยเป็นทุนทำภาพประกอบและตอนใหม่ๆ</p>
         </div>
         <div class="support-btns">
-          <button class="btn btn-primary" id="open-support" data-en="Buy a Coffee">เลี้ยงกาแฟร้านทิม</button>
+          <button class="btn btn-primary" id="open-support" data-en="Buy a Coffee">เลี้ยงกาแฟทิมกับนน</button>
           <button class="btn btn-outline" id="share-site" data-en="Share #Pila">แชร์ #พิลานั้นที่ผมรัก</button>
         </div>
       </div>
@@ -725,7 +725,7 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
   <div class="modal-box">
     <button class="modal-x" id="support-x" aria-label="close">×</button>
     <span class="eyebrow" data-en="Tim's Shop · Support">ร้านของทิม · ร่วมสนับสนุน</span>
-    <h3 data-en="Buy Tim a Cup of Coffee">เลี้ยงกาแฟร้านทิม</h3>
+    <h3 data-en="Buy Tim a Cup of Coffee">เลี้ยงกาแฟทิมกับนน</h3>
     <p data-en="Thank you for walking through Pila with Tim and Non. Your support goes into artwork and new chapters.">ขอบคุณที่ร่วมเดินทางในเมืองพิลากับทิมและนนครับ ทุกกำลังใจจะเป็นทุนทำภาพประกอบและตอนใหม่ๆ</p>
     <div id="support-links"></div>
   </div>
@@ -746,7 +746,7 @@ const TEASER = { mp4: '', youtubeId: '' }; // ใส่ YouTube ID ของค�
 // 2. ช่องทางโดเนท/โซเชียล: ใส่ URL จริงเมื่อพร้อม (ถ้าเว้นว่างจะแสดงข้อความ "เร็วๆ นี้" อย่างสวยงาม)
 const SUPPORT = {
   tipmeUrl: '',       // เช่น 'https://tipme.in.th/vobvap'
-  kofiUrl: '',        // เช่น 'https://ko-fi.com/vobvap'
+  kofiUrl: 'https://ko-fi.com/vobvap',        // เช่น 'https://ko-fi.com/vobvap'
   promptpayImg: '',   // เช่น 'img/promptpay-qr.jpg'
   hashtag: 'พิลานั้นที่ผมรัก'
 };
@@ -1051,7 +1051,7 @@ function showChapter(c,pos,b,note){
       <p><b>${en?'Enjoyed this chapter?':'ชอบตอนนี้ไหมครับ?'}</b><br>${SUPPORT_ON?(en?'Share your thoughts or buy Tim a cup of coffee.':'แวะไปหวีดในแท็กหรือเลี้ยงกาแฟร้านทิมเป็นกำลังใจได้นะครับ'):(en?'Share your thoughts with the hashtag.':'แวะไปหวีดในแท็กเป็นกำลังใจได้นะครับ')}</p>
       <div class="engage-actions">
         <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${shareTxt}&url=${shareUrl}">${en?'Post on X':'หวีดบน X'}</a>
-        ${SUPPORT_ON?`<button class="btn btn-primary btn-sm" id="rd-support">${en?'Buy Coffee':'เลี้ยงกาแฟทิม'}</button>`:''}
+        ${SUPPORT_ON?`<button class="btn btn-primary btn-sm" id="rd-support">${en?'Buy Coffee':'เลี้ยงกาแฟทิมกับนน'}</button>`:''}
       </div>
     </div>`;
   document.getElementById('endnav').innerHTML=`${card}${engage}<div class="endnav"><a href="${prev?'#read-'+prev.no:'#chapters'}">${prev?(en?'← Previous':'← ตอนก่อนหน้า'):(en?'← Contents':'← สารบัญ')}</a><a href="#chapters">${en?'Contents':'สารบัญ'}</a><a href="#home">${en?'Home':'หน้าแรก'}</a></div>`;
@@ -1237,7 +1237,7 @@ function openSupportModal(){
   if(SUPPORT.promptpayImg)html+=`<img src="${SUPPORT.promptpayImg}" alt="PromptPay QR" style="display:block;max-width:210px;margin:0 auto 1rem;border-radius:6px;border:1px solid var(--line)">`;
   const btns=[];
   if(SUPPORT.tipmeUrl)btns.push(`<a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="${SUPPORT.tipmeUrl}">Tipme (PromptPay)</a>`);
-  if(SUPPORT.kofiUrl)btns.push(`<a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="${SUPPORT.kofiUrl}">Ko-fi</a>`);
+  if(SUPPORT.kofiUrl)btns.push(`<a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="${SUPPORT.kofiUrl}">${en?'Buy a coffee on Ko-fi':'เลี้ยงกาแฟบน Ko-fi (ครั้งละ 50 บาท)'}</a>`);
   if(btns.length)html+=`<div style="display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center">${btns.join('')}</div>`;
   else html+=`<div class="modal-note">${en?'Donations are not open yet. Sharing #'+SUPPORT.hashtag+' means the world to us!':'ยังไม่เปิดรับโดเนทครับ ระหว่างนี้ช่วยแชร์แท็ก #'+SUPPORT.hashtag+' ก็เป็นกำลังใจมหาศาลแล้วครับ'}</div>`;
   box.innerHTML=html;
