@@ -62,6 +62,13 @@ html[lang=en] .eyebrow,html[lang=en] .btn,html[lang=en] nav button,html[lang=en]
 .bar{position:fixed;top:0;left:0;height:2.5px;background:var(--warm);width:0;z-index:40;transition:width .1s linear}
 
 /* Navigation — Deep Moss Cinema Bar */
+.quizcard{display:flex;align-items:center;gap:.9rem;margin:1.1rem 0 .4rem;padding:.7rem 1rem .7rem .8rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:var(--ink);transition:transform .2s,border-color .25s}
+.quizcard:hover{transform:translateY(-2px);border-color:var(--warm)}
+.quizcard .qi{flex:none;width:58px;height:58px;border-radius:50%;background:#cfe6fb;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;box-shadow:0 0 0 3px color-mix(in srgb,var(--warm) 45%,transparent)}
+.quizcard .qi img{width:100%;height:auto;display:block;margin-bottom:-4px}
+.quizcard b{display:block;font-size:1rem;color:var(--deep);font-weight:600}
+.quizcard small{display:block;color:var(--mute);font-size:.82rem;margin-top:.1rem}
+.quizcard .go{margin-left:auto;color:var(--warm);font-size:1.3rem}
 nav{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:.85rem clamp(1rem,4vw,3rem);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:background .45s,border-color .45s,transform .3s}
 nav .brand{display:flex;align-items:center;gap:.55rem;font-family:'Noto Serif Thai',serif;font-weight:600;font-size:1.05rem;color:var(--deep)}
 nav .brand img{width:26px;height:26px;object-fit:contain;border-radius:50%}
@@ -101,6 +108,9 @@ html[lang=en] .ennote{display:block}
 .btn-primary{background:var(--garnet);color:#f6f0e4;border-color:var(--garnet);box-shadow:0 10px 28px rgba(96,26,30,.38)}
 .btn-primary:hover{background:var(--garnet-hover);border-color:var(--garnet-hover)}
 .btn-ghost{background:rgba(236,228,212,.09);color:#f2eadb;border-color:rgba(236,228,212,.38);backdrop-filter:blur(6px)}
+.btn-quiz{gap:.6rem;padding:.35rem 1.4rem .35rem .45rem;background:rgba(150,200,245,.2);border-color:rgba(170,212,250,.6)}
+.btn-quiz:hover{background:rgba(150,200,245,.34);border-color:rgba(190,224,252,.9)}
+.btn-quiz img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:top;background:#cfe6fb}
 .btn-ghost:hover{background:rgba(236,228,212,.18);border-color:rgba(236,228,212,.65)}
 .btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn-outline:hover{background:var(--paper);color:var(--warm);border-color:var(--warm)}
@@ -456,6 +466,7 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
       <p class="hero-lead" data-en="A love story for someone who was never chosen, set in a hidden sunlit city built to care for its people — keeping the warmth of Thai living, leaving the hardship behind.">เรื่องรักของคนที่ไม่เคยถูกเลือก ในเมืองลับแลที่สร้างมาเพื่อดูแลคน — เก็บวิธีอยู่ ทิ้งความลำบาก และมีกาแฟแก้วหนึ่งที่ไม่เคยอยู่ในเมนู</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#read-1" data-en="Begin Chapter 1">เริ่มอ่านตอนที่ 1</a>
+        <a class="btn btn-ghost btn-quiz" href="nim-rps/"><img src="img/nim-rps.webp" alt="" width="30" height="30"><span data-en="Rock-paper-scissors with Nim">เป่ายิ้งฉุบกับนิม</span></a>
         <a class="btn btn-ghost" href="#film-showcase" id="btn-showcase" data-en="Watch the Clip" hidden>ดูคลิป</a>
         <a class="hero-resume" id="hero-resume" href="#chapters" hidden></a>
       </div>
@@ -797,6 +808,7 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
     <h2>พิลานั้นที่ผมรัก</h2>
     <p style="color:var(--mute);margin-top:.25rem" data-en="By Vobvap · Part 1">เรื่องโดย Vobvap · ภาค 1</p>
     <a class="resumecard" id="ch-resume" href="#chapters" hidden></a>
+    <a class="quizcard" href="nim-rps/"><span class="qi"><img src="img/nim-rps.webp" alt="นิม" width="58" height="58" loading="lazy"></span><span><b data-en="Rock-paper-scissors with Nim">เป่ายิ้งฉุบกับนิม</b><small data-en="Just for fun, and you can collect little gifts from Nim">เล่นสนุกๆ แล้วสะสมของจากนิม</small></span><span class="go">›</span></a>
     <p class="ennote" style="margin:1.2rem 0 0">Chapters marked EN are available in English. The others are still in Thai — more translations are on the way.</p>
     <ul class="chlist" id="chlist"></ul>
     <div id="sp-wrap"></div>
@@ -865,6 +877,7 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
 
 <footer>
   <img class="logo-foot" src="img/logo.webp" alt="ดอกพิลา" width="54" height="54" loading="lazy">
+  <div><a href="nim-rps/" data-en="Rock-paper-scissors with Nim">เป่ายิ้งฉุบกับนิม</a></div>
   <div>© Vobvap · พิลานั้นที่ผมรัก (The Gate Keeper)</div>
 </footer>
 
@@ -967,7 +980,7 @@ const GATE_CFG={on:false,from:11};
 try{const q=new URLSearchParams(location.search).get('gate');if(q==='1'||q==='force')sessionStorage.setItem('pila-gate-test',q);else if(q==='0'){sessionStorage.removeItem('pila-gate-test');sessionStorage.removeItem('pila-gate-pass')}}catch(e){}
 const gateMode=()=>{if(GATE_CFG.on)return 'on';try{return sessionStorage.getItem('pila-gate-test')||''}catch(e){return ''}};
 const gatePassed=()=>{if(gateMode()==='force'){try{return sessionStorage.getItem('pila-gate-pass')==='1'}catch(e){return false}}return !!LS('pila-gate10')||maxRead()>=GATE_CFG.from};
-const gateBlocks=n=>!!gateMode()&&n>=GATE_CFG.from&&!gatePassed();
+const gateBlocks=n=>false; /* ด่านปิดถาวรจนกว่าจะมีหน้าด่านใหม่ (หน้าควิซถูกลบแล้ว) */
 const seen=()=>{try{return JSON.parse(LS('pila-seen')||'[]')}catch(e){return[]}};
 
 /* Clips (YouTube Shorts: โหลดภาพปกก่อน กดแล้วค่อยฝังเพลเยอร์) */
