@@ -276,20 +276,9 @@ h2{font-family:'Noto Serif Thai',serif;font-weight:400;font-size:clamp(1.65rem,3
 
 
 /* Category entrances */
-.hero-cats{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
-.hero-cats a{font-size:.9rem;color:var(--ink);border:1px solid var(--warm);border-radius:99px;padding:.4rem 1.05rem;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.hero-cats a:hover{background:var(--surface)}
-.cat-links{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.6rem 0 .4rem}
-.cat-links a{display:flex;flex-direction:column;gap:.15rem;padding:1rem 1.05rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;transition:border-color .2s}
-.cat-links a:hover{border-color:var(--warm)}
-.cat-links small{font-size:.74rem;color:var(--warm)}
-.cat-links b{font-family:'Noto Serif Thai',serif;font-weight:500;font-size:1.08rem;color:var(--ink)}
-.cat-links span{font-size:.82rem;color:var(--mute);line-height:1.5}
-@media(max-width:520px){.cat-links{gap:.6rem}.cat-links a{padding:.85rem .85rem}.cat-links b{font-size:1rem}.cat-links span{font-size:.78rem}}
-@media(max-width:780px){nav li.nav-x{display:none}}
 
 /* Plain sans (no loops) in contents + reader, normal weight */
-#v-chapters h2,#v-chapters .chlist .n,#v-chapters .chlist .t,#v-chapters .resumecard b,#v-chapters .cat-links b,#v-read h1,.body .loc,.nextcard b,.endmsg,.engage-bar b{font-family:'Sarabun','IBM Plex Sans Thai',sans-serif;font-weight:400}
+#v-chapters h2,#v-chapters .chlist .n,#v-chapters .chlist .t,#v-chapters .resumecard b,#v-read h1,.body .loc,.nextcard b,.endmsg,.engage-bar b{font-family:'Sarabun','IBM Plex Sans Thai',sans-serif;font-weight:400}
 #v-chapters .chlist .n{color:var(--mute);font-size:.95rem}
 #v-chapters .chlist .t{font-size:1.18rem}
 #v-chapters .chlist .m{font-size:.88rem;color:var(--mute)}
@@ -362,6 +351,28 @@ footer{text-align:center;padding:3rem 1.2rem 4.2rem;color:var(--mute);font-size:
 .logo-foot{display:block;width:54px;height:auto;margin:0 auto .9rem;opacity:.85}
 
 @media(prefers-reduced-motion:reduce){.hero-media img{animation:none}.rv{transition:none;transform:none;opacity:1}}
+.edit-btn{display:inline-block;margin-top:.7rem;border:1px solid var(--line);border-radius:99px;padding:.3rem 1rem;color:var(--ink);background:var(--surface);font-size:.92rem}
+.edit-note{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.6rem .9rem;margin:0 0 1.4rem;color:var(--mute);font-size:.92rem;text-indent:0}
+.body [contenteditable]{white-space:pre-wrap;outline:none;border-radius:4px;-webkit-user-select:text;user-select:text}
+.body [contenteditable]:focus{background:color-mix(in srgb,var(--warm) 14%,transparent)}
+body.editing .body p{text-indent:0}
+body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennote{display:none!important}
+.edbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);font-size:.95rem}
+.edbar.on{display:flex}
+#edmsg{flex:1 1 14rem;color:var(--mute)}
+#edmsg.bad{color:#c0564a}
+.edbar button,.setup button{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:.55rem 1.1rem;min-height:2.6rem;cursor:pointer}
+.edbar #edsave{background:var(--deep);color:var(--bg);border-color:var(--deep)}
+#edconf{display:none;gap:.5rem;flex:1 1 100%}
+.setup{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.5);padding:1rem}
+.setup .box{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;max-width:34rem;width:100%;max-height:92vh;overflow:auto;padding:1.3rem 1.3rem 1.1rem;font-family:'Sarabun',sans-serif}
+.setup h3{font-weight:500;font-size:1.25rem;margin-bottom:.6rem}
+.setup ol{padding-left:1.3rem;margin:.6rem 0 1rem;line-height:1.75}
+.setup input{width:100%;font:inherit;padding:.65rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.setup .row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.setup a{text-decoration:underline}
+#tkmsg{margin-top:.6rem;color:#c0564a;font-size:.92rem}
+.body .pov[contenteditable]::before{content:'— '}.body .pov[contenteditable]::after{content:' —'}
 </style>
 </head>
 <body>
@@ -378,8 +389,6 @@ footer{text-align:center;padding:3rem 1.2rem 4.2rem;color:var(--mute);font-size:
     <li><a href="#people" data-v="people" data-en="People">ผู้คน</a></li>
     <li><a href="#gallery" data-v="gallery" data-en="Gallery">ภาพ</a></li>
     <li><a href="#chapters" data-v="chapters" data-en="Read">อ่านเรื่อง</a></li>
-    <li class="nav-x"><a href="old/">ทับซ้อน</a></li>
-    <li class="nav-x"><a href="draft/">ร่าง</a></li>
     <li><button id="lang" aria-label="language">EN</button></li>
   </ul>
 </nav>
@@ -404,9 +413,8 @@ footer{text-align:center;padding:3rem 1.2rem 4.2rem;color:var(--mute);font-size:
         <a class="btn btn-ghost" href="#film-showcase" id="btn-showcase" data-en="Watch Film Mood">ชมบรรยากาศและภาพยนตร์</a>
         <a class="hero-resume" id="hero-resume" href="#chapters" hidden></a>
       </div>
-      <div class="hero-cats"><a href="old/">ฉบับทับซ้อน</a><a href="draft/">ร่างภาค 1 ใหม่</a></div>
       <div class="hero-meta">
-        <span id="story-count" data-en="Part 1 · 24 chapters">ภาค 1 · 24 ตอน</span>
+        <span id="story-count" data-en="Part 1 · 75 chapters">ภาค 1 · 75 ตอน</span>
         <span data-en="Spoiler-safe character & gallery unlock">ปลดล็อกการ์ดตัวละครและภาพตามตอนที่อ่านถึง</span>
         <span data-en="Eye-comfort reader (5 themes)">หน้าอ่านถนอมสายตา 5 โหมด</span>
       </div>
@@ -662,7 +670,6 @@ footer{text-align:center;padding:3rem 1.2rem 4.2rem;color:var(--mute);font-size:
     <span class="eyebrow">The Gate Keeper</span>
     <h2>พิลานั้นที่ผมรัก</h2>
     <p style="color:var(--mute);margin-top:.25rem" data-en="By Vobvap · Part 1">เรื่องโดย Vobvap · ภาค 1</p>
-    <div class="cat-links"><a href="old/"><small>หมวดแยก</small><b>ฉบับทับซ้อน</b><span>ต้นฉบับเดิมทั้งหมด 200 ตอน</span></a><a href="draft/"><small>กำลังแก้</small><b>ร่างภาค 1 ใหม่</b><span>ร่างล่าสุดทุกตอนที่มี</span></a></div>
     <a class="resumecard" id="ch-resume" href="#chapters" hidden></a>
     <ul class="chlist" id="chlist"></ul>
     <div id="sp-wrap"></div>
@@ -676,6 +683,7 @@ footer{text-align:center;padding:3rem 1.2rem 4.2rem;color:var(--mute);font-size:
       <span class="eyebrow" id="rd-n"></span>
       <h1 id="rd-t"></h1>
       <span class="rtime" id="rd-time"></span>
+      <a href="#" id="ed-open" class="edit-btn" style="display:none">แก้ไข</a>
       <div class="orn"></div>
     </div>
     <div class="body" id="body"></div>
@@ -696,6 +704,18 @@ footer{text-align:center;padding:3rem 1.2rem 4.2rem;color:var(--mute);font-size:
   <button data-t="lavender" data-en="Lavender">ม่วงฟ้า</button>
   <button data-t="night" data-en="Night">กลางคืน</button>
 </div>
+
+<div class="edbar" id="edbar"><span id="edmsg"></span><span style="display:flex;gap:.5rem"><button id="edkey" title="ตั้งค่ากุญแจ">กุญแจ</button><button id="edcancel">ยกเลิก</button><button id="edsave">บันทึก</button></span><div id="edconf"><button id="edsep">เก็บข้อความของฉันเป็นฉบับแยก</button></div></div>
+<div class="setup" id="setup"><div class="box"><h3>ตั้งค่ากุญแจแก้ไข (ทำครั้งเดียว)</h3>
+<p>กุญแจนี้ให้เว็บบันทึกการแก้ของเอล์มลงในโปรเจกต์ pila เก็บไว้ในเครื่องนี้เท่านั้น ถ้าใช้หลายเครื่องต้องวางทีละเครื่อง</p>
+<ol><li>เปิด <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (ล็อกอินบัญชี vobvap)</li>
+<li>ช่อง Token name พิมพ์ <b>pila-edit</b> · Expiration เลือก 1 year</li>
+<li>Repository access เลือก <b>Only select repositories</b> แล้วเลือก <b>pila</b></li>
+<li>ตรง Permissions กด Add permissions เลือก <b>Contents</b> แล้วเปลี่ยนเป็น <b>Read and write</b></li>
+<li>กด Generate token แล้วคัดลอกข้อความที่ขึ้นต้น github_pat_ มาวางข้างล่าง</li></ol>
+<input id="tk" type="password" placeholder="วาง github_pat_… ที่นี่" autocomplete="off" autocapitalize="off">
+<div id="tkmsg"></div>
+<div class="row"><button id="tksave" style="background:var(--deep);color:var(--bg)">บันทึกกุญแจ</button><button id="tkcancel">ปิด</button><button id="tkclear">ลบกุญแจออกจากเครื่องนี้</button></div></div></div>
 
 <!-- LIGHTBOX -->
 <div class="lb" id="lb" hidden>
@@ -724,7 +744,6 @@ footer{text-align:center;padding:3rem 1.2rem 4.2rem;color:var(--mute);font-size:
 <footer>
   <img class="logo-foot" src="img/logo.webp" alt="ดอกพิลา" width="54" height="54" loading="lazy">
   <div>© Vobvap · พิลานั้นที่ผมรัก (The Gate Keeper)</div>
-  <div style="margin-top:.5rem;font-size:.82rem"><a href="draft/" style="opacity:.75;text-decoration:underline">ร่างภาค 1 ใหม่</a> · <a href="old/" style="opacity:.75;text-decoration:underline">ฉบับทับซ้อน (ต้นฉบับเดิม)</a></div>
 </footer>
 
 <script>
@@ -745,14 +764,14 @@ const SUPPORT = {
 // 3. ภาพประกอบในหน้าอ่านตอน (เชื่อมภาพฉากจริงเข้าตอนที่ 1 แบบเนียนตา)
 const EP_IMGS = {
   1: [
-    { at: 6,   src: 'img/gallery/p1-ep01-01.jpg', cap: 'สถานีขนส่งผู้โดยสารแห่งที่ 2 — โคราช 11.30 น.', cap_en: 'Korat Bus Terminal 2, 11:30 AM' },
-    { at: 26,  src: 'img/gallery/p1-ep01-02.jpg', cap: 'หน้าประตูรั้วบ้านร้าง — คืนที่แหวนของตาร้อนวาบ', cap_en: 'At the abandoned gate when Grandfather’s ring burned red' },
-    { at: 44,  src: 'img/gallery/p1-ep01-04.jpg', cap: 'มีดเดินป่าด้ามเงินแกะสลัก และแหวนพลอยโกเมน', cap_en: 'The silver-hilted Thai forest knife and garnet ring' },
-    { at: 54,  src: 'img/gallery/p1-ep01-05.jpg', cap: 'ฟ้าม่วงบนกิ่งต้นไม้ เหลาปลายไม้แหลมท่ามกลางความหนาว', cap_en: 'Violet twilight on the branch, whittling a wooden spear' },
-    { at: 63,  src: 'img/gallery/p1-ep01-06.jpg', cap: 'กลางดึก — เสมิญย์หมอบจ้องขึ้นมาจากเงามืดใต้ต้นไม้', cap_en: 'Midnight — the giant tiger crouching below' },
-    { at: 85,  src: 'img/gallery/p1-ep01-08.jpg', cap: 'ท่านพิลาบนหลังควายเผือก ชี้ทางออกจากป่าเข้าสู่หมอก', cap_en: 'Lord Pila atop the albino buffalo pointing the way out' },
-    { at: 108, src: 'img/gallery/p1-ep01-09.jpg', cap: 'รุ่งเช้าในหมอกขาว เดินโซเซถือมีดลากไม้แหลม', cap_en: 'White dawn mist, stumbling onward with knife and spear' },
-    { at: 113, src: 'img/gallery/p1-ep01-10-wai.jpg', cap: 'ริมบึงน้ำใสป่าไผ่ — พบ “นน” เป็นครั้งแรก', cap_en: 'By the emerald bamboo pond — meeting Non for the first time' }
+    { at: 6, m: 'ราวกับว่าที่ผ่',   src: 'img/gallery/p1-ep01-01.jpg', cap: 'สถานีขนส่งผู้โดยสารแห่งที่ 2 — โคราช 11.30 น.', cap_en: 'Korat Bus Terminal 2, 11:30 AM' },
+    { at: 26, m: 'แหวนที่นิ้วร้อ',  src: 'img/gallery/p1-ep01-02.jpg', cap: 'หน้าประตูรั้วบ้านร้าง — คืนที่แหวนของตาร้อนวาบ', cap_en: 'At the abandoned gate when Grandfather’s ring burned red' },
+    { at: 44, m: 'ต้องขึ้นที่สูง',  src: 'img/gallery/p1-ep01-04.jpg', cap: 'มีดเดินป่าด้ามเงินแกะสลัก และแหวนพลอยโกเมน', cap_en: 'The silver-hilted Thai forest knife and garnet ring' },
+    { at: 54, m: 'ชีวิตสถาปนิกตก',  src: 'img/gallery/p1-ep01-05.jpg', cap: 'ฟ้าม่วงบนกิ่งต้นไม้ เหลาปลายไม้แหลมท่ามกลางความหนาว', cap_en: 'Violet twilight on the branch, whittling a wooden spear' },
+    { at: 63, m: 'มันกำลังจ้องฉั',  src: 'img/gallery/p1-ep01-06.jpg', cap: 'กลางดึก — เสมิญย์หมอบจ้องขึ้นมาจากเงามืดใต้ต้นไม้', cap_en: 'Midnight — the giant tiger crouching below' },
+    { at: 85, m: 'ควายเผือกตัวหน',  src: 'img/gallery/p1-ep01-08.jpg', cap: 'ท่านพิลาบนหลังควายเผือก ชี้ทางออกจากป่าเข้าสู่หมอก', cap_en: 'Lord Pila atop the albino buffalo pointing the way out' },
+    { at: 108, m: 'แล้วฉันก็ได้ยิ', src: 'img/gallery/p1-ep01-09.jpg', cap: 'รุ่งเช้าในหมอกขาว เดินโซเซถือมีดลากไม้แหลม', cap_en: 'White dawn mist, stumbling onward with knife and spear' },
+    { at: 113, m: '“คน…” เสียงแหบ', src: 'img/gallery/p1-ep01-10-wai.jpg', cap: 'ริมบึงน้ำใสป่าไผ่ — พบ “นน” เป็นครั้งแรก', cap_en: 'By the emerald bamboo pond — meeting Non for the first time' }
   ]
 };
 
@@ -763,58 +782,58 @@ const IMGX = ['jpg', 'webp', 'png'];
 const CARDS=[
  {id:'tim',ch:1,n:'ทิม พิลาลัย',ne:'Tim Pilalai',r:'สถาปนิก · ผู้พลัดมิติ',re:'Architect · Dimension-crosser',d:'สถาปนิกหนุ่มใหญ่วัย 40 คนธรรมดาที่โลกปกติมองข้ามเสมอ ทั้งเรื่องงานและเรื่องหัวใจ จนวันหนึ่งพลัดหลงเข้ามาในมิติพิลา',de:'A forty-year-old architect, the kind of ordinary man the everyday world always overlooks, in work and in love, until the day he stumbles into the Pila dimension.',c:['#6d7a64','#2c3527']},
  {id:"non",ch:1,n:"นน · นนทวิชญ์ ศุภรัตนธนากิจ",ne:"Non · Nontawit Suparattanathanakit",r:"หัวหน้าหน่วยสาม Aegis",re:"Head of Aegis Unit Three",d:"หนุ่มหล่อพูดน้อยวัย 26 หัวหน้าหน่วยที่สาม เจ้าหน้าที่องค์การพิทักษ์เมืองพิลา (Aegis) และวิศวกรโยธามาดขรึม ผู้ชอบความสงบและไม่กดดันใคร เขาสมัครเข้า Aegis เพื่อตามหาพ่อที่หายไปในป่าเหนือ",de:"A handsome, quiet man of twenty-six: head of Unit Three in the Pila Protection Agency (Aegis), and a reserved civil engineer who loves calm and never pushes. He joined Aegis to find the father who vanished in the northern forest.",c:['#5c6b64','#29332f']},
- {id:"nim",ch:48,n:"นิม · ชาริช ศุภรัตนธนากิจ",ne:"Nim · Charis Suparattanathanakit",r:"ลูกชายของทิมกับนน",re:"Tim and Non's son",d:"เด็กที่เกิดจากวิทยาการทางการแพทย์ของพิลา เด็กน่ารักที่ไม่ค่อยพูดแบบเดียวกับพ่อ และไม่ค่อยสนใจโลกแบบแม่ ชื่นชอบโดรนและเครื่องบินมาตั้งแต่เด็ก",de:"Born through Pila's medical science. A sweet boy who says little, like his father, and pays the world little mind, like his mother. Loves drones and aeroplanes.",c:['#7c8673','#3a4337']},
- {id:'pailin',ch:2,n:'ไพลิน พิลาลัย',ne:'Pailin Pilalai',r:'สมาชิกสภามิติพิลา',re:'Member of the Pila Council',d:'ผู้ควบคุมความลับของเทคโนโลยีมิติ แข็งแกร่ง มีอิทธิพล และโดดเดี่ยว ญาติเพียงคนเดียวของเธอคือคุณตาแท้ๆ ของทิม',de:'Keeper of the secrets of dimension technology: strong, powerful, and alone. Her only kin is Tim\'s own grandfather.',c:['#7a7568','#3b362e']},
- {id:'komen',ch:2,n:'โกเมน พิลาลัย',ne:'Komen Pilalai',r:'ตาแท้ๆ ของทิม',re:"Tim's grandfather",d:'น้องชายคนเดียวของไพลิน ผู้จำใจย้ายออกจากมิติพิลาไปอย่างมีเงื่อนงำ',de:"Pailin's only brother, who was forced to leave the Pila dimension under circumstances no one explains.",c:['#7d7567','#3a352c']},
+ {id:"nim",ch:42,n:"นิม · ชาริช ศุภรัตนธนากิจ",ne:"Nim · Charis Suparattanathanakit",r:"ลูกชายของทิมกับนน",re:"Tim and Non's son",d:"เด็กที่เกิดจากวิทยาการทางการแพทย์ของพิลา เด็กน่ารักที่ไม่ค่อยพูดแบบเดียวกับพ่อ และไม่ค่อยสนใจโลกแบบแม่ ชื่นชอบโดรนและเครื่องบินมาตั้งแต่เด็ก",de:"Born through Pila's medical science. A sweet boy who says little, like his father, and pays the world little mind, like his mother. Loves drones and aeroplanes.",c:['#7c8673','#3a4337']},
+ {id:'pailin',ch:3,n:'ไพลิน พิลาลัย',ne:'Pailin Pilalai',r:'สมาชิกสภามิติพิลา',re:'Member of the Pila Council',d:'ผู้ควบคุมความลับของเทคโนโลยีมิติ แข็งแกร่ง มีอิทธิพล และโดดเดี่ยว ญาติเพียงคนเดียวของเธอคือคุณตาแท้ๆ ของทิม',de:'Keeper of the secrets of dimension technology: strong, powerful, and alone. Her only kin is Tim\'s own grandfather.',c:['#7a7568','#3b362e']},
+ {id:'komen',ch:4,n:'โกเมน พิลาลัย',ne:'Komen Pilalai',r:'ตาแท้ๆ ของทิม',re:"Tim's grandfather",d:'น้องชายคนเดียวของไพลิน ผู้จำใจย้ายออกจากมิติพิลาไปอย่างมีเงื่อนงำ',de:"Pailin's only brother, who was forced to leave the Pila dimension under circumstances no one explains.",c:['#7d7567','#3a352c']},
  {id:"sing",ch:null,n:"สิงห์ พิลาลัย",ne:"Sing Pilalai",r:"สามีของไพลิน",re:"Pailin's husband",d:"เดิมชื่อไซ แซ่ลิ้ม ผู้คลั่งไคล้งานฝีมือและศิลปะ เสียชีวิตแล้ว",de:"Born Sai Lim. A lover of handcraft and art. He has passed away.",c:['#807c70','#3e3b34']},
- {id:"nin",ch:29,n:"นินทร์ ศุภรัตนธนากิจ",ne:"Nin Suparattanathanakit",r:"พ่อของนนและนริส",re:"Father of Non and Naris",d:"อดีตหัวหน้าหน่วยแห่งกองกำลังพิทักษ์พิลา (Sentinel) ผู้รับคำสั่งให้ตามล่าคนร้ายที่ป่าเหนือ แล้วพลัดมิติหายสาบสูญ",de:"Former unit leader of the Pila Defence Force (Sentinel), ordered to hunt criminals in the northern forest, then lost between dimensions.",c:['#6a7566','#2d362b']},
+ {id:"nin",ch:9,n:"นินทร์ ศุภรัตนธนากิจ",ne:"Nin Suparattanathanakit",r:"พ่อของนนและนริส",re:"Father of Non and Naris",d:"อดีตหัวหน้าหน่วยแห่งกองกำลังพิทักษ์พิลา (Sentinel) ผู้รับคำสั่งให้ตามล่าคนร้ายที่ป่าเหนือ แล้วพลัดมิติหายสาบสูญ",de:"Former unit leader of the Pila Defence Force (Sentinel), ordered to hunt criminals in the northern forest, then lost between dimensions.",c:['#6a7566','#2d362b']},
  {id:'oil',ch:11,n:'เชฟออยล์ · อรดี ศุภรัตนธนากิจ',ne:'Chef Oil · Oradee Suparattanathanakit',r:'เชฟชื่อดังแห่งพิลา',re:'Renowned chef of Pila',d:'แม่ของนนและนริส แม่เลี้ยงเดี่ยวที่แข็งแกร่ง สามีของเธอเป็นผู้พลัดมิติที่สาบสูญไปในป่าเหนือ',de:'Mother of Non and Naris, and a strong single mother. Her husband, a dimension-crosser, disappeared in the northern forest.',c:['#887c6c','#453d33']},
- {id:'naris',ch:7,n:'นริส ศุภรัตนธนากิจ',ne:'Naris Suparattanathanakit',r:'น้องชายนน',re:"Non's little brother",d:'เด็กชายวัย 7 ขวบ ช่างสังเกตและสดใส ติดพี่ชายมาก เพราะพี่เป็นคนเลี้ยงเขามาตั้งแต่พ่อหายสาบสูญ ตอนเขาเพิ่งเกิดได้ไม่กี่วัน',de:'A bright, observant seven-year-old who sticks close to his big brother, the one who raised him after their father vanished when Naris was only days old.',c:['#748278','#354139']},
+ {id:'naris',ch:4,n:'นริส ศุภรัตนธนากิจ',ne:'Naris Suparattanathanakit',r:'น้องชายนน',re:"Non's little brother",d:'เด็กชายวัย 7 ขวบ ช่างสังเกตและสดใส ติดพี่ชายมาก เพราะพี่เป็นคนเลี้ยงเขามาตั้งแต่พ่อหายสาบสูญ ตอนเขาเพิ่งเกิดได้ไม่กี่วัน',de:'A bright, observant seven-year-old who sticks close to his big brother, the one who raised him after their father vanished when Naris was only days old.',c:['#748278','#354139']},
  {id:'wit',ch:2,n:'วิทย์ ศิลากาฬ',ne:'Wit Silakan',r:'ผู้บัญชาการสูงสุด Aegis',re:'Supreme Commander of Aegis',d:'ผู้บัญชาการสูงสุดขององค์การพิทักษ์เมืองพิลา (Aegis) วัย 50 เด็ดขาด ทุ่มเทเพื่อพิลา ค่อนข้างบ้ากล้าม และไม่เคยหยุดเสริมความแข็งแกร่งให้องค์กร',de:'Supreme Commander of the Pila Protection Agency (Aegis), fifty, decisive and devoted to Pila. A bit of a gym fanatic who never stops making the agency stronger.',c:['#65706a','#2c3530']},
- {id:"rat",ch:33,n:"รัช · รัชตะ พิลาลัย",ne:"Rat · Ratchata Pilalai",r:"น้องชายทิม",re:"Tim's younger brother",d:"นามสกุลเดิมอริยะ อัจฉริยะผู้ละเอียดเรื่องตัวเลข และมั่นใจเกินพิกัด เส้นเงินที่เขาตามรอยพาเขาลึกเข้าไปในพิลามากกว่าที่ใครคาด",de:"Born Ariya. A genius with numbers and confident beyond all limits. The money trail he follows draws him deeper into Pila than anyone expected.",c:['#6b736c','#303731']},
- {id:"jen",ch:15,n:"เจน · เจนจิรา",ne:"Jen · Jenjira",r:"นักวิทยาศาสตร์เภสัชกรรม",re:"Pharmaceutical scientist",d:"นักวิทยาศาสตร์เภสัชกรรมเหรียญทอง เพื่อนสนิทเพียงคนเดียวของทิมในพิลา ผู้เข้าอกเข้าใจทิมมากกว่าใคร และคลั่งไคล้เภสัชวิทยากับพฤกษศาสตร์ในระดับที่เรียกว่าโรคจิต",de:"A gold-medal pharmaceutical scientist and Tim's one close friend in Pila, who understands him better than anyone, and is obsessed with pharmacology and botany to a frankly unhinged degree.",c:['#6d7b6b','#303a2f']},
+ {id:"rat",ch:16,n:"รัช · รัชตะ พิลาลัย",ne:"Rat · Ratchata Pilalai",r:"น้องชายทิม",re:"Tim's younger brother",d:"นามสกุลเดิมอริยะ อัจฉริยะผู้ละเอียดเรื่องตัวเลข และมั่นใจเกินพิกัด เส้นเงินที่เขาตามรอยพาเขาลึกเข้าไปในพิลามากกว่าที่ใครคาด",de:"Born Ariya. A genius with numbers and confident beyond all limits. The money trail he follows draws him deeper into Pila than anyone expected.",c:['#6b736c','#303731']},
+ {id:"jen",ch:15.3,n:"เจน · เจนจิรา",ne:"Jen · Jenjira",r:"นักวิทยาศาสตร์เภสัชกรรม",re:"Pharmaceutical scientist",d:"นักวิทยาศาสตร์เภสัชกรรมเหรียญทอง เพื่อนสนิทเพียงคนเดียวของทิมในพิลา ผู้เข้าอกเข้าใจทิมมากกว่าใคร และคลั่งไคล้เภสัชวิทยากับพฤกษศาสตร์ในระดับที่เรียกว่าโรคจิต",de:"A gold-medal pharmaceutical scientist and Tim's one close friend in Pila, who understands him better than anyone, and is obsessed with pharmacology and botany to a frankly unhinged degree.",c:['#6d7b6b','#303a2f']},
  {id:"kong",ch:null,n:"ก้อง · ก้องภพ แอชเวิร์ธ",ne:"Kong · Kongphop Ashworth",r:"นายทหารคอมมานโดไทย",re:"Thai commando officer",d:"นายทหารคอมมานโดแห่งประเทศไทย วัย 25 ปี ผู้โอบอ้อมอารี และเข้าใจผู้คน",de:"A twenty-five-year-old commando officer of Thailand, generous of heart and quick to understand people.",c:['#6d746a','#31382f']},
- {id:'linda',ch:3,n:'ลินดา แอชเวิร์ธ',ne:'Linda Ashworth',r:'แม่บ้านพิลาลัย',re:'Housekeeper of the Pilalai house',d:'แม่บ้านผู้ภักดีต่อไพลิน รู้เรื่องราวต่างๆ ของพิลา และเป็นคนเชื่อมคนในครอบครัวพิลาลัยเข้าหากัน',de:'Housekeeper loyal to Pailin, who knows the stories of Pila and quietly ties the Pilalai family together.',c:['#837d71','#423e36']},
+ {id:'linda',ch:4,n:'ลินดา แอชเวิร์ธ',ne:'Linda Ashworth',r:'แม่บ้านพิลาลัย',re:'Housekeeper of the Pilalai house',d:'แม่บ้านผู้ภักดีต่อไพลิน รู้เรื่องราวต่างๆ ของพิลา และเป็นคนเชื่อมคนในครอบครัวพิลาลัยเข้าหากัน',de:'Housekeeper loyal to Pailin, who knows the stories of Pila and quietly ties the Pilalai family together.',c:['#837d71','#423e36']},
  {id:"hemmora",ch:33,n:"เหม และโมรา อริยะ",ne:"Hem and Mora Ariya",r:"พ่อแม่ของทิมกับรัช",re:"Parents of Tim and Rat",d:"เหม นายช่างใหญ่นิสัยโผงผาง แสดงอารมณ์ไม่ค่อยเก่ง ค่อนข้างนักเลง ไม่เกรงใคร มั่นใจว่าตัวเองเป็นที่หนึ่ง แต่กลัวเมีย · โมรา (นามสกุลเดิมพิลาลัย) ลูกสาวคนรองของโกเมน ผู้ฟังนิทานเรื่องเมืองลับแลจากพ่อมาตั้งแต่เด็ก",de:"Hem: a master mechanic, loud and blunt, bad at showing feelings, a bit of a tough guy who backs down for no one, sure he is number one, and terrified of his wife. Mora (born Pilalai): Komen's second daughter, who grew up on her father's tales of a hidden city.",c:['#797669','#39372f']},
  {id:"sun",ch:11,n:"ซัน",ne:"Sun",r:"รองหัวหน้าหน่วยสาม Aegis",re:"Deputy leader, Aegis Unit Three",d:"วัย 26 ปี เจ้าหน้าที่องค์การพิทักษ์เมืองพิลา (Aegis) หน่วยเดียวกับนน เพื่อนสนิทและมือขวาในหน่วยสาม พ่อหายไปในเหตุการณ์มิติแปรปรวนพร้อมพ่อของนน เขามักใส่ใจนนมากกว่าคนทั่วไปนิดหนึ่ง",de:"Twenty-six, an Aegis officer in Non's unit, his close friend and right hand in Unit Three. His father vanished in the same dimensional upheaval as Non's. He always pays Non a little more attention than most.",c:['#64706a','#2c3430']},
  {id:"bee",ch:11,n:"บี และท่านรำไพ",ne:"Bee and Councillor Rampai",r:"อดีตแฟนนน และแม่ของเธอ",re:"Non's ex, and her mother",d:"บี ผู้ประกาศข่าวแห่งพิลาทีวี อดีตแฟนสาวของนน หน้าตาสวย มั่นใจ เป็นที่หมายปองของหนุ่มๆ เสมอ ชอบเข้าสังคม และรู้ข่าววงในมากมาย · ท่านรำไพ แม่ของบี สมาชิกสภาพิลา",de:"Bee: a Pila TV news anchor and Non's ex, beautiful and self-assured, always pursued, sociable, and full of inside news. Councillor Rampai: her mother, a member of the Pila Council.",c:['#80796d','#3e3932']},
- {id:"ton",ch:null,n:"ต้น · นวัฒน์",ne:"Ton · Nawat",r:"สมาชิกหน่วยสาม Aegis",re:"Member, Aegis Unit Three",d:"เจ้าหน้าที่องค์การพิทักษ์เมืองพิลา (Aegis) วัย 24 ปี สมาชิกหน่วยสามใต้บังคับบัญชาของนน คู่ชีวิตของบี และ \"พ่อต้น\" ของน้ำผึ้ง ผู้มีจิตใจกว้างขวาง และปกป้องผู้คนอย่างจริงใจ",de:"A twenty-four-year-old Aegis officer in Unit Three under Non. Bee's partner and Nam Phueng's \"Daddy Ton\", big-hearted and sincere in protecting others.",c:['#68736c','#2f3632']},
+ {id:"ton",ch:52,n:"ต้น · นวัฒน์",ne:"Ton · Nawat",r:"สมาชิกหน่วยสาม Aegis",re:"Member, Aegis Unit Three",d:"เจ้าหน้าที่องค์การพิทักษ์เมืองพิลา (Aegis) วัย 24 ปี สมาชิกหน่วยสามใต้บังคับบัญชาของนน คู่ชีวิตของบี และ \"พ่อต้น\" ของน้ำผึ้ง ผู้มีจิตใจกว้างขวาง และปกป้องผู้คนอย่างจริงใจ",de:"A twenty-four-year-old Aegis officer in Unit Three under Non. Bee's partner and Nam Phueng's \"Daddy Ton\", big-hearted and sincere in protecting others.",c:['#68736c','#2f3632']},
  {id:"namphueng",ch:null,n:"น้ำผึ้ง",ne:"Nam Phueng",r:"ลูกสาวของบี",re:"Bee's daughter",d:"เด็กหญิงตัวน้อยผู้มุ่งมั่นจะเป็นนักข่าวเหมือนแม่ คำถามตรงประเด็นของเธอทำให้ผู้ใหญ่ต้องเอากลับไปคิดเสมอ และหลงรักนิมอย่างบอกไม่ถูก",de:"A little girl set on becoming a journalist like her mother. Her pointed questions send grown-ups away thinking, and she is hopelessly smitten with Nim.",c:['#867e6d','#433e34']},
- {id:"tai",ch:null,n:"อาไท่",ne:"Tai",r:"นักวิจัยจากอมรา",re:"Researcher from Amara",d:"หนุ่มตี๋หล่อสกุลลิ้ม นักวิจัยเทคโนโลยีอาวุธจากมิติอมรา ผู้เชี่ยวชาญอาวุธและเทคโนโลยีตรวจจับ เข้ามาพิลาเพื่อศึกษาความสามารถของทิม มาดกวนแต่จริงใจ และแบกความกดดันจากการแข่งขันระดับสูงที่บ้านเกิด",de:"A handsome young Lim from the Amara dimension, an expert in weapons and detection technology, here to study what Tim can do. Teasing but sincere, and carrying the weight of fierce competition back home.",c:['#767b72','#373b34']},
- {id:"zheng",ch:null,n:"เฮียเจิ้ง · ริชาร์ด เจิ้ง แซ่ลิ้ม",ne:"Hia Zheng · Richard Zheng Lim",r:"ผู้บัญชาการจากอมรา",re:"Commander from Amara",d:"ผู้บัญชาการจากมิติอมรา ลูกพี่ลูกน้องของอาไท่ คนเดียวนอกครอบครัวที่เรียกไพลินว่า \"อาม่า\" ชงชาในกาเหล็กสีดำไว้ตั้งแต่ตีห้า และเป็นคนนำกองพันอมรามาช่วยพิลา",de:"A commander from the Amara dimension and Tai's cousin, who calls Pailin \"Ah Ma\". He has tea brewing in a black iron kettle by five in the morning, and leads the Amara battalion to Pila's aid.",c:['#6d726c','#323631']},
- {id:"jib",ch:null,n:"จิ๊บ",ne:"Jib",r:"ลูกค้าร้านทิม",re:"Regular at Tim's shop",d:"สาวพลัสไซส์ ใบหน้าสวย สดใส มั่นใจ พูดตรงประเด็น ไม่แคร์อะไรนอกจากแมวส้มชื่อโอเลี้ยงกับของอร่อยตรงหน้า",de:"Plus-size, pretty, bright, sure of herself and straight to the point. Cares about nothing but her ginger cat Oliang and whatever good food is in front of her.",c:['#817d71','#403d35']},
- {id:"dao",ch:null,n:"ดาว",ne:"Dao",r:"ครูพี่เลี้ยงห้องปลาวาฬ",re:"Whale Room teacher",d:"ครูพี่เลี้ยงแห่งห้องปลาวาฬ เด็ดขาด เข้าใจเด็กๆ เป็นที่สุด และมีความรู้กว้างขวาง คู่ชีวิตของเจน",de:"The Whale Room's teacher: firm, wonderfully understanding of children, and widely read. Jen's partner.",c:['#787e74','#393d36']},
- {id:"may",ch:null,n:"เมย์",ne:"May",r:"ภรรยาของวิทย์",re:"Wit's wife",d:"เทรนเนอร์พิลาทิสสาววัย 28 ปี ผู้กุมหัวใจผู้บัญชาการสูงสุดขององค์การพิทักษ์เมืองพิลาไว้ได้อยู่หมัด",de:"A twenty-eight-year-old Pilates trainer who has the Supreme Commander of Aegis wrapped around her finger.",c:['#7b796f','#3c3a33']},
- {id:"noon",ch:33,n:"นุ่น",ne:"Noon",r:"ภรรยาของรัช",re:"Rat's wife",d:"อดีตครูประถมจากโคราช ใจเย็นและเด็ดเดี่ยว แม่ของพลอย",de:"A former primary teacher from Korat, calm and resolute. Ploy's mother.",c:['#7a7b72','#3a3b35']},
- {id:"ploy",ch:33,n:"พลอย",ne:"Ploy",r:"หลานสาวของทิม",re:"Tim's niece",d:"เด็กหญิงที่ชอบมองโลกผ่านสีและเลนส์ เห็นมุมที่ผู้ใหญ่เดินผ่านไปทุกวัน รักการวาดภาพและการบันทึกความทรงจำที่สุด",de:"A girl who sees the world through paint and lenses, catching corners grown-ups walk past every day. She loves drawing and keeping memories above all.",c:['#7c8073','#3c3f36']},
+ {id:"tai",ch:50,n:"อาไท่",ne:"Tai",r:"นักวิจัยจากอมรา",re:"Researcher from Amara",d:"หนุ่มตี๋หล่อสกุลลิ้ม นักวิจัยเทคโนโลยีอาวุธจากมิติอมรา ผู้เชี่ยวชาญอาวุธและเทคโนโลยีตรวจจับ เข้ามาพิลาเพื่อศึกษาความสามารถของทิม มาดกวนแต่จริงใจ และแบกความกดดันจากการแข่งขันระดับสูงที่บ้านเกิด",de:"A handsome young Lim from the Amara dimension, an expert in weapons and detection technology, here to study what Tim can do. Teasing but sincere, and carrying the weight of fierce competition back home.",c:['#767b72','#373b34']},
+ {id:"zheng",ch:39,n:"เฮียเจิ้ง · ริชาร์ด เจิ้ง แซ่ลิ้ม",ne:"Hia Zheng · Richard Zheng Lim",r:"ผู้บัญชาการจากอมรา",re:"Commander from Amara",d:"ผู้บัญชาการจากมิติอมรา ลูกพี่ลูกน้องของอาไท่ คนเดียวนอกครอบครัวที่เรียกไพลินว่า \"อาม่า\" ชงชาในกาเหล็กสีดำไว้ตั้งแต่ตีห้า และเป็นคนนำกองพันอมรามาช่วยพิลา",de:"A commander from the Amara dimension and Tai's cousin, who calls Pailin \"Ah Ma\". He has tea brewing in a black iron kettle by five in the morning, and leads the Amara battalion to Pila's aid.",c:['#6d726c','#323631']},
+ {id:"jib",ch:61,n:"จิ๊บ",ne:"Jib",r:"ลูกค้าร้านทิม",re:"Regular at Tim's shop",d:"สาวพลัสไซส์ ใบหน้าสวย สดใส มั่นใจ พูดตรงประเด็น ไม่แคร์อะไรนอกจากแมวส้มชื่อโอเลี้ยงกับของอร่อยตรงหน้า",de:"Plus-size, pretty, bright, sure of herself and straight to the point. Cares about nothing but her ginger cat Oliang and whatever good food is in front of her.",c:['#817d71','#403d35']},
+ {id:"dao",ch:15.1,n:"ดาว",ne:"Dao",r:"ครูพี่เลี้ยงห้องปลาวาฬ",re:"Whale Room teacher",d:"ครูพี่เลี้ยงแห่งห้องปลาวาฬ เด็ดขาด เข้าใจเด็กๆ เป็นที่สุด และมีความรู้กว้างขวาง คู่ชีวิตของเจน",de:"The Whale Room's teacher: firm, wonderfully understanding of children, and widely read. Jen's partner.",c:['#787e74','#393d36']},
+ {id:"may",ch:16,n:"เมย์",ne:"May",r:"ภรรยาของวิทย์",re:"Wit's wife",d:"เทรนเนอร์พิลาทิสสาววัย 28 ปี ผู้กุมหัวใจผู้บัญชาการสูงสุดขององค์การพิทักษ์เมืองพิลาไว้ได้อยู่หมัด",de:"A twenty-eight-year-old Pilates trainer who has the Supreme Commander of Aegis wrapped around her finger.",c:['#7b796f','#3c3a33']},
+ {id:"noon",ch:39,n:"นุ่น",ne:"Noon",r:"ภรรยาของรัช",re:"Rat's wife",d:"อดีตครูประถมจากโคราช ใจเย็นและเด็ดเดี่ยว แม่ของพลอย",de:"A former primary teacher from Korat, calm and resolute. Ploy's mother.",c:['#7a7b72','#3a3b35']},
+ {id:"ploy",ch:39,n:"พลอย",ne:"Ploy",r:"หลานสาวของทิม",re:"Tim's niece",d:"เด็กหญิงที่ชอบมองโลกผ่านสีและเลนส์ เห็นมุมที่ผู้ใหญ่เดินผ่านไปทุกวัน รักการวาดภาพและการบันทึกความทรงจำที่สุด",de:"A girl who sees the world through paint and lenses, catching corners grown-ups walk past every day. She loves drawing and keeping memories above all.",c:['#7c8073','#3c3f36']},
  {id:"kids",ch:null,n:"ป๊อปปี้ บริว และหมิง",ne:"Poppy, Brew and Ming",r:"ลูกของวิทย์ เจน และอาไท่",re:"Children of Wit, Jen and Tai",d:"เด็กสามคนที่เกิดวันเดียวกัน โตมาคนละบ้าน แต่สนิทกันราวกับพี่น้อง",de:"Three children born on the same day. Raised in different houses, close as siblings.",c:['#7d8074','#3d3f37']},
- {id:"phum",ch:30,n:"ภูมิ",ne:"Phum",r:"อดีตรองหัวหน้า Sentinel",re:"Former deputy head of Sentinel",d:"อดีตรองหัวหน้ากองกำลังพิทักษ์พิลา (Sentinel) เด็ดขาดและเปี่ยมทักษะรอบด้าน อาศัยอยู่บนเกาะเพียงแห่งเดียวของพิลา",de:"Former deputy head of the Pila Defence Force (Sentinel), decisive and skilled at everything. Lives on Pila's only island.",c:['#667067','#2d342e']},
- {id:"kla",ch:28,n:"กล้า",ne:"Kla",r:"เจ้าหน้าที่ Sentinel",re:"Sentinel officer",d:"เจ้าหน้าที่กองกำลังพิทักษ์พิลา (Sentinel) ผู้เชี่ยวชาญงานช่างฝีมือ โดยเฉพาะงานหลอมและขึ้นรูปโลหะ ผู้หายสาบสูญไปพร้อมนินทร์",de:"An officer of the Pila Defence Force (Sentinel), a master craftsman in casting and shaping metal, who vanished along with Nin.",c:['#6b7269','#313630']},
- {id:"lek",ch:15,n:"เหล็ก",ne:"Lek",r:"ช่างตีมีดและอาวุธ",re:"Knife- and weapon-smith",d:"ชายสูงวัยผู้เชี่ยวชาญงานโลหะ และเผด็จการแห่งวงการช่างตีมีดและอาวุธ เสียภรรยาไปหลังลูกชายหายสาบสูญได้ราวห้าปี",de:"An old master of metal and the tyrant of the knife- and weapon-smithing world. He lost his wife about five years after his son disappeared.",c:['#727068','#363530']},
- {id:"kram",ch:null,n:"ครามและมุก",ne:"Khram and Muk",r:"พ่อลูกช่างเจียระไน",re:"Father-and-daughter gem cutters",d:"พ่อลูกช่างเจียระไนอัญมณีและช่างติดตั้งไมโครชิป สองคนแข่งกันเรื่องคุณภาพและความสวยงามของงานเจียระไนเสมอ",de:"A father and daughter who cut gems and fit microchips, forever competing over the quality and beauty of their cuts.",c:['#737770','#353833']},
+ {id:"phum",ch:45,n:"ภูมิ",ne:"Phum",r:"อดีตรองหัวหน้า Sentinel",re:"Former deputy head of Sentinel",d:"อดีตรองหัวหน้ากองกำลังพิทักษ์พิลา (Sentinel) เด็ดขาดและเปี่ยมทักษะรอบด้าน อาศัยอยู่บนเกาะเพียงแห่งเดียวของพิลา",de:"Former deputy head of the Pila Defence Force (Sentinel), decisive and skilled at everything. Lives on Pila's only island.",c:['#667067','#2d342e']},
+ {id:"kla",ch:30,n:"กล้า",ne:"Kla",r:"เจ้าหน้าที่ Sentinel",re:"Sentinel officer",d:"เจ้าหน้าที่กองกำลังพิทักษ์พิลา (Sentinel) ผู้เชี่ยวชาญงานช่างฝีมือ โดยเฉพาะงานหลอมและขึ้นรูปโลหะ ผู้หายสาบสูญไปพร้อมนินทร์",de:"An officer of the Pila Defence Force (Sentinel), a master craftsman in casting and shaping metal, who vanished along with Nin.",c:['#6b7269','#313630']},
+ {id:"lek",ch:15.2,n:"เหล็ก",ne:"Lek",r:"ช่างตีมีดและอาวุธ",re:"Knife- and weapon-smith",d:"ชายสูงวัยผู้เชี่ยวชาญงานโลหะ และเผด็จการแห่งวงการช่างตีมีดและอาวุธ เสียภรรยาไปหลังลูกชายหายสาบสูญได้ราวห้าปี",de:"An old master of metal and the tyrant of the knife- and weapon-smithing world. He lost his wife about five years after his son disappeared.",c:['#727068','#363530']},
+ {id:"kram",ch:34,n:"ครามและมุก",ne:"Khram and Muk",r:"พ่อลูกช่างเจียระไน",re:"Father-and-daughter gem cutters",d:"พ่อลูกช่างเจียระไนอัญมณีและช่างติดตั้งไมโครชิป สองคนแข่งกันเรื่องคุณภาพและความสวยงามของงานเจียระไนเสมอ",de:"A father and daughter who cut gems and fit microchips, forever competing over the quality and beauty of their cuts.",c:['#737770','#353833']},
  {id:"kenruean",ch:null,n:"เคนและเรือน แอชเวิร์ธ",ne:"Ken and Ruean Ashworth",r:"พ่อแม่ของก้อง",re:"Kong's parents",d:"เคน น้องชายของลินดา ผู้เบื่อโลกเป็นชีวิตจิตใจ บวชเป็นพระอยู่ที่วัดพิลาล่าง · เรือน แม่ค้าขนมสาลี่และโรตีสายไหมจากสุพรรณบุรี",de:"Ken: Linda's younger brother, world-weary to his bones, now a monk at Lower Pila Temple. Ruean: sells sponge cakes and candy-floss roti, from Suphan Buri.",c:['#7c786d','#3c3932']},
- {id:"prae",ch:null,n:"แพร",ne:"Prae",r:"หญิงสาวจากโลกปกติ",re:"From the ordinary world",d:"หญิงสาวจากโลกปกติที่ถูกแก๊งสแกมเมอร์และพวกค้ามนุษย์ลักพาตัว เธอถูกบังคับเข้ามาในมิติทับซ้อน และเข้าไปพัวพันกับเรื่องลี้ลับมากมาย",de:"A young woman from the ordinary world, kidnapped by scammers and traffickers, forced into the overlapping dimension and tangled up in its mysteries.",c:['#727a73','#343a35']},
- {id:"pian",ch:8,n:"เพียรและหลานชาย",ne:"Pian and his nephews",r:"ช่างก่อสร้างเขตเนิน",re:"Builder of the Hill district",d:"ช่างก่อสร้างประจำเขตเนินและพ่อค้าผลไม้แห่งตลาดเชิงเนิน กับหลานชายฝาแฝด ต้นและตาล ผู้ชำนาญงานก่อสร้างและงานสวน",de:"The Hill district's builder and a fruit seller at the hill-foot market, with his twin nephews Ton and Tan, skilled at building and orchard work.",c:['#797d6f','#3a3d33']},
- {id:"somjai",ch:4,n:"สมใจ",ne:"Somjai",r:"แม่ค้าตลาดเชิงเนิน",re:"Hill-foot market vendor",d:"แม่ค้าสารพัดของกิน ผู้โอบอ้อมอารีแห่งตลาดเชิงเนิน และเป็นผู้ล่วงรู้ทุกสิ่งทุกอย่างในเขตเนิน",de:"Sells every kind of food, the kindest soul in the hill-foot market, and knows everything that happens on the Hill.",c:['#837c6e','#423d34']},
- {id:"vathin",ch:5,n:"วาทิน พานิชยเวทย์",ne:"Vathin Panichayawet",r:"สมาชิกสภามิติพิลา",re:"Member of the Pila Council",d:"สมาชิกสภามิติพิลา ผู้เปี่ยมไปด้วยรอยยิ้มและเล่ห์เหลี่ยมทางการเมือง",de:"A member of the Pila Council, overflowing with smiles and political cunning.",c:['#6d7270','#303432']},
+ {id:"prae",ch:46.5,n:"แพร",ne:"Prae",r:"หญิงสาวจากโลกปกติ",re:"From the ordinary world",d:"หญิงสาวจากโลกปกติที่ถูกแก๊งสแกมเมอร์และพวกค้ามนุษย์ลักพาตัว เธอถูกบังคับเข้ามาในมิติทับซ้อน และเข้าไปพัวพันกับเรื่องลี้ลับมากมาย",de:"A young woman from the ordinary world, kidnapped by scammers and traffickers, forced into the overlapping dimension and tangled up in its mysteries.",c:['#727a73','#343a35']},
+ {id:"pian",ch:9,n:"เพียรและหลานชาย",ne:"Pian and his nephews",r:"ช่างก่อสร้างเขตเนิน",re:"Builder of the Hill district",d:"ช่างก่อสร้างประจำเขตเนินและพ่อค้าผลไม้แห่งตลาดเชิงเนิน กับหลานชายฝาแฝด ต้นและตาล ผู้ชำนาญงานก่อสร้างและงานสวน",de:"The Hill district's builder and a fruit seller at the hill-foot market, with his twin nephews Ton and Tan, skilled at building and orchard work.",c:['#797d6f','#3a3d33']},
+ {id:"somjai",ch:10.1,n:"สมใจ",ne:"Somjai",r:"แม่ค้าตลาดเชิงเนิน",re:"Hill-foot market vendor",d:"แม่ค้าสารพัดของกิน ผู้โอบอ้อมอารีแห่งตลาดเชิงเนิน และเป็นผู้ล่วงรู้ทุกสิ่งทุกอย่างในเขตเนิน",de:"Sells every kind of food, the kindest soul in the hill-foot market, and knows everything that happens on the Hill.",c:['#837c6e','#423d34']},
+ {id:"vathin",ch:2,n:"วาทิน พานิชยเวทย์",ne:"Vathin Panichayawet",r:"สมาชิกสภามิติพิลา",re:"Member of the Pila Council",d:"สมาชิกสภามิติพิลา ผู้เปี่ยมไปด้วยรอยยิ้มและเล่ห์เหลี่ยมทางการเมือง",de:"A member of the Pila Council, overflowing with smiles and political cunning.",c:['#6d7270','#303432']},
  {id:"puri",ch:11,n:"ภูริ พานิชยเวทย์",ne:"Puri Panichayawet",r:"ลูกชายวาทิน",re:"Vathin's son",d:"ลูกชายหัวแก้วหัวแหวนของวาทิน ไฮโซหนุ่มหล่อยิ้มสวย ผู้พิชิตหัวใจสาวๆ มาหลายคน",de:"Vathin's adored son: a handsome society boy with a lovely smile who has won many hearts.",c:['#767670','#373733']},
- {id:"berm",ch:18,n:"ท่านเบิ้ม · ประพัฒน์ ชาญสมร",ne:"Councillor Berm · Praphat Chansamorn",r:"สมาชิกสภามิติพิลา",re:"Member of the Pila Council",d:"สมาชิกสภามิติพิลาผู้กุมความลับมากมาย รูปร่างใหญ่ เสียงดัง อดีตเจ้าหน้าที่องค์การพิทักษ์เมืองพิลา (Aegis)",de:"A councillor who keeps many secrets. Big, loud, and a former officer of the Pila Protection Agency (Aegis).",c:['#6f726c','#333531']},
- {id:"thong",ch:24,n:"ธง",ne:"Thong",r:"เจ้าหน้าที่สื่อสาร Aegis",re:"Aegis communications officer",d:"เจ้าหน้าที่สื่อสารแห่งองค์การพิทักษ์เมืองพิลา (Aegis) รุ่นเดียวกับนน",de:"A communications officer of the Pila Protection Agency (Aegis), from the same intake as Non.",c:['#6d746e','#323733']},
- {id:"greycap",ch:26,n:"เดวิส · ชายหมวกแก๊ปเทา",ne:"Davis · The man in the grey cap",r:"ลูกน้องวาทิน",re:"Vathin's man",d:"ลูกน้องของวาทิน",de:"One of Vathin's men.",c:['#696d6b','#2e3130']},
- {id:"deputy",ch:24,n:"ปกรณ์ ไตรรัตนเดช",ne:"Pakorn Trairattanadej",r:"รอง ผบ.Aegis",re:"Deputy Supreme Commander of Aegis",d:"รองผู้บัญชาการสูงสุดขององค์การพิทักษ์เมืองพิลา (Aegis) ผู้เป็นมือขวาของวิทย์",de:"Deputy Supreme Commander of the Pila Protection Agency (Aegis), and Wit's right hand.",c:['#696f6c','#2e3331']},
- {id:"phakin",ch:24,n:"ภาคิน",ne:"Phakin",r:"เจ้าหน้าที่ศูนย์ผู้พลัดมิติ",re:"Officer, Centre for the Dimensionally Displaced",d:"เจ้าหน้าที่ศูนย์ผู้พลัดมิติวัยห้าสิบ ผู้ลงทะเบียนให้ทิมในวันแรกที่มาพิลา ยิ้มง่าย ใจดีกับทุกคน",de:"A fifty-year-old officer at the Centre for the Dimensionally Displaced who registered Tim on his first day in Pila. Quick to smile, kind to everyone.",c:['#757970','#363933']},
- {id:"novum",ch:null,n:"อลาริก เวนน์",ne:"Alaric Venn",r:"ผู้ปกครองมิติโนวุม",re:"Ruler of Novum",d:"ผู้ปกครองเผด็จการแห่งมิติโนวุม ผู้คลั่งไคล้สีขาวและสีเทา ความยิ่งใหญ่ของเขามาจากระเบียบอันสุดโต่งและอีโก้ที่เหนือสามัญสำนึก",de:"Dictator of the Novum dimension, obsessed with white and grey. His greatness rests on extreme order and an ego beyond all reason.",c:['#7d8080','#3c3f40']},
- {id:"liaison",ch:null,n:"ผู้ประสานงาน (Liaison)",ne:"The Liaison",r:"ทูตแห่งโนวุม",re:"Envoy of Novum",d:"ชายผมเทาในชุดขาวหม่น แนะนำตัวเพียงว่า \"Liaison\" และพูดแทนโนวุมทุกคำ สุภาพ รอบคอบ และย้ำเสมอว่าโนวุมไม่เคยทิ้งอะไรพังไว้ข้างหลัง",de:"A grey-haired man in off-white who introduces himself only as \"the Liaison\" and speaks for Novum in every word. Courteous, careful, and always insisting that Novum leaves nothing broken behind.",c:['#818382','#3f4140']},
- {id:"elaine",ch:null,n:"อีเลน",ne:"Elaine",r:"ไส้ศึกในโนวุม",re:"The insider in Novum",d:"หญิงสาวผมรวบต่ำในเสื้อโค้ตเทา ผู้ส่งข่าวจากในโนวุมให้พิลาอย่างลับๆ ต้นลีลาวดีหน้าบ้านยายของเธอถูกตัดตอนเธออายุเจ็ดขวบ และเธอไม่เคยลืม",de:"A woman with her hair tied low and a grey coat, who secretly passes word from inside Novum to Pila. The frangipani tree at her grandmother's house was cut down when she was seven, and she has never forgotten.",c:['#787b79','#393c3a']},
- {id:"srormol",ch:null,n:"ฮุบ เสนา",ne:"Hub Sena",r:"ผู้ปกครองมิติสรอโมล",re:"Ruler of Srormol",d:"ผู้ปกครองเผด็จการแห่งมิติสรอโมล พันธมิตรของอลาริก เวนน์",de:"Dictator of the Srormol dimension, and ally of Alaric Venn.",c:['#6c6e6a','#313330']}
+ {id:"berm",ch:6,n:"ท่านเบิ้ม · ประพัฒน์ ชาญสมร",ne:"Councillor Berm · Praphat Chansamorn",r:"สมาชิกสภามิติพิลา",re:"Member of the Pila Council",d:"สมาชิกสภามิติพิลาผู้กุมความลับมากมาย รูปร่างใหญ่ เสียงดัง อดีตเจ้าหน้าที่องค์การพิทักษ์เมืองพิลา (Aegis)",de:"A councillor who keeps many secrets. Big, loud, and a former officer of the Pila Protection Agency (Aegis).",c:['#6f726c','#333531']},
+ {id:"thong",ch:23,n:"ธง",ne:"Thong",r:"เจ้าหน้าที่สื่อสาร Aegis",re:"Aegis communications officer",d:"เจ้าหน้าที่สื่อสารแห่งองค์การพิทักษ์เมืองพิลา (Aegis) รุ่นเดียวกับนน",de:"A communications officer of the Pila Protection Agency (Aegis), from the same intake as Non.",c:['#6d746e','#323733']},
+ {id:"greycap",ch:5,n:"เดวิส · ชายหมวกแก๊ปเทา",ne:"Davis · The man in the grey cap",r:"ลูกน้องวาทิน",re:"Vathin's man",d:"ลูกน้องของวาทิน",de:"One of Vathin's men.",c:['#696d6b','#2e3130']},
+ {id:"deputy",ch:9,n:"ปกรณ์ ไตรรัตนเดช",ne:"Pakorn Trairattanadej",r:"รอง ผบ.Aegis",re:"Deputy Supreme Commander of Aegis",d:"รองผู้บัญชาการสูงสุดขององค์การพิทักษ์เมืองพิลา (Aegis) ผู้เป็นมือขวาของวิทย์",de:"Deputy Supreme Commander of the Pila Protection Agency (Aegis), and Wit's right hand.",c:['#696f6c','#2e3331']},
+ {id:"phakin",ch:23,n:"ภาคิน",ne:"Phakin",r:"เจ้าหน้าที่ศูนย์ผู้พลัดมิติ",re:"Officer, Centre for the Dimensionally Displaced",d:"เจ้าหน้าที่ศูนย์ผู้พลัดมิติวัยห้าสิบ ผู้ลงทะเบียนให้ทิมในวันแรกที่มาพิลา ยิ้มง่าย ใจดีกับทุกคน",de:"A fifty-year-old officer at the Centre for the Dimensionally Displaced who registered Tim on his first day in Pila. Quick to smile, kind to everyone.",c:['#757970','#363933']},
+ {id:"novum",ch:49,n:"อลาริก เวนน์",ne:"Alaric Venn",r:"ผู้ปกครองมิติโนวุม",re:"Ruler of Novum",d:"ผู้ปกครองเผด็จการแห่งมิติโนวุม ผู้คลั่งไคล้สีขาวและสีเทา ความยิ่งใหญ่ของเขามาจากระเบียบอันสุดโต่งและอีโก้ที่เหนือสามัญสำนึก",de:"Dictator of the Novum dimension, obsessed with white and grey. His greatness rests on extreme order and an ego beyond all reason.",c:['#7d8080','#3c3f40']},
+ {id:"liaison",ch:49,n:"ผู้ประสานงาน (Liaison)",ne:"The Liaison",r:"ทูตแห่งโนวุม",re:"Envoy of Novum",d:"ชายผมเทาในชุดขาวหม่น แนะนำตัวเพียงว่า \"Liaison\" และพูดแทนโนวุมทุกคำ สุภาพ รอบคอบ และย้ำเสมอว่าโนวุมไม่เคยทิ้งอะไรพังไว้ข้างหลัง",de:"A grey-haired man in off-white who introduces himself only as \"the Liaison\" and speaks for Novum in every word. Courteous, careful, and always insisting that Novum leaves nothing broken behind.",c:['#818382','#3f4140']},
+ {id:"elaine",ch:51,n:"อีเลน",ne:"Elaine",r:"ไส้ศึกในโนวุม",re:"The insider in Novum",d:"หญิงสาวผมรวบต่ำในเสื้อโค้ตเทา ผู้ส่งข่าวจากในโนวุมให้พิลาอย่างลับๆ ต้นลีลาวดีหน้าบ้านยายของเธอถูกตัดตอนเธออายุเจ็ดขวบ และเธอไม่เคยลืม",de:"A woman with her hair tied low and a grey coat, who secretly passes word from inside Novum to Pila. The frangipani tree at her grandmother's house was cut down when she was seven, and she has never forgotten.",c:['#787b79','#393c3a']},
+ {id:"srormol",ch:53,n:"ฮุบ เสนา",ne:"Hub Sena",r:"ผู้ปกครองมิติสรอโมล",re:"Ruler of Srormol",d:"ผู้ปกครองเผด็จการแห่งมิติสรอโมล พันธมิตรของอลาริก เวนน์",de:"Dictator of the Srormol dimension, and ally of Alaric Venn.",c:['#6c6e6a','#313330']}
 ];
 
 /* Storage helpers */
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 const isEn=()=>document.documentElement.lang==='en';
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const maxRead=()=>parseInt(LS('pila-max'))||1;
-const getLast=()=>parseInt(LS('pila-last'))||0;
+const maxRead=()=>parseFloat(LS('pila-max2'))||1;
+const getLast=()=>parseFloat(LS('pila-last2'))||0;
 const seen=()=>{try{return JSON.parse(LS('pila-seen')||'[]')}catch(e){return[]}};
 
 /* Teaser video activation if configured */
@@ -847,7 +866,7 @@ function renderCards(){
         <span class="role">${en?c.re:c.r}</span>
         <h3>${en?c.ne:c.n}</h3>
         <p>${en?c.de:c.d}</p>
-        ${c.ch?`<span class="since">${en?'Appears in Chapter ':'พบครั้งแรก ตอนที่ '}${c.ch}</span>`:''}
+        ${c.ch?`<span class="since">${en?'Appears in ':'พบครั้งแรก '}${chWord(c.ch)}</span>`:''}
       </div>
     </article>`).join('');
   if(locked.length){
@@ -857,7 +876,7 @@ function renderCards(){
       <div class="ph"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#24271a"/></svg><span class="q">?</span></div>
       <div class="cb">
         <span class="role">${en?locked.length+' more to meet':'ยังมีอีก '+locked.length+' คนรออยู่'}</span>
-        <h3>${nextCh?(en?'Read to Chapter '+nextCh:'อ่านต่อถึงตอนที่ '+nextCh):(en?'Coming in future Parts':'ปรากฏในภาคถัดไป')}</h3>
+        <h3>${nextCh?(en?'Read to '+chWord(nextCh):'อ่านต่อถึง'+chWord(nextCh)):(en?'Coming in future Parts':'ปรากฏในภาคถัดไป')}</h3>
         <p>${en?'Read onward to unlock their stories without spoilers.':'การ์ดตัวละครจะปลดล็อกอัตโนมัติเมื่อคุณอ่านถึงตอนนั้น เพื่อไม่สปอยล์เนื้อเรื่อง'}</p>
       </div>
     </article>`;
@@ -873,7 +892,7 @@ function renderCards(){
 }
 
 function noteRead(n){
-  const prev=maxRead();if(n<=prev)return;LS('pila-max',n);
+  const prev=maxRead();if(n<=prev)return;LS('pila-max2',n);
   const fresh=CARDS.filter(c=>c.ch!==null&&c.ch>prev&&c.ch<=n);
   if(fresh.length){
     const en=isEn(),el=document.getElementById('toast');
@@ -897,27 +916,25 @@ if(btnShow)btnShow.onclick=e=>{e.preventDefault();const t=document.getElementByI
 function navState(){const home=document.getElementById('v-home').classList.contains('on');document.body.classList.toggle('over-hero',home&&scrollY<innerHeight*0.78)}
 addEventListener('scroll',navState,{passive:true});
 
-/* Chapters Data (Fast index first, full JSON on demand) */
-let IDX=[], CHS=null, chsPromise=null, curCh=0;
-function loadFullChapters(){
-  if(CHS)return Promise.resolve(CHS);
-  if(!chsPromise)chsPromise=fetch('chapters.json').then(r=>r.json()).then(j=>{CHS=j;if(!IDX.length){IDX=j.map(c=>({no:c.no,title:c.title,sp:c.sp,draft:c.draft,blurb:c.blurb,chars:c.b.reduce((t,b)=>t+(b[1]?b[1].length:0),0)}));storyCount();renderChList()}return j});
-  return chsPromise;
-}
-fetch('chapters-index.json').then(r=>r.ok?r.json():Promise.reject()).then(j=>{IDX=j;storyCount();renderChList()}).catch(()=>loadFullChapters());
+/* Chapters: read straight from draft/src (index in draft/index.json) so edits made on the web show up at once */
+let IDX=[], curCh=0, openTok=0;
+const chNo=(label,prev)=>{label=String(label);if(/พิเศษ/.test(label))return Math.round((prev+.5)*10)/10;const m=label.match(/^(\d+)/);let n=m?+m[1]:Math.floor(prev)+1;const k=label.match(/ต่อ\s*(\d+)?/);if(k)n+=.1*(+k[1]||1);return Math.round(n*10)/10};
+const chWord=no=>{const c=IDX.find(x=>x.no===no),en=isEn();if(c&&c.special)return en?'the special chapter':'ตอนพิเศษ';return (en?'Chapter ':'ตอนที่ ')+(c?c.label:no)};
+const chTxt=c=>c.special?(isEn()?'Special':'ตอนพิเศษ'):(isEn()?'Ch. ':'ตอนที่ ')+c.label;
+const idxReady=fetch('draft/index.json?v='+Math.floor(Date.now()/60000)).then(r=>r.json()).then(j=>{let prev=0;IDX=j.map(x=>{const no=chNo(x.label,prev);prev=no;return{no,label:x.label,title:x.title,chars:x.chars,file:x.file,special:/พิเศษ/.test(x.label),sp:false}});storyCount();renderChList();if(document.getElementById('v-people').classList.contains('on'))renderCards()}).catch(()=>{const ul=document.getElementById('chlist');if(ul)ul.innerHTML='<li class="soon"><span class="t">โหลดสารบัญไม่สำเร็จ ลองรีเฟรชอีกครั้ง</span></li>'});
 
 const minsFromChars=n=>{const m=Math.max(1,Math.round(n/900));return m<10?m:Math.round(m/5)*5};
 const minTxt=c=>isEn()?`about ${minsFromChars(c.chars||0)} min`:`ราว ${minsFromChars(c.chars||0)} นาที`;
 
 function storyCount(){
-  const el=document.getElementById('story-count'),n=IDX.filter(c=>!c.sp).length;
+  const el=document.getElementById('story-count'),n=IDX.filter(c=>/^\d+$/.test(c.label)).length;
   if(el&&n)el.textContent=isEn()?`Part 1 · ${n} chapters`:`ภาค 1 · ${n} ตอน`;
 }
 function renderResume(){
   const en=isEn(),n=getLast(),c=IDX.find(x=>x.no===n);
   const h=document.getElementById('hero-resume'),k=document.getElementById('ch-resume');
   if(!c){if(h)h.hidden=true;if(k)k.hidden=true;return}
-  const lab=(c.sp?(en?'Special · ':'ตอนพิเศษ · '):(en?'Chapter ':'ตอนที่ ')+c.no+' · ')+esc(c.title);
+  const lab=chWord(c.no)+' · '+esc(c.title);
   if(h){h.href='#read-'+c.no;h.textContent=(en?'Continue: ':'อ่านต่อ: ')+lab;h.hidden=false}
   if(k){k.href='#read-'+c.no;k.innerHTML=`<span><small>${en?'Continue where you left off':'อ่านต่อจากที่ค้างไว้'}</small><b>${lab}</b></span><span class="go">→</span>`;k.hidden=false}
 }
@@ -927,7 +944,7 @@ function renderChList(){
   if(!IDX.length){ul.innerHTML='<li class="soon"><span class="t">'+(en?'Loading…':'กำลังโหลดสารบัญ…')+'</span></li>';return}
   const last=getLast();
   const main=IDX.filter(c=>!c.sp), sp=IDX.filter(c=>c.sp);
-  const row=c=>`<li${c.no===last?' class="last"':''}><a href="#read-${c.no}"><span class="n">${c.sp?(en?'Special':'ตอนพิเศษ'):(en?'Ch. ':'ตอนที่ ')+c.no}</span><span class="meta"><span class="t">${esc(c.title)}${c.no===last?`<span class="here">${en?'reading':'อ่านค้างไว้'}</span>`:''}</span>${c.blurb?`<span class="blurb">${esc(c.blurb)}</span>`:''}</span><span class="m">${minTxt(c)}</span></a></li>`;
+  const row=c=>`<li${c.no===last?' class="last"':''}><a href="#read-${c.no}"><span class="n">${chTxt(c)}</span><span class="meta"><span class="t">${esc(c.title)}${c.no===last?`<span class="here">${en?'reading':'อ่านค้างไว้'}</span>`:''}</span>${c.blurb?`<span class="blurb">${esc(c.blurb)}</span>`:''}</span><span class="m">${minTxt(c)}</span></a></li>`;
   ul.innerHTML=main.map(row).join('');
   if(spw){
     spw.innerHTML=sp.length?`<details class="sp-spoiler"><summary>${en?`Special chapters · after Part 3 (${sp.length} chapters · spoilers)`:`ตอนพิเศษ · หลังภาค 3 (${sp.length} ตอน · มีสปอยล์ แตะเพื่อเปิดดู)`}</summary><ul class="chlist">${sp.map(row).join('')}</ul></details>`:'';
@@ -950,57 +967,93 @@ document.getElementById('fm').onclick=()=>{fs=Math.max(1,+(fs-.08).toFixed(2));s
 document.getElementById('fp').onclick=()=>{fs=Math.min(1.72,+(fs+.08).toFixed(2));setFs(1)};
 document.querySelectorAll('#tools [data-t]').forEach(b=>b.onclick=()=>{LS('pila-th',b.dataset.t);applyTheme(true)});
 
+/* ---------- chapter text parsing (same rules as draft/build.py) ---------- */
+const R_TIME=new RegExp('เช้า|สาย|บ่าย|เย็น|ค่ำ|คืน|ดึก|โมง|ตี[หสอ]|เที่ยง|วัน(?:จันทร์|อังคาร|พุธ|พฤหัส|ศุกร์|เสาร์|อาทิตย์)|ทุ่ม|ครึ่ง|ฟ้าสาง'),R_PLACE=new RegExp('^(ร้าน|บ้าน|ห้อง|โรงพยาบาล|ศูนย์|ถนน|ท่า|ลาน|ริม|ระเบียง|เคาน์เตอร์|อาคาร|ตลาด|ป่า|ใน|หน้า|หลัง|สภา|ทะเลสาบ|วิหาร|โรงอาหาร|บึง|ปีก|สถานี|โรงสี|ชายทะเล|ลู่|ทาง|บันได|ใต้|ซอย|รถ|ชั้น|เขต)'),R_VERB=new RegExp('ฉัน|ผม|เรา|ไม่|มี|ยัง|ไป|มา|ตก|เปิด|ปิด|โทร|จอด|ลุก|ตื่น|ขับ|เป็น|คือ|ว่าง|นน|ทิม|นริส|ลุง|ป้า|คน|ได้|แล้ว|กิน|ทา|นั่ง|ยืน|เดิน|พูด|บอก'),R_PV=new RegExp('ฉัน|ผม|เรา|ไม่|มี|ยัง|ไป|มา|ตก|เปิด|ปิด|โทร|จอด|ลุก|ตื่น|ขับ|เป็น|คือ|ว่าง|นริส|ลุงเพียร|ได้|แล้ว|ออก|เจอ|เห็น');
+function blindLoc(l){const s=l.join(' ');return l.length<=3&&l.every(x=>x.length<=48)&&!/[“”"]/.test(s)&&!/[?!…]$/.test(s)}
+function isLoc(l){const s=l.join(' ');if(l.length>3||l.some(x=>x.length>48))return false;if(/[“”"]/.test(s)||/[?!…]$/.test(s))return false;
+  if(R_PLACE.test(s))return !R_PV.test(s.replace('ลองเชิง','').replace('บ้านนน','บ้าน'));
+  return R_TIME.test(s)&&!R_VERB.test(s)&&s.length<=30}
+function parseText(text){const out=[];let prev=null;
+  for(const blk of text.trim().split(/\n\s*\n/)){const l=blk.split('\n').map(x=>x.trim()).filter(Boolean);if(!l.length)continue;const s=l.join(' ');
+    if(l.length===1&&/^— .+ —$/.test(s)){out.push(['pov',s.replace(/^— | —$/g,'').trim()]);prev='pov';continue}
+    if(/^[◇\s*\-]+$/.test(s)){out.push(['brk','']);prev='brk';continue}
+    if((prev==='pov'||prev==='brk')&&(isLoc(l)||(prev==='pov'&&blindLoc(l)))){out.push(['loc',l.join('\n')]);prev='loc';continue}
+    for(const x of l)out.push(['p',x.replace(/\*\*/g,'').replace(/\*/g,'')]);prev='p'}
+  return out}
+function splitSrc(raw){raw=raw.replace(/^\uFEFF/,'').replace(/\r/g,'');const i=raw.indexOf('\n');return{head:raw.slice(0,i),body:raw.slice(i+1)}}
+/* ---------- GitHub (only with the author's own token, kept on this device) ---------- */
+const GH='https://api.github.com/repos/vobvap/pila/contents/';
+const tok=()=>LS('pila-gh-token')||'';
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const b64e=t=>{const u=new TextEncoder().encode(t);let b='';for(let i=0;i<u.length;i+=8000)b+=String.fromCharCode.apply(null,u.subarray(i,i+8000));return btoa(b)};
+const ghH=()=>({Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json'});
+async function ghGet(path){const r=await fetch(GH+path+'?ref=main&_='+Date.now(),{headers:ghH()});if(!r.ok)throw new Error('GET '+r.status);const j=await r.json();return{sha:j.sha,text:b64d(j.content)}}
+async function ghPut(path,text,msg,sha){const body={message:msg,content:b64e(text),branch:'main'};if(sha)body.sha=sha;
+  const r=await fetch(GH+path,{method:'PUT',headers:{...ghH(),'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(r.status===409||r.status===422){const e=new Error('conflict');e.conflict=true;throw e}
+  if(!r.ok)throw new Error('PUT '+r.status);return(await r.json()).content.sha}
+
+/* ---------- reading ---------- */
+let editing=false,curSrc=null;
+try{if(/[?&]edit=1/.test(location.search)){LS('pila-edit','1');history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
+const canEdit=()=>!!(LS('pila-edit')||tok());
 function openChapter(n){
-  const bodyEl=document.getElementById('body');
-  if(!CHS){
+  const bodyEl=document.getElementById('body'),my=++openTok;
+  editing=false;document.body.classList.remove('editing');document.getElementById('edbar').classList.remove('on');
+  if(!IDX.length){
     bodyEl.innerHTML=`<p style="text-align:center;text-indent:0;color:var(--mute)">${isEn()?'Loading chapter…':'กำลังเปิดตอนที่ '+n+'…'}</p>`;
-    loadFullChapters().then(()=>openChapter(n));
+    idxReady.then(()=>{if(my===openTok&&IDX.length)openChapter(n)});
     return;
   }
-  const c=CHS.find(x=>x.no===n)||CHS[0];curCh=c.no;
+  let pos=IDX.findIndex(x=>x.no===n);if(pos<0)pos=0;
+  const c=IDX[pos];curCh=c.no;
   const en=isEn();
-  const chars=c.b.reduce((t,b)=>t+(b[1]?b[1].length:0),0);
-  document.getElementById('rd-n').textContent=c.sp?(en?'Special Chapter':'ตอนพิเศษ'):(en?'Chapter ':'ตอนที่ ')+c.no;
+  document.getElementById('rd-n').textContent=c.special?(en?'Special Chapter':'ตอนพิเศษ'):(en?'Chapter ':'ตอนที่ ')+c.label;
   document.getElementById('rd-t').textContent=c.title;
+  document.getElementById('rd-time').textContent=minTxt(c);
+  document.getElementById('ed-open').style.display=canEdit()?'':'none';
+  bodyEl.innerHTML=`<p style="text-align:center;text-indent:0;color:var(--mute)">${en?'Loading chapter…':'กำลังเปิดตอน…'}</p>`;
+  document.getElementById('chnav').innerHTML='';document.getElementById('endnav').innerHTML='';
+  fetch('draft/src/'+c.file+'?v='+Math.floor(Date.now()/60000)).then(r=>{if(!r.ok)throw 0;return r.text()}).then(raw=>{
+    if(my!==openTok)return;
+    let note='';const pk='draft-pending:'+c.file;let pend=null;try{pend=JSON.parse(LS(pk)||'null')}catch(e){}
+    if(pend){const same=splitSrc(raw).body.trim()===pend.text.trim();
+      if(same||Date.now()-pend.ts>30*60000)LS(pk,'');
+      else{raw=splitSrc(raw).head+'\n'+pend.text;note='<div class="edit-note">บันทึกแล้ว กำลังรอเว็บอัปเดต ข้อความข้างล่างคือฉบับที่เอล์มเพิ่งแก้</div>'}}
+    curSrc={pos,c,raw};
+    showChapter(c,pos,parseText(splitSrc(raw).body),note);
+  }).catch(()=>{if(my===openTok)bodyEl.innerHTML=`<p style="text-align:center;text-indent:0;color:var(--mute)">${en?'Could not load this chapter.':'เปิดตอนนี้ไม่สำเร็จ ลองรีเฟรชอีกครั้ง'}</p>`});
+}
+function showChapter(c,pos,b,note){
+  const bodyEl=document.getElementById('body'),en=isEn();
+  const chars=b.reduce((t,x)=>t+(x[1]?x[1].length:0),0);
   document.getElementById('rd-time').textContent=minTxt({chars});
-  if(!c.sp){LS('pila-last',c.no);noteRead(c.no)}
-
-  // Build HTML with curated scene illustrations (e.g. Episode 1)
-  const epPics=EP_IMGS[c.no]||[];
-  const picMap={};epPics.forEach(p=>picMap[p.at]=p);
-  let html='';
-  c.b.forEach((b,i)=>{
-    if(b[0]==='pov')html+=`<div class="pov">— ${esc(b[1])} —</div>`;
-    else if(b[0]==='loc')html+=`<div class="loc">${esc(b[1])}</div>`;
-    else if(b[0]==='brk')html+='<div class="brk">◇◇◇</div>';
-    else html+=`<p>${esc(b[1])}</p>`;
-    if(picMap[i]){
-      const p=picMap[i], cap=en?(p.cap_en||p.cap):p.cap;
+  LS('pila-last2',c.no);noteRead(c.no);
+  // curated illustrations (anchored to the paragraph text, so edits above do not shift them)
+  const picAt={};(EP_IMGS[c.no]||[]).forEach(p=>{let i=b.findIndex(x=>p.m&&x[1].startsWith(p.m));if(i<0)i=p.at;if(i<b.length&&!picAt[i])picAt[i]=p});
+  let html=note||'';
+  b.forEach((x,i)=>{
+    if(x[0]==='pov')html+=`<div class="pov">— ${esc(x[1])} —</div>`;
+    else if(x[0]==='loc')html+=`<div class="loc">${esc(x[1]).replace(/\n/g,'<br>')}</div>`;
+    else if(x[0]==='brk')html+='<div class="brk">◇◇◇</div>';
+    else html+=`<p>${esc(x[1])}</p>`;
+    if(picAt[i]){
+      const p=picAt[i], cap=en?(p.cap_en||p.cap):p.cap;
       html+=`<figure class="fig" data-lb-src="${p.src}" data-lb-cap="${esc(cap).replace(/"/g,'&quot;')}"><img src="${p.src}" alt="${esc(cap).replace(/"/g,'&quot;')}" loading="lazy" decoding="async"><figcaption>${esc(cap)}</figcaption></figure>`;
     }
   });
   bodyEl.innerHTML=html;
+  bodyEl.querySelectorAll('.fig[data-lb-src]').forEach(f=>{f.onclick=()=>lbOpenSingle(f.dataset.lbSrc,f.dataset.lbCap)});
 
-  // Bind Lightbox on reader figures
-  bodyEl.querySelectorAll('.fig[data-lb-src]').forEach(f=>{
-    f.onclick=()=>lbOpenSingle(f.dataset.lbSrc,f.dataset.lbCap);
-  });
-
-  // Navigation & Engagement Bar
-  const mainList=CHS.filter(x=>!x.sp);
-  const pos=mainList.findIndex(x=>x.no===c.no);
-  const prev=pos>0?mainList[pos-1]:null, next=(pos>=0&&pos<mainList.length-1)?mainList[pos+1]:null;
+  const prev=pos>0?IDX[pos-1]:null,next=pos<IDX.length-1?IDX[pos+1]:null;
   document.getElementById('chnav').innerHTML=
     `<a href="${prev?'#read-'+prev.no:'#chapters'}" class="${prev?'':'off'}">‹ ${en?'Prev':'ตอนก่อน'}</a>`+
     `<a href="#chapters">${en?'Contents':'สารบัญ'}</a>`+
     `<a href="${next?'#read-'+next.no:'#chapters'}" class="${next?'':'off'}">${en?'Next':'ตอนถัดไป'} ›</a>`;
-
-  const nextChars=next?next.b.reduce((t,b)=>t+(b[1]?b[1].length:0),0):0;
   const card=next
-    ?`<a class="nextcard" href="#read-${next.no}"><small>${en?'Next · Chapter ':'อ่านต่อ ตอนที่ '}${next.no}</small><b>${esc(next.title)}</b><span class="go">${en?'Continue reading':'อ่านตอนถัดไป'} · ${minTxt({chars:nextChars})}</span></a>`
+    ?`<a class="nextcard" href="#read-${next.no}"><small>${en?'Next · ':'อ่านต่อ '}${chWord(next.no)}</small><b>${esc(next.title)}</b><span class="go">${en?'Continue reading':'อ่านตอนถัดไป'} · ${minTxt(next)}</span></a>`
     :`<p class="endmsg">${en?'To be continued…':'โปรดติดตามตอนต่อไป…'}</p>`;
-
-  const shareTxt=encodeURIComponent(`เพิ่งอ่าน “พิลานั้นที่ผมรัก” ตอนที่ ${c.no}: ${c.title} #${SUPPORT.hashtag}`);
+  const shareTxt=encodeURIComponent(`เพิ่งอ่าน “พิลานั้นที่ผมรัก” ${chWord(c.no)}: ${c.title} #${SUPPORT.hashtag}`);
   const shareUrl=encodeURIComponent(location.href);
   const engage=`
     <div class="engage-bar">
@@ -1020,6 +1073,63 @@ function openChapter(n){
   }else window.scrollTo(0,0);
 }
 
+/* ---------- editing (เอล์มพิมพ์แก้บนเว็บ) ---------- */
+const edbar=document.getElementById('edbar'),edmsg=document.getElementById('edmsg'),setup=document.getElementById('setup');
+function say(t,bad){edmsg.textContent=t;edmsg.className=bad?'bad':''}
+function serialize(){const out=[];document.querySelectorAll('#body [data-t]').forEach(el=>{const t=el.dataset.t,x=el.innerText.replace(/\u00a0/g,' ').replace(/\r/g,'');
+  if(t==='brk')out.push('◇ ◇ ◇');
+  else if(t==='pov'){const v=x.replace(/\n/g,' ').replace(/^—\s*|\s*—$/g,'').trim();if(v)out.push('— '+v+' —')}
+  else if(t==='loc'){const v=x.split('\n').map(y=>y.trim()).filter(Boolean).join('\n');if(v)out.push(v)}
+  else x.split('\n').map(y=>y.trim()).filter(Boolean).forEach(y=>out.push(y))});
+  return out.join('\n\n')+'\n'}
+async function startEdit(){
+  if(!tok()){showSetup();return}
+  const {c}=curSrc,bodyel=document.getElementById('body');say('กำลังโหลดฉบับล่าสุด…');edbar.classList.add('on');
+  try{const cur=await ghGet('draft/src/'+c.file);curSrc.sha=cur.sha;curSrc.head=splitSrc(cur.text).head;
+    let body=splitSrc(cur.text).body;
+    let loc=null;try{loc=JSON.parse(LS('draft-edit:'+c.file)||'null')}catch(e){}
+    let restored=false;curSrc.stale=null;
+    if(loc&&loc.text&&loc.text.trim()!==body.trim()){if(loc.sha===cur.sha){body=loc.text;restored=true}else{curSrc.stale=loc}}
+    const b=parseText(body);let h='';
+    for(const [t,x] of b){if(t==='brk')h+='<div class="brk" data-t="brk">◇ ◇ ◇</div>';else h+=`<${t==='p'?'p':'div'} class="${t}" data-t="${t}" contenteditable="plaintext-only" spellcheck="false">${esc(x)}</${t==='p'?'p':'div'}>`}
+    bodyel.innerHTML=h;editing=true;document.body.classList.add('editing');document.body.classList.remove('scroll-down');curSrc.dirty=false;
+    bodyel.oninput=()=>{curSrc.dirty=true;say('ยังไม่ได้บันทึก');clearTimeout(curSrc.t);curSrc.t=setTimeout(()=>LS('draft-edit:'+c.file,JSON.stringify({sha:curSrc.sha,text:serialize(),ts:Date.now()})),600)};
+    say(restored?'กู้ข้อความที่พิมพ์ค้างไว้แล้ว แตะย่อหน้าเพื่อแก้ แล้วกดบันทึก':(curSrc.stale?'มีข้อความค้างจากครั้งก่อน แต่ตอนนี้ถูกอัปใหม่แล้ว จึงไม่ได้กู้ให้ (ยังอยู่ในเครื่อง)':'แตะย่อหน้าเพื่อพิมพ์แก้ แล้วกดบันทึก'));
+  }catch(e){say(e.message==='GET 401'||e.message==='GET 403'?'กุญแจใช้ไม่ได้ (หมดอายุหรือสิทธิ์ไม่พอ) กดตั้งค่ากุญแจใหม่':'โหลดไม่สำเร็จ: '+e.message,true);edbar.classList.add('on')}
+}
+async function saveEdit(){
+  const {c}=curSrc;const text=serialize();const full=curSrc.head+'\n\n'+text;
+  say('กำลังบันทึก…');
+  try{await ghPut('draft/src/'+c.file,full,'เอล์มแก้ในเว็บ: ตอน '+c.label+' '+c.title,curSrc.sha);
+    LS('draft-edit:'+c.file,'');LS('draft-pending:'+c.file,JSON.stringify({text,ts:Date.now()}));
+    editing=false;document.body.classList.remove('editing');edbar.classList.remove('on');openChapter(c.no)}
+  catch(e){if(e.conflict){say('ตอนนี้ถูกอัปใหม่ระหว่างที่แก้ จึงยังไม่ได้บันทึกทับ ข้อความของเอล์มยังอยู่ครบ',true);document.getElementById('edconf').style.display='flex'}
+    else say('บันทึกไม่สำเร็จ ('+e.message+') ข้อความยังอยู่ในเครื่อง ลองกดอีกครั้ง',true)}
+}
+async function saveSeparate(){
+  const {c}=curSrc;const d=new Date(),p=n=>String(n).padStart(2,'0');
+  const path='draft/elm/'+c.file.replace('.txt','')+'-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'.txt';
+  say('กำลังเก็บเป็นฉบับแยก…');
+  try{await ghPut(path,curSrc.head+'\n\n'+serialize(),'เอล์มแก้ในเว็บ (เก็บเป็นฉบับแยก เพราะชนกับการอัปใหม่): ตอน '+c.label+' '+c.title);
+    LS('draft-edit:'+c.file,'');say('เก็บไว้แล้วที่ '+path+' ทิมจะนำไปรวมให้');document.getElementById('edconf').style.display='none'}
+  catch(e){say('เก็บไม่สำเร็จ ('+e.message+')',true)}
+}
+let askedCancel=false;function confirmCancel(){if(askedCancel){askedCancel=false;return true}askedCancel=true;say('ยังมีข้อความที่ไม่ได้บันทึก กดยกเลิกอีกครั้งถ้าจะทิ้ง',true);setTimeout(()=>askedCancel=false,4000);return false}
+function cancelEdit(){if(curSrc.dirty&&!confirmCancel())return;LS('draft-edit:'+curSrc.c.file,'');edbar.classList.remove('on');document.getElementById('edconf').style.display='none';openChapter(curSrc.c.no)}
+function showSetup(){setup.style.display='flex';document.getElementById('tk').value=''}
+document.getElementById('ed-open').onclick=e=>{e.preventDefault();if(curSrc)startEdit()};
+document.getElementById('edsave').onclick=saveEdit;
+document.getElementById('edcancel').onclick=cancelEdit;
+document.getElementById('edsep').onclick=saveSeparate;
+document.getElementById('edkey').onclick=showSetup;
+document.getElementById('tkcancel').onclick=()=>setup.style.display='none';
+document.getElementById('tkclear').onclick=()=>{LS('pila-gh-token','');document.getElementById('tkmsg').textContent='ลบกุญแจออกจากเครื่องนี้แล้ว'};
+document.getElementById('tksave').onclick=async()=>{const v=document.getElementById('tk').value.trim(),m=document.getElementById('tkmsg');if(!v)return;m.textContent='กำลังตรวจ…';
+  try{const r=await fetch('https://api.github.com/repos/vobvap/pila',{headers:{Authorization:'Bearer '+v,Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error(r.status);const j=await r.json();
+    if(!(j.permissions&&j.permissions.push))throw new Error('no-push');LS('pila-gh-token',v);setup.style.display='none';document.getElementById('ed-open').style.display='';if(curSrc)startEdit()}
+  catch(e){m.textContent=e.message==='no-push'?'กุญแจนี้เปิดอ่านได้อย่างเดียว ต้องให้สิทธิ์ Contents: Read and write':'กุญแจใช้ไม่ได้ ลองสร้างใหม่ตามขั้นตอน'}}
+addEventListener('beforeunload',e=>{if(editing&&curSrc&&curSrc.dirty){e.preventDefault();e.returnValue=''}});
+
 /* Routing */
 const views=['home','places','people','gallery','chapters','read'];
 function route(){
@@ -1032,7 +1142,7 @@ function route(){
   document.body.classList.toggle('reading',v==='read');
   applyTheme(v==='read'||v==='chapters');
   document.body.classList.remove('scroll-down');
-  if(v==='read')openChapter(parseInt(h.split('-')[1])||1);
+  if(v==='read')openChapter(parseFloat(h.split('-')[1])||1);
   else{
     window.scrollTo(0,0);
     if(v==='people')renderCards();

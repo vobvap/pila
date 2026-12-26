@@ -9,9 +9,9 @@
         {"id": "map", "name": "แผนที่", "en": "Maps", "items": [
           {"f": "p1-map-city", "ext": "jpg", "ch": 1, "cap": "พิลาจากฟ้า — เมืองริมบึงที่เนินเขา ไร่นา และทะเลโอบอยู่รอบด้าน", "cap_en": "Pila from above — a lakeside city held between hills, fields and sea"},
           {"f": "p1-map-hill", "ext": "jpg", "ch": 4, "cap": "เขตเนิน — ตลาดครึ่งวงกลม บ้านหลังคาขาวเรียงตามทางลาด และสวนดอกไม้บนเนิน", "cap_en": "The Hill — a half-ring market, white-roofed houses along the slope, and a flower garden on the rise"},
-          {"f": "p1-map-lake", "ext": "jpg", "ch": 5, "cap": "เขตทะเลสาบ — ตึกริมน้ำ ลู่วิ่ง และบ้านเรือนที่ล้อมน้ำไว้", "cap_en": "The Lake district — waterfront towers, a running track, and homes ringed around the water"},
+          {"f": "p1-map-lake", "ext": "jpg", "ch": 6, "cap": "เขตทะเลสาบ — ตึกริมน้ำ ลู่วิ่ง และบ้านเรือนที่ล้อมน้ำไว้", "cap_en": "The Lake district — waterfront towers, a running track, and homes ringed around the water"},
           {"f": "p1-map-sea", "ext": "jpg", "ch": 7, "cap": "เขตชายทะเล — ท่าเรือ ย่านการค้า และที่พักริมหาด", "cap_en": "The Coast — harbour, trading streets and seaside lodgings"},
-          {"f": "p1-map-vihan", "ext": "jpg", "ch": 5, "cap": "วิหารพระพิลา — วิหารกลางป่า เหนือบึงที่หมอกลง", "cap_en": "Pila Temple — a temple deep in the forest above the misty pond"}
+          {"f": "p1-map-vihan", "ext": "jpg", "ch": 6, "cap": "วิหารพระพิลา — วิหารกลางป่า เหนือบึงที่หมอกลง", "cap_en": "Pila Temple — a temple deep in the forest above the misty pond"}
         ]},
         {"id": "city", "name": "เมืองและย่าน", "en": "The city", "items": [
           {"f": "p1-city-01", "ext": "jpg", "ch": 1, "cap": "ริมทะเลสาบพิลา ยามห้าโมงเย็น — ตึกสวนแนวตั้งและทางเดินหินไร้สายไฟ", "cap_en": "Pila lakeside at 5 PM — vertical-garden towers and spotless stone paths with zero overhead wires"},
