@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" href="img/favicon-64.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
 <title>พิลานั้นที่ผมรัก — The Gate Keeper</title>
-<meta name="description" content="เรื่องรักของคนที่ไม่เคยถูกเลือก ในเมืองลับแลที่สร้างมาเพื่อดูแลคน — เก็บวิธีอยู่ ทิ้งความลำบาก นิยายไซไฟ-โรแมนติกไทยและโปรเจคภาพยนตร์อิสระ โดย Vobvap">
+<meta name="description" content="เรื่องรักของคนที่ไม่เคยถูกเลือก ในเมืองลับแลที่สร้างมาเพื่อดูแลคน — เก็บวิธีอยู่ ทิ้งความลำบาก นิยายไซไฟ-โรแมนติกไทย">
 <meta property="og:type" content="website">
 <meta property="og:title" content="พิลานั้นที่ผมรัก — The Gate Keeper">
 <meta property="og:description" content="เรื่องรักของคนที่ไม่เคยถูกเลือก ในเมืองลับแลที่สร้างมาเพื่อดูแลคน และกาแฟแก้วหนึ่งที่ไม่เคยอยู่ในเมนู">
@@ -373,7 +373,9 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
 .setup a{text-decoration:underline}
 #tkmsg{margin-top:.6rem;color:#c0564a;font-size:.92rem}
 .body .pov[contenteditable]::before{content:'— '}.body .pov[contenteditable]::after{content:' —'}
+[hidden]{display:none!important}
 </style>
+<script data-goatcounter="https://vobvap.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="bar" id="bar"></div>
@@ -403,14 +405,14 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
     <div class="hero-content">
       <div class="hero-top">
         <img class="hero-emblem" src="img/logo.webp" alt="ตราช่อดอกพิลา" width="44" height="44">
-        <span class="hero-tag" data-en="Original Thai Solarpunk Novel & Indie Film Project">นิยายไซไฟ-โรแมนติกไทย · โปรเจคภาพยนตร์อิสระ</span>
+        <span class="hero-tag" data-en="Original Thai Solarpunk Romance Novel">นิยายไซไฟ-โรแมนติกไทย</span>
       </div>
       <h1>พิลานั้นที่ผมรัก</h1>
       <div class="sub lat">The Gate Keeper</div>
       <p class="hero-lead" data-en="A love story for someone who was never chosen, set in a hidden sunlit city built to care for its people — keeping the warmth of Thai living, leaving the hardship behind.">เรื่องรักของคนที่ไม่เคยถูกเลือก ในเมืองลับแลที่สร้างมาเพื่อดูแลคน — เก็บวิธีอยู่ ทิ้งความลำบาก และมีกาแฟแก้วหนึ่งที่ไม่เคยอยู่ในเมนู</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#read-1" data-en="Begin Chapter 1">เริ่มอ่านตอนที่ 1</a>
-        <a class="btn btn-ghost" href="#film-showcase" id="btn-showcase" data-en="Watch Film Mood">ชมบรรยากาศและภาพยนตร์</a>
+        <a class="btn btn-ghost" href="#film-showcase" id="btn-showcase" data-en="Watch the Clip" hidden>ดูคลิป</a>
         <a class="hero-resume" id="hero-resume" href="#chapters" hidden></a>
       </div>
       <div class="hero-meta">
@@ -422,29 +424,22 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
   </header>
 
   <!-- FILM SHOWCASE (35mm Lookbook + Teaser Slot) -->
-  <section class="section section-deep" id="film-showcase">
+  <section class="section section-deep" id="film-showcase" hidden>
     <div class="container">
       <div class="film-head rv">
         <div>
-          <span class="eyebrow" data-en="Film & Visual Experience">โปรเจคภาพยนตร์และภาพนิ่ง 35mm</span>
-          <h2 data-en="Step into Pila before turning page one">ก้าวเข้าสู่โลกพิลาในโทนฟิล์ม 35mm</h2>
+          <span class="eyebrow" data-en="Clips & Stills">คลิปและภาพบรรยากาศ</span>
+          <h2 data-en="Step into Pila before turning page one">ก้าวเข้าสู่โลกพิลา</h2>
         </div>
         <p class="lead" data-en="Warm golden daylight, sunlit olive-moss hills, and quiet human gestures — built to be a world you wish you could move to.">โทนหนังที่สว่าง อบอุ่น และน่าอยู่จนอยากย้ายมาใช้ชีวิต ความตึงเครียดมาจากภัยคุกคามและเงื่อนงำที่พยายามพรากเมืองนี้ไป</p>
       </div>
-      <div class="teaser-box rv" id="teaser-slot">
-        <img src="img/look-pond.jpg" alt="ตอนที่ 1 ริมบึงป่าไผ่ — ทิมและนนพบกันครั้งแรกในแสงรุ่งเช้า" loading="lazy">
-        <div class="teaser-overlay">
-          <span class="teaser-badge" data-en="Episode 1 Short Film · In Production">หนังสั้นตอนที่ 1 · กำลังอยู่ในขั้นตอนผลิต</span>
-          <h3 data-en="“People…” — The morning Tim stumbled out of the northern forest">“คน…นี่นา” — รุ่งเช้าที่ทิมเดินโซเซออกจากป่าเหนือ มาพบ “นน” ริมบึงป่าไผ่</h3>
-          <p data-en="Read Episode 1 now, with illustrated stills woven through the chapter.">อ่านตอนที่ 1 ได้ทันที พร้อมภาพนิ่งประกอบตลอดตอน</p>
-        </div>
-      </div>
+      <div class="teaser-box rv" id="teaser-slot"></div>
       <div class="cinestrip rv">
-        <div class="cine-frame" data-lb-src="img/hero.jpg" data-lb-cap="เมืองพิลายามห้าโมงเย็น — ริมทะเลสาบ ตึกสวนแนวตั้ง และทางเดินหินไร้สายไฟ">
+        <div class="cine-frame" data-lb-src="img/hero.jpg" data-lb-cap="เมืองพิลายามห้าโมงเย็น — ริมทะเลสาบ ตึกสวนแนวตั้ง และทางเดินหิน">
           <img src="img/hero.jpg" alt="เมืองพิลายามห้าโมงเย็น" loading="lazy">
           <span data-en="Pila Lakeside · 5 PM Light">ริมทะเลสาบพิลา · แสงห้าโมงเย็น</span>
         </div>
-        <div class="cine-frame" data-lb-src="img/shop.jpg" data-lb-cap="ร้านกาแฟเชิงเนินของทิม — คอตเทจปูนฉาบ บันไดสามขั้น และต้นปีบหน้าร้าน">
+        <div class="cine-frame" data-lb-src="img/shop.jpg" data-lb-cap="ร้านกาแฟเชิงเนินของทิม — คอตเทจปูนฉาบ บันไดสามขั้น และต้นพิลาใหญ่หน้าร้าน">
           <img src="img/shop.jpg" alt="ร้านกาแฟเชิงเนินของทิม" loading="lazy">
           <span data-en="Tim's Shop · The Pila Tree">ร้านของทิม · ต้นพิลาเชิงเนิน</span>
         </div>
@@ -574,11 +569,11 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
         </div>
       </div>
 
-      <div class="support-card rv" style="margin-top:clamp(3rem,6vw,4.5rem)">
+      <div class="support-card rv" id="support-card" style="margin-top:clamp(3rem,6vw,4.5rem)" hidden>
         <div>
-          <span class="eyebrow" data-en="Support the Creator">สนับสนุนนิยายและภาพยนตร์พิลา</span>
+          <span class="eyebrow" data-en="Support the Creator">สนับสนุนนิยายพิลา</span>
           <h3 data-en="Buy Tim a Cup of Coffee">เลี้ยงกาแฟร้านทิม</h3>
-          <p data-en="Pila is an independent Thai novel and film project. Every cup of coffee helps fund Episode 1 filmmaking, artwork, and upcoming chapters.">พิลาเป็นโปรเจคนิยายและภาพยนตร์อิสระที่สร้างด้วยใจ ทุกแก้วที่คุณเลี้ยงจะช่วยเป็นทุนผลิตหนังสั้นตอนที่ 1 งานภาพ และตอนใหม่ๆ ให้คนอ่านได้ชมกันต่อครับ</p>
+          <p data-en="Pila is an independent Thai novel. Every cup of coffee helps fund artwork and upcoming chapters.">พิลาเป็นนิยายอิสระที่เขียนด้วยใจ ทุกแก้วที่คุณเลี้ยงช่วยเป็นทุนทำภาพประกอบและตอนใหม่ๆ</p>
         </div>
         <div class="support-btns">
           <button class="btn btn-primary" id="open-support" data-en="Buy a Coffee">เลี้ยงกาแฟร้านทิม</button>
@@ -731,12 +726,7 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
     <button class="modal-x" id="support-x" aria-label="close">×</button>
     <span class="eyebrow" data-en="Tim's Shop · Support">ร้านของทิม · ร่วมสนับสนุน</span>
     <h3 data-en="Buy Tim a Cup of Coffee">เลี้ยงกาแฟร้านทิม</h3>
-    <p data-en="Thank you for walking through Pila with Tim and Non. Your support goes straight into producing Episode 1's short film, 35mm artwork, and new chapters.">ขอบคุณที่ร่วมเดินทางในเมืองพิลากับทิมและนนครับ ทุกกำลังใจจะนำไปเป็นทุนผลิตหนังสั้นตอนที่ 1 งานภาพ 35mm และเกลาตอนใหม่ๆ</p>
-    <div class="coffee-tiers">
-      <div class="tier"><b>59 ฿</b><span data-en="Drip Coffee">ดริปคั่วอ่อน</span></div>
-      <div class="tier"><b>99 ฿</b><span data-en="Jewel Box">กาแฟใสทับทิม</span></div>
-      <div class="tier"><b>199 ฿</b><span data-en="Film Patron">ผู้ร่วมสร้างหนัง</span></div>
-    </div>
+    <p data-en="Thank you for walking through Pila with Tim and Non. Your support goes into artwork and new chapters.">ขอบคุณที่ร่วมเดินทางในเมืองพิลากับทิมและนนครับ ทุกกำลังใจจะเป็นทุนทำภาพประกอบและตอนใหม่ๆ</p>
     <div id="support-links"></div>
   </div>
 </div>
@@ -751,7 +741,7 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
    CONFIG: ตั้งค่าง่ายๆ ที่นี่เมื่อพร้อมใส่ลิงก์วิดีโอ/ช่องทางโดเนท
    ========================================================= */
 // 1. วิดีโอ Teaser หน้าแรก: ใส่พาธไฟล์เช่น 'video/teaser.mp4' หรือ YouTube ID เช่น 'dQw4w9WgXcQ'
-const TEASER = { mp4: '', youtubeId: '' };
+const TEASER = { mp4: '', youtubeId: '' }; // ใส่ YouTube ID ของคลิป แล้วส่วน "ดูคลิป" ในหน้าแรกจะโผล่เอง
 
 // 2. ช่องทางโดเนท/โซเชียล: ใส่ URL จริงเมื่อพร้อม (ถ้าเว้นว่างจะแสดงข้อความ "เร็วๆ นี้" อย่างสวยงาม)
 const SUPPORT = {
@@ -839,6 +829,7 @@ const seen=()=>{try{return JSON.parse(LS('pila-seen')||'[]')}catch(e){return[]}}
 /* Teaser video activation if configured */
 (function initTeaser(){
   const slot=document.getElementById('teaser-slot');if(!slot)return;
+  if(TEASER.mp4||TEASER.youtubeId){document.getElementById('film-showcase').hidden=false;document.getElementById('btn-showcase').hidden=false}
   if(TEASER.mp4){
     slot.innerHTML=`<video controls playsinline preload="metadata" poster="img/hero.jpg"><source src="${TEASER.mp4}" type="video/mp4"></video>`;
   }else if(TEASER.youtubeId){
@@ -1028,7 +1019,7 @@ function showChapter(c,pos,b,note){
   const bodyEl=document.getElementById('body'),en=isEn();
   const chars=b.reduce((t,x)=>t+(x[1]?x[1].length:0),0);
   document.getElementById('rd-time').textContent=minTxt({chars});
-  LS('pila-last2',c.no);noteRead(c.no);
+  LS('pila-last2',c.no);noteRead(c.no);gcCount('/ตอน/'+c.label,'ตอนที่ '+c.label+' '+c.title);
   // curated illustrations (anchored to the paragraph text, so edits above do not shift them)
   const picAt={};(EP_IMGS[c.no]||[]).forEach(p=>{let i=b.findIndex(x=>p.m&&x[1].startsWith(p.m));if(i<0)i=p.at;if(i<b.length&&!picAt[i])picAt[i]=p});
   let html=note||'';
@@ -1057,10 +1048,10 @@ function showChapter(c,pos,b,note){
   const shareUrl=encodeURIComponent(location.href);
   const engage=`
     <div class="engage-bar">
-      <p><b>${en?'Enjoyed this chapter?':'ชอบตอนนี้ไหมครับ?'}</b><br>${en?'Share your thoughts or buy Tim a cup of coffee.':'แวะไปหวีดในแท็กหรือเลี้ยงกาแฟร้านทิมเป็นกำลังใจได้นะครับ'}</p>
+      <p><b>${en?'Enjoyed this chapter?':'ชอบตอนนี้ไหมครับ?'}</b><br>${SUPPORT_ON?(en?'Share your thoughts or buy Tim a cup of coffee.':'แวะไปหวีดในแท็กหรือเลี้ยงกาแฟร้านทิมเป็นกำลังใจได้นะครับ'):(en?'Share your thoughts with the hashtag.':'แวะไปหวีดในแท็กเป็นกำลังใจได้นะครับ')}</p>
       <div class="engage-actions">
         <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${shareTxt}&url=${shareUrl}">${en?'Post on X':'หวีดบน X'}</a>
-        <button class="btn btn-primary btn-sm" id="rd-support">${en?'Buy Coffee':'เลี้ยงกาแฟทิม'}</button>
+        ${SUPPORT_ON?`<button class="btn btn-primary btn-sm" id="rd-support">${en?'Buy Coffee':'เลี้ยงกาแฟทิม'}</button>`:''}
       </div>
     </div>`;
   document.getElementById('endnav').innerHTML=`${card}${engage}<div class="endnav"><a href="${prev?'#read-'+prev.no:'#chapters'}">${prev?(en?'← Previous':'← ตอนก่อนหน้า'):(en?'← Contents':'← สารบัญ')}</a><a href="#chapters">${en?'Contents':'สารบัญ'}</a><a href="#home">${en?'Home':'หน้าแรก'}</a></div>`;
@@ -1130,6 +1121,13 @@ document.getElementById('tksave').onclick=async()=>{const v=document.getElementB
   catch(e){m.textContent=e.message==='no-push'?'กุญแจนี้เปิดอ่านได้อย่างเดียว ต้องให้สิทธิ์ Contents: Read and write':'กุญแจใช้ไม่ได้ ลองสร้างใหม่ตามขั้นตอน'}}
 addEventListener('beforeunload',e=>{if(editing&&curSrc&&curSrc.dirty){e.preventDefault();e.returnValue=''}});
 
+/* Visit counting (GoatCounter, cookie-free). Skips devices used for editing. */
+let gcLast='';
+function gcCount(path,title){
+  try{if(canEdit()||gcLast===path)return;gcLast=path;
+    const go=()=>window.goatcounter&&window.goatcounter.count?(window.goatcounter.count({path,title:title||path}),1):0;
+    if(!go())setTimeout(go,1500)}catch(e){}
+}
 /* Routing */
 const views=['home','places','people','gallery','chapters','read'];
 function route(){
@@ -1142,6 +1140,7 @@ function route(){
   document.body.classList.toggle('reading',v==='read');
   applyTheme(v==='read'||v==='chapters');
   document.body.classList.remove('scroll-down');
+  if(v!=='read')gcCount('/'+v,v);
   if(v==='read')openChapter(parseFloat(h.split('-')[1])||1);
   else{
     window.scrollTo(0,0);
@@ -1240,10 +1239,12 @@ function openSupportModal(){
   if(SUPPORT.tipmeUrl)btns.push(`<a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="${SUPPORT.tipmeUrl}">Tipme (PromptPay)</a>`);
   if(SUPPORT.kofiUrl)btns.push(`<a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="${SUPPORT.kofiUrl}">Ko-fi</a>`);
   if(btns.length)html+=`<div style="display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center">${btns.join('')}</div>`;
-  else html+=`<div class="modal-note">${en?'Donation channels (PromptPay / Tipme / Ko-fi) are opening soon with the Episode 1 short film launch. For now, sharing #'+SUPPORT.hashtag+' means the world to us!':'ช่องทางโดเนท (PromptPay / Tipme / Ko-fi) กำลังจะเปิดรับพร้อมการเปิดตัวหนังสั้นตอนที่ 1 ครับ ระหว่างนี้เพียงแค่ช่วยแชร์แท็ก #'+SUPPORT.hashtag+' ก็เป็นกำลังใจมหาศาลแล้วครับ'}</div>`;
+  else html+=`<div class="modal-note">${en?'Donations are not open yet. Sharing #'+SUPPORT.hashtag+' means the world to us!':'ยังไม่เปิดรับโดเนทครับ ระหว่างนี้ช่วยแชร์แท็ก #'+SUPPORT.hashtag+' ก็เป็นกำลังใจมหาศาลแล้วครับ'}</div>`;
   box.innerHTML=html;
   supModal.hidden=false;document.body.style.overflow='hidden';
 }
+const SUPPORT_ON=!!(SUPPORT.kofiUrl||SUPPORT.tipmeUrl||SUPPORT.promptpayImg);
+if(SUPPORT_ON)document.getElementById('support-card').hidden=false;
 document.getElementById('open-support').onclick=openSupportModal;
 document.getElementById('support-x').onclick=()=>{supModal.hidden=true;document.body.style.overflow=''};
 supModal.onclick=e=>{if(e.target===supModal){supModal.hidden=true;document.body.style.overflow=''}};
