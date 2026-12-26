@@ -140,6 +140,13 @@ h2{font-family:'Noto Serif Thai',serif;font-weight:400;font-size:clamp(1.65rem,3
 .film-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.2rem;margin-bottom:2rem}
 .film-head p{max-width:34rem}
 .teaser-box{position:relative;aspect-ratio:21/9;border-radius:4px;overflow:hidden;background:#12140d;border:1px solid #3c3a23;box-shadow:0 24px 64px rgba(0,0,0,.5);margin-bottom:1.1rem}
+.clip-row{display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:center;margin-bottom:1.1rem}
+.clip{margin:0;width:min(260px,72vw)}
+.clip-play,.clip iframe{display:block;width:100%;aspect-ratio:9/16;border:1px solid #3c3a23;border-radius:4px;background:#12140d;padding:0;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.5)}
+.clip-play{position:relative;cursor:pointer}
+.clip-play img{width:100%;height:100%;object-fit:cover;display:block}
+.clip-ic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:3.6rem;height:3.6rem;border-radius:50%;background:rgba(20,20,20,.62);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;padding-left:.2rem}
+.clip figcaption{margin-top:.6rem;font-size:.9rem;opacity:.8;text-align:center}
 .teaser-box img,.teaser-box video,.teaser-box iframe{width:100%;height:100%;object-fit:cover;display:block;border:0}
 .teaser-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,23,15,.08) 0%,rgba(20,23,15,.78) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1.2rem,4vw,2.4rem);color:#f2eadb}
 .teaser-badge{display:inline-block;align-self:flex-start;font-size:.76rem;color:#e0ce9e;background:rgba(26,29,19,.78);border:1px solid rgba(154,142,110,.55);padding:.22rem .75rem;border-radius:3px;margin-bottom:.65rem;backdrop-filter:blur(6px)}
@@ -843,6 +850,9 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
    CONFIG: ตั้งค่าง่ายๆ ที่นี่เมื่อพร้อมใส่ลิงก์วิดีโอ/ช่องทางโดเนท
    ========================================================= */
 // 1. วิดีโอ Teaser หน้าแรก: ใส่พาธไฟล์เช่น 'video/teaser.mp4' หรือ YouTube ID เช่น 'dQw4w9WgXcQ'
+const CLIPS = [ // เพิ่มคลิปใหม่: ต่อรายการ {id:'รหัส YouTube', title:'ชื่อคลิป'} (ใส่ล่าสุดไว้หน้าสุด)
+  {id:'_aofJf1sdoo', title:'ชีวิตดีดี...ตกงาน..พลัดมิติ'}
+];
 const TEASER = { mp4: '', youtubeId: '' }; // ใส่ YouTube ID ของคลิป แล้วส่วน "ดูคลิป" ในหน้าแรกจะโผล่เอง
 
 // 2. ช่องทางโดเนท/โซเชียล: ใส่ URL จริงเมื่อพร้อม (ถ้าเว้นว่างจะแสดงข้อความ "เร็วๆ นี้" อย่างสวยงาม)
@@ -935,15 +945,25 @@ const gatePassed=()=>{if(gateMode()==='force'){try{return sessionStorage.getItem
 const gateBlocks=n=>!!gateMode()&&n>=GATE_CFG.from&&!gatePassed();
 const seen=()=>{try{return JSON.parse(LS('pila-seen')||'[]')}catch(e){return[]}};
 
-/* Teaser video activation if configured */
+/* Clips (YouTube Shorts: โหลดภาพปกก่อน กดแล้วค่อยฝังเพลเยอร์) */
 (function initTeaser(){
   const slot=document.getElementById('teaser-slot');if(!slot)return;
-  if(TEASER.mp4||TEASER.youtubeId){document.getElementById('film-showcase').hidden=false;document.getElementById('btn-showcase').hidden=false}
-  if(TEASER.mp4){
-    slot.innerHTML=`<video controls playsinline preload="metadata" poster="img/hero.jpg"><source src="${TEASER.mp4}" type="video/mp4"></video>`;
-  }else if(TEASER.youtubeId){
-    slot.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${TEASER.youtubeId}?rel=0" title="Pila Teaser" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-  }
+  const list=CLIPS.slice();if(TEASER.youtubeId)list.push({id:TEASER.youtubeId,title:'Pila Teaser'});
+  if(!list.length&&!TEASER.mp4)return;
+  document.getElementById('film-showcase').hidden=false;document.getElementById('btn-showcase').hidden=false;
+  if(TEASER.mp4){const box=document.createElement('div');box.className='teaser-box';box.innerHTML=`<video controls playsinline preload="metadata" poster="img/hero.jpg"><source src="${TEASER.mp4}" type="video/mp4"></video>`;slot.parentNode.insertBefore(box,slot)}
+  slot.className='clip-row';slot.classList.remove('rv');
+  list.forEach(c=>{
+    const f=document.createElement('figure');f.className='clip';
+    const b=document.createElement('button');b.type='button';b.className='clip-play';b.setAttribute('aria-label','เล่นคลิป '+c.title);
+    const im=document.createElement('img');im.loading='lazy';im.alt=c.title;im.src='https://i.ytimg.com/vi/'+c.id+'/oar2.jpg';
+    im.onerror=()=>{im.onerror=null;im.src='https://i.ytimg.com/vi/'+c.id+'/hqdefault.jpg'};
+    const ic=document.createElement('span');ic.className='clip-ic';ic.textContent='▶';
+    b.append(im,ic);
+    b.onclick=()=>{const fr=document.createElement('iframe');fr.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(c.id)+'?autoplay=1&rel=0&playsinline=1';fr.title=c.title;fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.allowFullscreen=true;b.replaceWith(fr)};
+    const cap=document.createElement('figcaption');cap.textContent=c.title;
+    f.append(b,cap);slot.append(f);
+  });
 })();
 
 /* Image probing */
