@@ -218,7 +218,7 @@ function endLose(c){
 }
 function gateIntro(){
   $("ttl").textContent="ประตูตอนที่ 11";$("sub").textContent="ร่วมสนุกกับน้องนิมแปบนึง";
-  $("door").hidden=false;$("sign").hidden=false;
+  $("door").hidden=false;$("sign").hidden=false;document.querySelector(".shelf").hidden=true;
   $("backlink").textContent="← กลับไปตอน 10";$("backlink").href="../#read-10.2";
   document.querySelector(".small").textContent="ตอบถูกครบ 4 ข้อ นิมเปิดประตูให้ · ผิดครบ 4 ข้อ ต้องง้อนิมก่อน";
   st={ok:0,no:0,qs:[],i:0,bag:[],done:false};setFace("still");hud();
