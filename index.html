@@ -62,6 +62,13 @@ html[lang=en] .eyebrow,html[lang=en] .btn,html[lang=en] nav button,html[lang=en]
 .bar{position:fixed;top:0;left:0;height:2.5px;background:var(--warm);width:0;z-index:40;transition:width .1s linear}
 
 /* Navigation — Deep Moss Cinema Bar */
+.quizcard{display:flex;align-items:center;gap:.9rem;margin:1.1rem 0 .4rem;padding:.7rem 1rem .7rem .8rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:var(--ink);transition:transform .2s,border-color .25s}
+.quizcard:hover{transform:translateY(-2px);border-color:var(--warm)}
+.quizcard .qi{flex:none;width:58px;height:58px;border-radius:50%;background:#cfe6fb;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;box-shadow:0 0 0 3px color-mix(in srgb,var(--warm) 45%,transparent)}
+.quizcard .qi img{width:100%;height:auto;display:block;margin-bottom:-4px}
+.quizcard b{display:block;font-size:1rem;color:var(--deep);font-weight:600}
+.quizcard small{display:block;color:var(--mute);font-size:.82rem;margin-top:.1rem}
+.quizcard .go{margin-left:auto;color:var(--warm);font-size:1.3rem}
 nav{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:.85rem clamp(1rem,4vw,3rem);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:background .45s,border-color .45s,transform .3s}
 nav .brand{display:flex;align-items:center;gap:.55rem;font-family:'Noto Serif Thai',serif;font-weight:600;font-size:1.05rem;color:var(--deep)}
 nav .brand img{width:26px;height:26px;object-fit:contain;border-radius:50%}
@@ -756,6 +763,7 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
     <h2>พิลานั้นที่ผมรัก</h2>
     <p style="color:var(--mute);margin-top:.25rem" data-en="By Vobvap · Part 1">เรื่องโดย Vobvap · ภาค 1</p>
     <a class="resumecard" id="ch-resume" href="#chapters" hidden></a>
+    <a class="quizcard" href="nim-quiz/"><span class="qi"><img src="img/nim-quiz.webp" alt="นิม" width="58" height="58" loading="lazy"></span><span><b data-en="Play the quiz with Nim">เล่นควิซกับนิม</b><small data-en="Answer right and Nim hands you a little gift">ตอบถูก นิมมีของมาให้</small></span><span class="go">›</span></a>
     <ul class="chlist" id="chlist"></ul>
     <div id="sp-wrap"></div>
   </div>
