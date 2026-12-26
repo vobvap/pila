@@ -33,6 +33,19 @@ h1 span:nth-child(2){animation-delay:.2s}
 .nim.away{transform:translateX(120px) scale(.28);opacity:0;transition:transform 2.2s ease-in,opacity 2.2s ease-in;animation:none}
 @keyframes breathe{50%{transform:scaleY(1.012)}}
 @keyframes hop{0%{transform:none}35%{transform:translateY(-14px)}70%{transform:translateY(0) scaleY(.98)}100%{transform:none}}
+.door{position:absolute;left:50%;bottom:6px;width:264px;height:338px;margin-left:-132px;border-radius:132px 132px 10px 10px;background:#fff6d6;border:6px solid #8aa9cf;box-shadow:0 10px 24px #2a5d9433,inset 0 0 40px #ffe9a8;overflow:hidden;display:flex}
+.door[hidden]{display:none}
+.door .leaf{width:50%;height:100%;background:linear-gradient(90deg,#a9c6e8,#9bb9de);border-right:2px solid #7f9fc8;transition:transform 1.4s cubic-bezier(.6,0,.3,1),opacity 1.4s;position:relative}
+.door .leaf:last-child{border-right:0;border-left:2px solid #7f9fc8}
+.door .leaf:before{content:"";position:absolute;inset:26px 14px 30px;border:3px solid #86a6cd;border-radius:80px 80px 6px 6px/60px 60px 6px 6px;opacity:.7}
+.door .leaf:last-child:before{border-radius:80px 80px 6px 6px/60px 60px 6px 6px}
+.door .leaf i{position:absolute;top:56%;width:10px;height:10px;border-radius:50%;background:#ffd878;box-shadow:0 1px 3px #0004}
+.door .leaf:first-child i{right:8px}.door .leaf:last-child i{left:8px}
+.door.open .leaf:first-child{transform:translateX(-100%);opacity:.2}.door.open .leaf:last-child{transform:translateX(100%);opacity:.2}
+.door.open{background:radial-gradient(#fffbe8,#ffe9a8)}
+.sign{position:absolute;left:50%;top:-6px;transform:translateX(-50%);z-index:3;background:#fff;border:2px solid #8aa9cf;border-radius:999px;padding:3px 16px;font-size:13px;font-weight:700;color:var(--deep);white-space:nowrap}
+.sign[hidden]{display:none}
+.skip{display:block;margin:12px auto 0;background:none;border:0;font:inherit;font-size:12px;color:#7f99b8;text-decoration:underline;cursor:pointer}
 .gift{position:absolute;right:4px;bottom:120px;width:84px;height:84px;border-radius:50%;background:#fff;border:4px solid var(--sun);display:flex;align-items:center;justify-content:center;font-size:48px;box-shadow:0 6px 14px #0002;animation:hand .7s cubic-bezier(.2,1.4,.4,1)}
 .gift[hidden],.gname[hidden]{display:none}.gname{position:absolute;right:2px;bottom:92px;background:#fff;border:2px solid var(--sun);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;color:var(--deep);white-space:nowrap;animation:hand .7s}
 @keyframes hand{0%{transform:translate(70px,40px) scale(.2) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
@@ -49,8 +62,8 @@ h1 span:nth-child(2){animation-delay:.2s}
 .opt.ok{background:linear-gradient(#e3f8e8,#c8efd2);box-shadow:0 4px 0 #8fcfa1;animation:pop2 .4s}
 .opt.no{background:linear-gradient(#ffe9ee,#ffd5de);box-shadow:0 4px 0 #f1a9b8;animation:wiggle .4s}
 .msg{min-height:26px;margin:12px 4px 0;font-size:15px;text-align:center;color:var(--deep);font-weight:600}
-button.go{display:block;margin:12px auto 0;font:inherit;font-weight:700;font-size:16px;padding:11px 30px;border:0;border-radius:999px;background:linear-gradient(#7cc0ff,#4f9fec);color:#fff;cursor:pointer;box-shadow:0 5px 0 #3a7cc0}
-button.go:active{transform:translateY(3px);box-shadow:0 2px 0 #3a7cc0}
+button.go,a.go{display:block;margin:12px auto 0;font:inherit;font-weight:700;font-size:16px;padding:11px 30px;border:0;border-radius:999px;background:linear-gradient(#7cc0ff,#4f9fec);color:#fff;cursor:pointer;box-shadow:0 5px 0 #3a7cc0}
+button.go:active,a.go:active{transform:translateY(3px);box-shadow:0 2px 0 #3a7cc0}
 .shelf{margin-top:14px;background:#ffffffb0;border-radius:20px;padding:10px 12px;text-align:center}
 .shelf b{display:block;font-size:12px;color:#5a7ea6;margin-bottom:4px;font-weight:600}
 .slots{display:flex;justify-content:center;gap:6px}.cell{flex:1;max-width:84px;text-align:center}.cell i{display:block;font-style:normal;font-size:11px;line-height:1.2;word-break:keep-all;margin-top:4px;min-height:16px;color:#4d6f98}
@@ -65,11 +78,12 @@ button.go:active{transform:translateY(3px);box-shadow:0 2px 0 #3a7cc0}
 <body>
 <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
 <main>
-<a class="back" href="../">← กลับเว็บพิลา</a>
-<h1><span>ควิซ</span><span>กับ</span><span>นิม</span> ☁️</h1>
-<p class="sub">ตอบถูก นิมมีของมาให้นะ</p>
+<a class="back" id="backlink" href="../">← กลับเว็บพิลา</a>
+<h1 id="ttl"><span>ควิซ</span><span>กับ</span><span>นิม</span> ☁️</h1>
+<p class="sub" id="sub">ตอบถูก นิมมีของมาให้นะ</p>
 <div class="stage">
   <div class="halo"></div><div class="hill"></div><div class="floor"></div>
+  <div class="door" id="door" hidden><div class="leaf"><i></i></div><div class="leaf"><i></i></div></div><div class="sign" id="sign" hidden>ตอนที่ 11</div>
   <div class="nim" id="faceBox"><img id="face" alt="นิม"></div>
   <div class="gift" id="gift" hidden></div><div class="gname" id="gname" hidden></div>
 </div>
@@ -101,18 +115,59 @@ const QS=[
  ["ใครสูงกว่ากัน",["ทิมสูงกว่านน","นนสูงกว่าทิม (183 ต่อ 175)","สูงเท่ากัน","ไม่มีใครรู้"],1],
  ["กลิ่นดอกพิลาใกล้เคียงกับอะไร",["ลิ้นจี่กับกุหลาบอ่อนๆ","การบูร","กาแฟคั่ว","มะนาว"],0]
 ];
+const QP=new URLSearchParams(location.search);const GATE=QP.get('gate')==='10',FORCE=QP.get('force')==='1';
+function passGate(how){try{if(FORCE)sessionStorage.setItem('pila-gate-pass','1');else localStorage.setItem('pila-gate10',how)}catch(e){}}
+const GATE_NEXT='../#read-11';
+// ด่านท้ายตอน 10: ถามเรื่องง่ายๆ จากตอน 1–10 บนเว็บ (ตัวเลขท้ายคือตอนที่มา) แก้/เพิ่มได้ที่นี่
+const QG=[
+ ["ทิมตกงานตอนอายุเท่าไร",["สามสิบ","สามสิบห้า","สี่สิบ","สี่สิบห้า"],2,1],
+ ["วันที่ทิมหลุดเข้าไปในพิลา เงินในบัญชีเหลือเท่าไร",["ห้าร้อยบาท","ห้าพันบาท","หนึ่งพันบาท","ไม่เหลือเลย"],0,1],
+ ["พลอยบนแหวนเงินของทิมสีอะไร",["เขียว","แดง","น้ำเงิน","ขาว"],1,1],
+ ["ทิมใช้อะไรสู้กับเสือบนต้นไม้",["ไม้เหลาปลายแหลมกับมีด","ร่ม","ก้อนหิน","เชือก"],0,1],
+ ["นนไปตักน้ำที่ไหนในเช้าที่เจอทิม",["แม่น้ำ","น้ำตก","บึงหน้าวิหาร","บ่อน้ำในตลาด"],2,2],
+ ["ด้ามมีดของทิมแกะเป็นลายอะไร",["ดอกไม้ห้ากลีบ","หัวเสือ","ใบไผ่","คลื่นน้ำ"],0,2],
+ ["ทิมละเมอด่าใคร",["ควาย","เสือ","นก","หมา"],1,2],
+ ["นนซื้ออะไรมาให้ทิมใส่แทนตัวที่ขาด",["เสื้อโปโลสีกรมท่า","เสื้อยืดสีขาว","เสื้อกันหนาว","เสื้อเชิ้ตลายดอก"],0,3],
+ ["ในรายการหนี้ของทิม ข้อสามคืออะไร",["ค่ารถ","ค่าห้อง","ค่ากาแฟ","นิ้วสองนิ้ว"],3,3],
+ ["ทิมใช้นามสกุลอะไร (ตามตา)",["ศุภรัตนธนากิจ","พิลาลัย","โกเมน","ชาญสมร"],1,4],
+ ["ตาของทิมชื่ออะไร",["เพียร","เหล็ก","โกเมน","วาทิน"],2,4],
+ ["คุณยายถือไม้เท้าหัวอะไร",["สิงห์","มังกร","ช้าง","นกยูง"],0,4],
+ ["ต้นไม้ใบกลมหน้าบ้านตา ออกดอกเมื่อไหร่ในตอนที่ทิมเห็น",["กลางคืน","เที่ยงวัน","ตอนฝนตก","ตอนเช้ามืด"],0,5],
+ ["กลิ่นหอมที่ลอยมาตอนกลางคืนเหมือนอะไร",["ลิ้นจี่ที่เพิ่งแกะเปลือก","กาแฟคั่ว","ไม้สัก","น้ำฝน"],0,5],
+ ["ทิมเขียนคำว่าอะไรไว้ใต้ภาพร่างบ้าน",["ชั่วคราว","ของฉัน","บ้านเรา","ไว้ก่อน"],0,5],
+ ["ใครชื่อ นนทวิชญ์ ที่ติดตามทิมในคำร้องกลับบ้าน",["นน","นริส","ลุงเพียร","อาวิทย์"],0,6],
+ ["กาแฟของทิมในกระติกใส่อะไร",["นมนิดหน่อย ไม่ใส่น้ำตาล","น้ำตาลสองช้อน","น้ำผึ้ง","ไม่ใส่อะไรเลย"],0,7],
+ ["นริสเรียกนนว่าอะไร",["พี่นน","ลุงนน","น้านน","เฮียนน"],0,7],
+ ["นนซื้อกระเบื้องมากี่แผ่น",["สิบแผ่น","ยี่สิบแผ่น","สามสิบแผ่น","ห้าสิบแผ่น"],2,8],
+ ["ครูฝึกบอกว่าทิมวิ่งได้เกือบกี่กิโล",["ห้ากิโล","หนึ่งกิโล","สิบกิโล","สองกิโล"],0,9],
+ ["ข้างลังไม้ที่ระเบียงหลังเขียนว่าอะไร",["วัสดุโครงการ","ของฝาก","อย่าแตะ","ถึงทิม"],0,10],
+ ["ร้านกาแฟของทิมชื่ออะไร",["ลองเชิง","ลองใจ","ลองลม","ลองเล่น"],0,10],
+ ["ร้านทิมปิดวันไหน",["วันอังคาร","วันเสาร์","วันอาทิตย์","วันจันทร์"],2,10],
+ ["ใครไสบานเฟี้ยมบานสุดท้ายให้ร้าน",["นน","ลุงเพียร","ทิม","คุณยาย"],1,10],
+ ["ของชิ้นแรกที่นนย้ายมาไว้ในร้านเอง เป็นอะไร",["แก้วสแตนเลส","กระติกสีดำ","ตะเกียง","เก้าอี้"],0,10],
+ ["ตะเกียงแคมป์ที่ทิมคืนให้นนสีอะไร",["เขียวขี้ม้า","แดง","เหลือง","ฟ้า"],0,10]
+];
 const GIFTS=[["🥤","แก้วสีฟ้า"],["🪁","ว่าวตัวเล็ก"],["🎈","ลูกโป่ง"],["🧁","ขนมรูปน่ารัก"],["🍊","ผลพิลาลูกจิ๋ว"],["🌸","ดอกพิลา"],["🍃","ใบพิลาใบใหญ่"],["🐚","เปลือกหอยสวย"],["🍓","สตรอว์เบอร์รี"],["🧸","ตุ๊กตาหมี"],["🦋","ผีเสื้อกระดาษ"],["🍪","คุกกี้ก้อนกลม"]];
 const $=i=>document.getElementById(i);
 let st;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
-function start(){st={ok:0,no:0,qs:shuffle(QS),i:0,bag:[],done:false};$("gift").hidden=true;$("gname").hidden=true;$("msg").textContent="";setFace("still");ask();hud()}
+function orderQs(){
+  if(!GATE)return shuffle(QS);
+  let used=[];try{used=JSON.parse(localStorage.getItem("pila-gate-used")||"[]")}catch(e){}
+  const idx=QG.map((_,i)=>i);let fresh=idx.filter(i=>!used.includes(i));
+  if(fresh.length<7){used=[];fresh=idx}
+  const rest=idx.filter(i=>!fresh.includes(i));
+  return shuffle(fresh).concat(shuffle(rest)).map(i=>QG[i].concat([i]));
+}
+function markUsed(i){try{const u=JSON.parse(localStorage.getItem("pila-gate-used")||"[]");if(!u.includes(i)){u.push(i);localStorage.setItem("pila-gate-used",JSON.stringify(u))}}catch(e){}}
+function start(){st={ok:0,no:0,qs:orderQs(),i:0,bag:[],done:false};$("door").classList.remove("open");$("gift").hidden=true;$("gname").hidden=true;$("msg").textContent="";setFace("still");ask();hud()}
 function setFace(n){const f=$("faceBox");$("face").src=IMG[n];f.classList.remove("react","away");void f.offsetWidth;f.classList.add("react")}
 function dots(el,n,icon){el.innerHTML="";for(let k=1;k<=4;k++){const d=document.createElement("span");d.className="dot"+(k<=n?" on":"");d.textContent=icon;el.appendChild(d)}}
 function bag(){const b=$("bag");b.innerHTML="";for(let k=0;k<4;k++){const w=document.createElement("div");w.className="cell";const d=document.createElement("div");d.className="slot"+(st.bag[k]?" has":"");d.textContent=st.bag[k]?st.bag[k][0]:"";const n=document.createElement("i");n.textContent=st.bag[k]?st.bag[k][1]:"";w.appendChild(d);w.appendChild(n);b.appendChild(w)}}
 function confetti(){const set=["⭐","💙","🎈","✨","🌸"];for(let k=0;k<26;k++){const e=document.createElement("div");e.className="confetti";e.textContent=set[k%5];e.style.left=Math.random()*100+"vw";e.style.animationDelay=Math.random()*.8+"s";e.style.fontSize=16+Math.random()*16+"px";document.body.appendChild(e);setTimeout(()=>e.remove(),3800)}}
 function hud(){$("okc").innerHTML="ถูก ";dots($("okc"),st.ok,"⭐");$("nov").innerHTML="พลาด ";dots($("nov"),st.no,"💧");bag()}
 function ask(){
-  const [q,opts,ans]=st.qs[st.i%st.qs.length];
+  const [q,opts,ans,,uid]=st.qs[st.i%st.qs.length];if(GATE&&uid!==undefined)markUsed(uid);
   const order=shuffle(opts.map((t,k)=>[t,k]));
   const c=$("card");c.innerHTML="";
   const p=document.createElement("p");p.className="q";p.textContent=q;c.appendChild(p);
@@ -123,9 +178,10 @@ function pick(btn,right,c){
   const gift=$("gift");gift.hidden=true;$("gname").hidden=true;
   if(right){
     st.ok++;btn.classList.add("ok");setFace(FACE_OK[st.ok]);
+    if(GATE){$("msg").textContent=["ถูกแล้ว!","เก่งจัง","ใช่เลย"][Math.random()*3|0]}else{
     const g=GIFTS[Math.random()*GIFTS.length|0];st.bag.push(g);
     void gift.offsetWidth;gift.textContent=g[0];gift.hidden=false;$("gname").textContent=g[1];$("gname").hidden=false;
-    $("msg").textContent="นิมยื่น"+g[1]+"ให้ 💙";
+    $("msg").textContent="นิมยื่น"+g[1]+"ให้ 💙";}
   }else{
     st.no++;btn.classList.add("no");setFace(FACE_NO[st.no]);
     $("msg").textContent="อืม... นิมมองไปทางอื่นแล้ว";
@@ -141,17 +197,41 @@ function again(c){const b=document.createElement("button");b.className="go";b.te
 function btn(c,t,f){const b=document.createElement("button");b.className="go";b.textContent=t;b.onclick=()=>{b.remove();f()};c.appendChild(b)}
 function endWin(c){
   $("msg").textContent="นิมยกแขนขึ้นแล้ว อยากให้อุ้มนะ";
-  btn(c,"อุ้มนิม 🤗",()=>{setFace("laugh");confetti();$("gift").hidden=true;$("gname").hidden=true;$("msg").textContent="นิมหัวเราะใหญ่เลย 💙";again(c)});
+  btn(c,"อุ้มนิม 🤗",()=>{
+    setFace("laugh");confetti();$("gift").hidden=true;$("gname").hidden=true;
+    if(!GATE){$("msg").textContent="นิมหัวเราะใหญ่เลย 💙";again(c);return}
+    passGate("pass");
+    const g=GIFTS[Math.random()*GIFTS.length|0];try{localStorage.setItem("pila-nim-gift",JSON.stringify(g))}catch(e){}
+    $("door").classList.add("open");
+    $("msg").textContent="นิมหัวเราะใหญ่เลย ประตูเปิดแล้ว";
+    setTimeout(()=>{const gift=$("gift");gift.textContent=g[0];gift.hidden=false;$("gname").textContent=g[1];$("gname").hidden=false;$("msg").textContent="นิมยื่น"+g[1]+"ให้ 💙 เข้าไปอ่านต่อได้เลย"},900);
+    const go=document.createElement("a");go.className="go";go.textContent="เข้าตอนที่ 11 ›";go.href=GATE_NEXT;go.style.cssText="display:table;text-decoration:none";c.appendChild(go);
+  });
 }
 function endLose(c){
   $("msg").textContent="นิมหันหลังให้ แล้วเดินไปเงียบๆ...";
   clearTimeout(st.t);st.t=setTimeout(()=>$("faceBox").classList.add("away"),1100);
-  btn(c,"ง้อนิม 💙",()=>{
+  btn(c,"ง้อนิม 💙",()=>{if(GATE)$("msg").textContent="นิมหันกลับมายิ้มแล้ว ถามใหม่ด้วยข้ออื่นนะ";
     clearTimeout(st.t);setFace("smileturn");
     $("msg").textContent="นิมหันกลับมายิ้มแล้ว เล่นใหม่กันนะ";again(c);
   });
 }
-start();
+function gateIntro(){
+  $("ttl").textContent="ประตูตอนที่ 11";$("sub").textContent="ร่วมสนุกกับน้องนิมแปบนึง";
+  $("door").hidden=false;$("sign").hidden=false;
+  $("backlink").textContent="← กลับไปตอน 10";$("backlink").href="../#read-10.2";
+  document.querySelector(".small").textContent="ตอบถูกครบ 4 ข้อ นิมเปิดประตูให้ · ผิดครบ 4 ข้อ ต้องง้อนิมก่อน";
+  st={ok:0,no:0,qs:[],i:0,bag:[],done:false};setFace("still");hud();
+  const c=$("card");c.innerHTML="";
+  const p=document.createElement("p");p.className="q";p.textContent="นิมยืนขวางประตูอยู่ ตอบคำถามง่ายๆ จากตอนที่เพิ่งอ่านให้ถูก 4 ข้อ แล้วนิมจะเปิดให้";c.appendChild(p);
+  const b=document.createElement("button");b.className="go";b.textContent="ตอบคำถามนิม";b.onclick=start;c.appendChild(b);
+  const k=document.createElement("button");k.className="skip";k.textContent="ขออ่านต่อก่อนนะนิม";
+  k.onclick=()=>{passGate("skip");location.href=GATE_NEXT};c.appendChild(k);
+}
+if(GATE){
+  let g=null;try{g=localStorage.getItem("pila-gate10")}catch(e){}
+  if(g&&!FORCE){location.replace(GATE_NEXT)}else gateIntro();
+}else start();
 </script>
 </body>
 </html>
