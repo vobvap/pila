@@ -809,8 +809,8 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
 <!-- FLOATING READER BAR -->
 <div class="chnav" id="chnav"></div>
 <div class="tools" id="tools">
-  <button id="fm" aria-label="ตัวอักษรเล็กลง">ก−</button>
-  <button id="fp" aria-label="ตัวอักษรใหญ่ขึ้น">ก+</button>
+  <button id="fm" aria-label="ตัวอักษรเล็กลง" data-en="A−">ก−</button>
+  <button id="fp" aria-label="ตัวอักษรใหญ่ขึ้น" data-en="A+">ก+</button>
   <span class="sep"></span>
   <button data-t="paper" data-en="Day">กลางวัน</button>
   <button data-t="sepia" data-en="Sepia">ซีเปีย</button>
@@ -852,7 +852,7 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
 
 <footer>
   <img class="logo-foot" src="img/logo.webp" alt="ดอกพิลา" width="54" height="54" loading="lazy">
-  <div><a href="nim-quiz/">เล่นควิซกับนิม</a></div>
+  <div><a href="nim-quiz/" data-en="Play the quiz with Nim">เล่นควิซกับนิม</a></div>
   <div>© Vobvap · พิลานั้นที่ผมรัก (The Gate Keeper)</div>
 </footer>
 
@@ -861,8 +861,8 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
    CONFIG: ตั้งค่าง่ายๆ ที่นี่เมื่อพร้อมใส่ลิงก์วิดีโอ/ช่องทางโดเนท
    ========================================================= */
 // 1. วิดีโอ Teaser หน้าแรก: ใส่พาธไฟล์เช่น 'video/teaser.mp4' หรือ YouTube ID เช่น 'dQw4w9WgXcQ'
-const CLIPS = [ // เพิ่มคลิปใหม่: ต่อรายการ {id:'รหัส YouTube', title:'ชื่อคลิป'} (ใส่ล่าสุดไว้หน้าสุด)
-  {id:'_aofJf1sdoo', title:'ชีวิตดีดี...ตกงาน..พลัดมิติ'}
+const CLIPS = [ // เพิ่มคลิปใหม่: ต่อรายการ {id:'รหัส YouTube', title:'ชื่อคลิป', en:'ชื่อภาษาอังกฤษ (ไม่ใส่ก็ได้)'} (ใส่ล่าสุดไว้หน้าสุด)
+  {id:'_aofJf1sdoo', title:'ชีวิตดีดี...ตกงาน..พลัดมิติ', en:'A good life… then jobless… then lost in another dimension'}
 ];
 const TEASER = { mp4: '', youtubeId: '' }; // ใส่ YouTube ID ของคลิป แล้วส่วน "ดูคลิป" ในหน้าแรกจะโผล่เอง
 
@@ -972,7 +972,7 @@ const seen=()=>{try{return JSON.parse(LS('pila-seen')||'[]')}catch(e){return[]}}
     const ic=document.createElement('span');ic.className='clip-ic';ic.textContent='▶';
     b.append(im,ic);
     b.onclick=()=>{const fr=document.createElement('iframe');fr.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(c.id)+'?autoplay=1&rel=0&playsinline=1';fr.title=c.title;fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.allowFullscreen=true;b.replaceWith(fr)};
-    const cap=document.createElement('figcaption');cap.textContent=c.title;
+    const cap=document.createElement('figcaption');cap.textContent=c.title;if(c.en)cap.dataset.en=c.en;
     f.append(b,cap);slot.append(f);
   });
 })();
@@ -1050,8 +1050,9 @@ addEventListener('scroll',navState,{passive:true});
 /* Chapters: read straight from draft/src (index in draft/index.json) so edits made on the web show up at once */
 let IDX=[], curCh=0, openTok=0;
 const chNo=(label,prev)=>{label=String(label);if(/พิเศษ/.test(label))return Math.round((prev+.5)*10)/10;const m=label.match(/^(\d+)/);let n=m?+m[1]:Math.floor(prev)+1;const k=label.match(/ต่อ\s*(\d+)?/);if(k)n+=.1*(+k[1]||1);return Math.round(n*10)/10};
-const chWord=no=>{const c=IDX.find(x=>x.no===no),en=isEn();if(c&&c.special)return en?'the special chapter':'ตอนพิเศษ';return (en?'Chapter ':'ตอนที่ ')+(c?c.label:no)};
-const chTxt=c=>c.special?(isEn()?'Special':'ตอนพิเศษ'):(isEn()?'Ch. ':'ตอนที่ ')+c.label;
+const enLab=l=>isEn()?String(l).replace(/\(ต่อ\s*(\d*)\)/,(m,d)=>d?`(cont. ${d})`:'(cont.)'):l;
+const chWord=no=>{const c=IDX.find(x=>x.no===no),en=isEn();if(c&&c.special)return en?'the special chapter':'ตอนพิเศษ';return (en?'Chapter ':'ตอนที่ ')+(c?enLab(c.label):no)};
+const chTxt=c=>c.special?(isEn()?'Special':'ตอนพิเศษ'):(isEn()?'Ch. ':'ตอนที่ ')+enLab(c.label);
 const idxReady=fetch('draft/index.json?v='+Math.floor(Date.now()/60000)).then(r=>r.json()).then(j=>{let prev=0;IDX=j.map(x=>{const no=chNo(x.label,prev);prev=no;return{no,label:x.label,title:x.title,chars:x.chars,file:x.file,special:/พิเศษ/.test(x.label),sp:false}});storyCount();renderChList();if(document.getElementById('v-people').classList.contains('on'))renderCards()}).catch(()=>{const ul=document.getElementById('chlist');if(ul)ul.innerHTML='<li class="soon"><span class="t">โหลดสารบัญไม่สำเร็จ ลองรีเฟรชอีกครั้ง</span></li>'});
 
 const minsFromChars=n=>{const m=Math.max(1,Math.round(n/900));return m<10?m:Math.round(m/5)*5};
@@ -1140,7 +1141,7 @@ function openChapter(n){if(gateBlocks(n)){location.replace('nim-quiz/?gate=10'+(
   let pos=IDX.findIndex(x=>x.no===n);if(pos<0)pos=0;
   const c=IDX[pos];curCh=c.no;
   const en=isEn();
-  document.getElementById('rd-n').textContent=c.special?(en?'Special Chapter':'ตอนพิเศษ'):(en?'Chapter ':'ตอนที่ ')+c.label;
+  document.getElementById('rd-n').textContent=c.special?(en?'Special Chapter':'ตอนพิเศษ'):(en?'Chapter ':'ตอนที่ ')+enLab(c.label);
   document.getElementById('rd-t').textContent=c.title;
   document.getElementById('rd-time').textContent=minTxt(c);
   document.getElementById('ed-open').style.display=canEdit()?'':'none';
@@ -1414,16 +1415,23 @@ document.getElementById('share-site').onclick=()=>{
 };
 
 /* Bilingual TH / EN */
-function setLang(l){
+function setLang(l,auto){
   document.documentElement.lang=l;
   document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.th===undefined)el.dataset.th=el.innerHTML;el.innerHTML=l==='en'?el.dataset.en:el.dataset.th});
   document.getElementById('lang').textContent=l==='en'?'TH':'EN';
   storyCount();renderChList();renderCards();if(GAL)renderGallery();
   if(document.getElementById('v-read').classList.contains('on')&&curCh>0)openChapter(curCh);
-  LS('pila-lang',l);
+  if(!auto)LS('pila-lang',l);
 }
 document.getElementById('lang').onclick=()=>setLang(isEn()?'th':'en');
-if(LS('pila-lang')==='en')setLang('en');
+/* ภาษาเริ่มต้น: ใช้ที่คนอ่านเคยกดเลือกเองก่อน ถ้ายังไม่เคยเลือก ดูภาษาเครื่อง ไม่มีไทยเลย → อังกฤษ (ไม่จำค่า เพื่อให้กดปุ่มเลือกเองได้ทีหลัง) */
+(function(){
+  const saved=LS('pila-lang');
+  if(saved==='en'){setLang('en');return}
+  if(saved==='th')return;
+  const langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(x=>String(x).toLowerCase());
+  if(langs.length&&langs[0]&&!langs.some(x=>x.startsWith('th')))setLang('en',true);
+})();
 
 /* Init */
 route();
