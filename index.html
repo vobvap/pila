@@ -926,6 +926,13 @@ const isEn=()=>document.documentElement.lang==='en';
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const maxRead=()=>parseFloat(LS('pila-max2'))||1;
 const getLast=()=>parseFloat(LS('pila-last2'))||0;
+/* ด่านนิมท้ายตอน 10 · ตอนนี้เปิดเฉพาะลิงก์ทดลอง ?gate=1 (ทดลองข้าม progress: ?gate=force) · ปิด: ?gate=0
+   เปิดให้ทุกคน: เปลี่ยน GATE_CFG.on เป็น true */
+const GATE_CFG={on:false,from:11};
+try{const q=new URLSearchParams(location.search).get('gate');if(q==='1'||q==='force')sessionStorage.setItem('pila-gate-test',q);else if(q==='0'){sessionStorage.removeItem('pila-gate-test');sessionStorage.removeItem('pila-gate-pass')}}catch(e){}
+const gateMode=()=>{if(GATE_CFG.on)return 'on';try{return sessionStorage.getItem('pila-gate-test')||''}catch(e){return ''}};
+const gatePassed=()=>{if(gateMode()==='force'){try{return sessionStorage.getItem('pila-gate-pass')==='1'}catch(e){return false}}return !!LS('pila-gate10')||maxRead()>=GATE_CFG.from};
+const gateBlocks=n=>!!gateMode()&&n>=GATE_CFG.from&&!gatePassed();
 const seen=()=>{try{return JSON.parse(LS('pila-seen')||'[]')}catch(e){return[]}};
 
 /* Teaser video activation if configured */
@@ -1090,7 +1097,8 @@ async function ghPut(path,text,msg,sha){const body={message:msg,content:b64e(tex
 let editing=false,curSrc=null;
 try{if(/[?&]edit=1/.test(location.search)){LS('pila-edit','1');history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
 const canEdit=()=>!!(LS('pila-edit')||tok());
-function openChapter(n){
+function openChapter(n){if(gateBlocks(n)){location.replace('nim-quiz/?gate=10'+(gateMode()==='force'?'&force=1':''));return}
+
   const bodyEl=document.getElementById('body'),my=++openTok;
   editing=false;document.body.classList.remove('editing');document.getElementById('edbar').classList.remove('on');
   if(!IDX.length){
@@ -1144,7 +1152,7 @@ function showChapter(c,pos,b,note){
     `<a href="#chapters">${en?'Contents':'สารบัญ'}</a>`+
     `<a href="${next?'#read-'+next.no:'#chapters'}" class="${next?'':'off'}">${en?'Next':'ตอนถัดไป'} ›</a>`;
   const card=next
-    ?`<a class="nextcard" href="#read-${next.no}"><small>${en?'Next · ':'อ่านต่อ '}${chWord(next.no)}</small><b>${esc(next.title)}</b><span class="go">${en?'Continue reading':'อ่านตอนถัดไป'} · ${minTxt(next)}</span></a>`
+    ?`<a class="nextcard" href="#read-${next.no}"><small>${en?'Next · ':'อ่านต่อ '}${chWord(next.no)}</small><b>${esc(next.title)}</b><span class="go">${gateBlocks(next.no)?'ร่วมสนุกกับน้องนิมแปบนึง ›':(en?'Continue reading':'อ่านตอนถัดไป')+' · '+minTxt(next)}</span></a>`
     :`<p class="endmsg">${en?'To be continued…':'โปรดติดตามตอนต่อไป…'}</p>`;
   const shareTxt=encodeURIComponent(`เพิ่งอ่าน “พิลานั้นที่ผมรัก” ${chWord(c.no)}: ${c.title} #${SUPPORT.hashtag}`);
   const shareUrl=encodeURIComponent(location.href);
