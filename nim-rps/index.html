@@ -65,6 +65,8 @@ body{font-family:"Mali","Noto Sans Thai",system-ui,sans-serif;color:var(--ink);o
 .cell.no small{color:#9db3cb}
 .cell sup{position:absolute;top:2px;right:4px;font-size:10px;font-weight:700;color:#e08a00}
 .pn .big{height:52px;font-size:17px;margin-top:12px;border-radius:18px}
+.heart{position:absolute;z-index:7;font-size:24px;pointer-events:none;animation:hup 1.1s ease-out forwards}
+@keyframes hup{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx,0),-90px) scale(1.2);opacity:0}}
 .dock{flex:none;padding-top:6px}
 .msg{min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:16px;font-weight:700;color:var(--deep);line-height:1.35;padding:0 6px}
 .rps{display:flex;gap:10px;justify-content:center;height:86px}
@@ -118,7 +120,8 @@ function fit(){const h=$("stage").clientHeight;document.documentElement.style.se
 addEventListener("resize",fit);fit();
 const SCALE={hug:1.3,laugh:1.5,back:1.5};
 function say(t){const e=$("say");e.hidden=true;if(!t)return;e.textContent=t;void e.offsetWidth;e.hidden=false}
-function setFace(n){const f=$("faceBox");document.documentElement.style.setProperty("--k",SCALE[n]||1.58);$("face").src=IMG[n];f.classList.remove("react");void f.offsetWidth;f.classList.add("react")}
+let curFace="still";
+function setFace(n){curFace=n;const f=$("faceBox");document.documentElement.style.setProperty("--k",SCALE[n]||1.58);$("face").src=IMG[n];f.classList.remove("react");void f.offsetWidth;f.classList.add("react")}
 function dots(el,label,n,icon){el.innerHTML="<b>"+label+"</b>";for(let k=1;k<=4;k++){const d=document.createElement("span");d.className="dot"+(k<=n?" on":"");d.textContent=icon;el.appendChild(d)}}
 function hud(){dots($("okc"),"ชนะ",st.w,"⭐");dots($("nov"),"แพ้",st.l,"💙")}
 function confetti(){const set=["⭐","💙","🎈","✨","🌸"];for(let k=0;k<26;k++){const e=document.createElement("div");e.className="confetti";e.textContent=set[k%5];e.style.left=Math.random()*100+"vw";e.style.animationDelay=Math.random()*.8+"s";e.style.fontSize=16+Math.random()*16+"px";document.body.appendChild(e);setTimeout(()=>e.remove(),3800)}}
@@ -157,6 +160,19 @@ function endLose(){
   st.done=true;$("msg").textContent="นิมชนะครบ 4 ครั้ง ยกแขนขอให้อุ้ม";
   setTimeout(()=>big("อุ้มนิม 🤗",()=>{setFace("laugh");confetti();$("msg").textContent="นิมหัวเราะใหญ่เลย 💙";big("เล่นอีกรอบ",start)}),700);
 }
+let pokeT;
+$("stage").addEventListener("pointerdown",e=>{
+  if(e.target.closest("button,a"))return;
+  if(!["still","stare","upset","lean","smile1","smile2","smileturn"].includes(curFace))return;
+  const im=$("face").getBoundingClientRect(),h=im.height;
+  const cx=im.left+im.width/2;
+  if(Math.abs(e.clientX-cx)>h*.11||e.clientY<im.top+h*.05||e.clientY>im.top+h*.27)return;
+  const sr=$("stage").getBoundingClientRect();
+  for(let k=0;k<3;k++){const d=document.createElement("div");d.className="heart";d.textContent=["💙","❤️","💗"][k%3];d.style.left=(e.clientX-sr.left-10+(k-1)*14)+"px";d.style.top=(e.clientY-sr.top-14)+"px";d.style.setProperty("--dx",(k-1)*18+"px");d.style.animationDelay=k*90+"ms";$("stage").appendChild(d);setTimeout(()=>d.remove(),1500)}
+  if(st.busy||st.done)return;
+  const back=curFace;if(back!=="smile2"&&back!=="smile1")setFace("smile1");
+  clearTimeout(pokeT);pokeT=setTimeout(()=>{if(!st.busy&&!st.done)setFace(back)},1300);
+});
 start();
 </script>
 </body>
