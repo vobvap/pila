@@ -7,20 +7,26 @@
       "sub_en": "A city that tells time by the sun, keeps the warmth of Thai living without its hardships, and serves one cup never on the menu.",
       "groups": [
         {"id": "map", "name": "แผนที่", "en": "Maps", "items": [
-          {"f": "p1-map-city", "ext": "jpg", "ch": 1, "cap": "พิลาจากฟ้า — เมืองริมบึงที่เนินเขา ไร่นา และทะเลโอบอยู่รอบด้าน", "cap_en": "Pila from above — a lakeside city held between hills, fields and sea"},
-          {"f": "p1-map-hill", "ext": "jpg", "ch": 4, "cap": "เขตเนิน — ตลาดครึ่งวงกลม บ้านหลังคาขาวเรียงตามทางลาด และสวนดอกไม้บนเนิน", "cap_en": "The Hill — a half-ring market, white-roofed houses along the slope, and a flower garden on the rise"},
-          {"f": "p1-map-lake", "ext": "jpg", "ch": 6, "cap": "เขตทะเลสาบ — ตึกริมน้ำ ลู่วิ่ง และบ้านเรือนที่ล้อมน้ำไว้", "cap_en": "The Lake district — waterfront towers, a running track, and homes ringed around the water"},
-          {"f": "p1-map-sea", "ext": "jpg", "ch": 7, "cap": "เขตชายทะเล — ท่าเรือ ย่านการค้า และที่พักริมหาด", "cap_en": "The Coast — harbour, trading streets and seaside lodgings"},
+          {"f": "p1-map-city", "ext": "jpg", "ch": 1, "cap": "แผนที่พิลา (เขตเมือง) — เมืองริมทะเลสาบที่เนินเขา ทุ่งเกษตร นาเกลือ และทะเลโอบอยู่รอบด้าน", "cap_en": "Pila City Map — the lakeside city held between hills, fields, salt pans and sea"},
+          {"f": "p1-map-overview", "ext": "jpg", "ch": 1, "cap": "แผนที่พิลา 100% — มุมมองกว้างจากป่าเหนือและอ่างเก็บน้ำ จรดทะเลสาบ ทุ่งเกษตร และชายฝั่ง", "cap_en": "Pila Full Overview Map — from the northern forest reservoir down to the lake, farmland and coast"},
+          {"f": "p1-map-hill", "ext": "jpg", "ch": 4, "cap": "เขตเนิน — ตลาดครึ่งวงกลม บ้านหลังคาขาวเรียงตามทางลาด และสวนบนเนิน", "cap_en": "The Hill — a half-ring market, white-roofed houses along the slope, and hillside gardens"},
+          {"f": "p1-map-farm", "ext": "jpg", "ch": 1, "cap": "เขตเกษตรกรรม — แปลงนาและสวนผลไม้สะอาดตาโอบล้อมเมือง จรดแนวชายหาด", "cap_en": "Farmland District — patchwork rice paddies and orchards stretching to the shoreline"},
+          {"f": "p1-map-lake", "ext": "jpg", "ch": 6, "cap": "เขตทะเลสาบ — ตึกริมน้ำ ลู่วิ่ง โรงพยาบาล และบ้านเรือนที่ล้อมน้ำไว้", "cap_en": "The Lake district — waterfront towers, running track, hospital, and homes ringed around the water"},
+          {"f": "p1-map-sea", "ext": "jpg", "ch": 7, "cap": "เขตชายทะเล — ท่าเรือ ย่านการค้า และพิลาโฮเทลริมหาด", "cap_en": "The Coast — harbour, trading streets and Pila Hotel by the bay"},
           {"f": "p1-map-vihan", "ext": "jpg", "ch": 6, "cap": "วิหารพระพิลา — วิหารกลางป่า เหนือบึงที่หมอกลง", "cap_en": "Pila Temple — a temple deep in the forest above the misty pond"}
         ]},
         {"id": "city", "name": "เมืองและย่าน", "en": "The city", "items": [
-          {"f": "p1-city-01", "ext": "jpg", "ch": 1, "cap": "ริมทะเลสาบพิลา ยามห้าโมงเย็น — ตึกสวนแนวตั้งและทางเดินหินไร้สายไฟ", "cap_en": "Pila lakeside at 5 PM — vertical-garden towers and spotless stone paths with zero overhead wires"},
-          {"f": "p1-city-02", "ext": "jpg", "ch": 1, "cap": "เขตเนิน — บ้านเรือนไทยร่วมสมัยไล่ระดับตามเชิงเนินภายใต้แสงแดดอุ่น", "cap_en": "The Hill district — contemporary Thai-Indochine houses stepping gently down the sunlit slope"},
+          {"f": "p1-city-01", "ext": "jpg", "ch": 1, "cap": "เขตชุมชนเมืองทะเลสาบ — อาคารไม้และกระจกโค้งโอบสวนริมน้ำ ยามแดดบ่ายอ่อน", "cap_en": "Lakeside Urban Quarter — curved timber-and-glass garden buildings along the waterfront in soft afternoon light"},
+          {"f": "p1-city-02", "ext": "jpg", "ch": 1, "cap": "เขตชุมชนเมืองเชิงเนิน — อาคารพักอาศัยไม้ไล่ระดับตามไหล่เนิน ท่ามกลางหมอกเช้าและแปลงดอกไม้", "cap_en": "Hill-Foot Residential Quarter — terraced timber residences stepping down the misty slope"},
           {"f": "p1-city-03", "ext": "jpg", "ch": 1, "cap": "ย่านเกษตรกรรม — แปลงปลูกขั้นบันไดที่เมืองกินได้จริง พร้อมดรอยด์ผู้ช่วย", "cap_en": "Farmland quarter — terraced edible gardens right beside hillside homes with a quiet helper droid"},
-          {"f": "p1-city-04", "ext": "jpg", "ch": 1, "cap": "เขตชายทะเล — รถไฟฟ้าสายชายทะเลเลียบหน้าผาสู่ทะเลสีเงินอมม่วง", "cap_en": "The Coast — the silent coastal train curving along sunlit cliffs over silver-violet water"}
+          {"f": "p1-city-04", "ext": "jpg", "ch": 1, "cap": "พิลาโฮเทล และเขตชายทะเล — อาคารโค้งสีขาว วิลล่าบนหน้าผา และทางเดินเลียบทะเลใส", "cap_en": "Pila Hotel & The Coast — white curved seaside hotel, cliffside villas, and sunlit coastal promenade"},
+          {"f": "p1-city-05", "ext": "jpg", "ch": 1, "cap": "ตลาดเชิงเนิน — อาคารตลาดครึ่งวงกลมหลังคาขาวโอบล้อมต้นไม้ใหญ่กลางลาน", "cap_en": "Hill-Foot Market — white-roofed semicircular market halls wrapped around the great central tree"},
+          {"f": "p1-city-06", "ext": "jpg", "ch": 1, "cap": "ตลาดหุบเขา — ลานหินโค้ง ร้านค้าหลังคาโซลาร์เซลล์ และรถไฟฟ้าขนาดเล็กกลางหุบเขา", "cap_en": "Valley Market — curved cobblestone plaza, solar-roofed timber shophouses, and quiet electric carts"},
+          {"f": "p1-city-07", "ext": "jpg", "ch": 1, "cap": "คอมมูนิตี้มอลล์ — ร้านอาหารโครงไม้โค้งริมคอร์ตสวนสีเขียวกลางอาคาร พร้อมหุ่นยนต์เสิร์ฟ", "cap_en": "Community Mall — arched timber dining hall overlooking an indoor green courtyard with a server droid"},
+          {"f": "p1-city-08", "ext": "jpg", "ch": 1, "cap": "ต้นพิลา — ใบกลมหนาและดอกพิลาสีขาวใจกลางสีแดงทับทิม สัญลักษณ์ประจำเมือง", "cap_en": "The Pila Tree — glossy round leaves and the luminous white blossom with a garnet-red heart"}
         ]},
         {"id": "shop", "name": "ร้านของทิม", "en": "Tim's shop", "items": [
-          {"f": "p1-shop-01", "ext": "jpg", "ch": 1, "cap": "ร้านกาแฟเชิงเนิน — คอตเทจปูนฉาบ บันไดสามขั้น และต้นพิลาใหญ่หน้าร้านยามแดดห้าโมง", "cap_en": "Tim's shop at the foot of the hill — warm plaster cottage, three stone steps, and the great Pila tree at 5 PM"},
+          {"f": "p1-shop-01", "ext": "jpg", "ch": 1, "cap": "ทิมคาเฟ่ เชิงเนิน — คอตเทจปูนฉาบโครงไม้ บันไดหินสามขั้น กันสาดขาว และต้นพิลาออกดอกหน้าร้าน", "cap_en": "Tim's Café at the foot of the hill — half-timbered plaster cottage, three stone steps, white awnings, and the flowering Pila tree"},
           {"f": "p1-shop-02", "ext": "jpg", "ch": 1, "cap": "แสงแดดลอดม่านโปร่ง — แก้วสีทับทิมข้างหน้าต่างไม้สัก และความเงียบที่อบอุ่นระหว่างทิมกับนน", "cap_en": "Afternoon light through sheer curtains — ruby iced drink on teak wood and quiet warmth between Tim and Non"}
         ]},
         {"id": "people", "name": "ผู้คน", "en": "People", "items": [
