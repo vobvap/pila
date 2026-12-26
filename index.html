@@ -1122,11 +1122,11 @@ document.getElementById('tksave').onclick=async()=>{const v=document.getElementB
 addEventListener('beforeunload',e=>{if(editing&&curSrc&&curSrc.dirty){e.preventDefault();e.returnValue=''}});
 
 /* Visit counting (GoatCounter, cookie-free). Skips devices used for editing. */
-let gcLast='';
+let gcLast='',gcQ=[];
+function gcFlush(){const g=window.goatcounter;if(!(g&&g.count))return false;while(gcQ.length)g.count(gcQ.shift());return true}
 function gcCount(path,title){
-  try{if(canEdit()||gcLast===path)return;gcLast=path;
-    const go=()=>window.goatcounter&&window.goatcounter.count?(window.goatcounter.count({path,title:title||path}),1):0;
-    if(!go())setTimeout(go,1500)}catch(e){}
+  try{if(canEdit()||gcLast===path)return;gcLast=path;gcQ.push({path,title:title||path});
+    if(!gcFlush()){let n=0;const t=setInterval(()=>{if(gcFlush()||++n>60)clearInterval(t)},500)}}catch(e){}
 }
 /* Routing */
 const views=['home','places','people','gallery','chapters','read'];
