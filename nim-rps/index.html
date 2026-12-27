@@ -51,7 +51,9 @@ body{font-family:"Mali","Noto Sans Thai",system-ui,sans-serif;color:var(--ink);o
 .gift[hidden],.gname[hidden]{display:none}
 @keyframes hand{0%{transform:translate(-60px,30px) scale(.2) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
 .cbtn,.bk{position:absolute;top:6px;z-index:6;font:inherit;font-size:13px;font-weight:700;color:var(--deep);background:#ffffffe6;border:2px solid #bcd9f5;border-radius:999px;padding:5px 12px;cursor:pointer;text-decoration:none;box-shadow:0 2px 6px #2a5d9422;white-space:nowrap}
-.cbtn{right:10px}.bk{left:10px}.bk[hidden]{display:none}
+.cbtn{right:10px}
+.mbtn{position:absolute;right:10px;top:46px;z-index:6;width:38px;height:38px;border-radius:50%;border:2px solid #bcd9f5;background:#ffffffe6;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 6px #2a5d9422;padding:0}
+.mbtn[hidden]{display:none}.bk{left:10px}.bk[hidden]{display:none}
 .cbtn:active,.bk:active{transform:translateY(2px)}
 .ov{position:fixed;inset:0;z-index:20;background:#2a5d9455;display:flex;align-items:center;justify-content:center;padding:14px}
 .ov[hidden]{display:none}
@@ -105,7 +107,7 @@ body{font-family:"Mali","Noto Sans Thai",system-ui,sans-serif;color:var(--ink);o
 <div class="app">
   <div class="top"><div class="pill" id="okc"></div><div class="pill" id="nov"></div></div>
   <div class="stage" id="stage">
-    <a class="bk" id="bk" href="../" hidden>‹ กลับไปอ่าน</a><button class="cbtn" id="cb"></button>
+    <a class="bk" id="bk" href="../" hidden>‹ กลับไปอ่าน</a><button class="cbtn" id="cb"></button><button class="mbtn" id="mb" aria-label="เปิดปิดเสียงเพลง" hidden>🔊</button>
     <div class="halo"></div>
     <div class="nim" id="faceBox"><img id="face" alt="นิม"></div>
     <div class="fade"></div>
@@ -215,6 +217,18 @@ function endLose(){
   st.done=true;$("msg").textContent="นิมชนะครบ 4 ครั้ง ยกแขนขอให้อุ้ม";
   setTimeout(()=>big("อุ้มนิม 🤗",()=>{setFace("laugh");confetti();$("msg").textContent="นิมหัวเราะใหญ่เลย 💙";big("เล่นอีกรอบ",start)}),700);
 }
+let MUTE=false;try{MUTE=localStorage.getItem("nim-rps-mute")==="1"}catch(e){}
+let BGM=null,bgmFail=false;
+function mbtn(){$("mb").textContent=MUTE?"🔇":"🔊"}
+function bgmStart(){
+  if(bgmFail||MUTE)return;
+  if(!BGM){BGM=new Audio("music/bgm.mp3");BGM.loop=true;BGM.volume=.3;BGM.preload="auto";BGM.addEventListener("error",()=>{bgmFail=true;$("mb").hidden=true});$("mb").hidden=false;mbtn()}
+  if(BGM.paused&&!document.hidden){const pr=BGM.play();if(pr&&pr.catch)pr.catch(()=>{})}
+}
+$("mb").onclick=e=>{e.stopPropagation();MUTE=!MUTE;try{localStorage.setItem("nim-rps-mute",MUTE?"1":"0")}catch(x){}mbtn();if(MUTE){if(BGM)BGM.pause()}else bgmStart()};
+addEventListener("pointerdown",()=>{if(!MUTE)bgmStart();else if(!BGM&&!bgmFail){/* show button so it can be turned on */BGM=new Audio("music/bgm.mp3");BGM.loop=true;BGM.volume=.3;BGM.preload="none";BGM.addEventListener("error",()=>{bgmFail=true;$("mb").hidden=true});$("mb").hidden=false;mbtn()}},{passive:true});
+document.addEventListener("visibilitychange",()=>{if(!BGM)return;if(document.hidden)BGM.pause();else if(!MUTE)bgmStart()});
+addEventListener("pagehide",()=>{if(BGM)BGM.pause()});
 let pokeT;
 $("stage").addEventListener("pointerdown",e=>{
   if(e.target.closest("button,a"))return;
