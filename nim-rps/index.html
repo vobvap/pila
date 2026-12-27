@@ -146,14 +146,15 @@ const ownedS=()=>SECRETS.filter(g=>COL[g[1]]).length;
 function ico(g){return HAS.has(g[2])?'<img src="stickers/t_'+g[2]+'.webp" alt="" loading="lazy" onerror="this.outerHTML=\''+g[0]+'\'">':g[0]}
 let META={d:0};try{META=JSON.parse(localStorage.getItem("nim-rps-meta")||"")||{d:0}}catch(e){META={d:0}}
 function saveMeta(){try{localStorage.setItem("nim-rps-meta",JSON.stringify(META))}catch(e){}}
-function draw(){
+function draw(hugOnly){
   const need=SECRETS.filter(g=>!COL[g[1]]);
-  META.d=(META.d||0)+1;
   let sec=null;
+  if(!hugOnly){
+  META.d=(META.d||0)+1;
   if(need.length&&META.d>20)sec=need[Math.random()*need.length|0];
   else if(Math.random()<0.05)sec=SECRETS[Math.random()*SECRETS.length|0];
   if(sec){META.d=0;saveMeta();return {g:sec,secret:true}}
-  saveMeta();
+  saveMeta();}
   const w=GIFTS.map(g=>COL[g[1]]?1:3),t=w.reduce((a,b)=>a+b,0);let r=Math.random()*t,i=0;
   while(i<w.length-1&&r>=w[i]){r-=w[i];i++}
   return {g:GIFTS[i],secret:false}
@@ -201,21 +202,24 @@ function result(me,nim){
 }
 function endWin(){
   st.done=true;$("msg").textContent="นิมหันหลังให้… แต่ยังยื่นของให้อยู่ดี 💙";
-  const dr=draw(),g=dr.g;const before=owned(),isNew=!COL[g[1]];COL[g[1]]=(COL[g[1]]||0)+1;saveCol();cbtn();const done=!dr.secret&&before<GIFTS.length&&owned()>=GIFTS.length;
+  give(draw(false),900,"นิมหันหลังอยู่ แต่ยื่น","ให้ 💙");
+}
+function give(dr,delay,pre,post){
+  const g=dr.g;const before=owned(),isNew=!COL[g[1]];COL[g[1]]=(COL[g[1]]||0)+1;saveCol();cbtn();const done=!dr.secret&&before<GIFTS.length&&owned()>=GIFTS.length;
   const tag=dr.secret?" ✨ของลับ":(isNew?" ✨ใหม่":"");
   const after=()=>{
     if(dr.secret){sparkle();setTimeout(()=>{setFace("smileturn");say("");$("msg").textContent="ของลับ! นิมหันมายิ้มให้ ✨";sparkle()},1300)}
     else if(done)setTimeout(()=>{setFace("smile2");say("");$("msg").textContent="สะสมครบทุกชิ้นแล้ว นิมหันมายิ้มกว้างให้ 💙";confetti()},1800)};
   setTimeout(()=>{
-    $("msg").textContent="นิมหันหลังอยู่ แต่ยื่น"+g[1]+"ให้ 💙";confetti();big("เล่นอีกรอบ",()=>{hideRv();start()});
+    $("msg").textContent=pre+g[1]+post;confetti();big("เล่นอีกรอบ",()=>{hideRv();start()});
     const circle=()=>{const gift=$("gift");gift.innerHTML=g[0];gift.classList.toggle("sec",dr.secret);gift.hidden=false;$("gname").textContent=g[1]+tag;$("gname").hidden=false;after()};
     if(HAS.has(g[2])){const pre=new Image();let fin=false;const go=ok=>{if(fin)return;fin=true;if(ok){showRv(g,tag,dr.secret,true);after()}else circle()};pre.onload=()=>go(true);pre.onerror=()=>go(false);setTimeout(()=>go(false),4000);pre.src="stickers/"+g[2]+".webp"}
-    else circle()},900);
+    else circle()},delay);
 }
 function sparkle(){const gr=($("rv").hidden?$("gift"):$("rvi")).getBoundingClientRect();for(let k=0;k<12;k++){const e=document.createElement("div");e.className="spark";e.textContent=k%3?"✨":"⭐";e.style.position="fixed";e.style.zIndex=40;e.style.left=(gr.left+gr.width/2+(Math.random()-.5)*gr.width*1.1)+"px";e.style.top=(gr.top+gr.height/2+(Math.random()-.5)*gr.height*1.1)+"px";e.style.setProperty("--dx",(Math.random()-.5)*40+"px");e.style.animationDelay=k*90+"ms";document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}}
 function endLose(){
   st.done=true;$("msg").textContent="นิมชนะครบ 4 ครั้ง ยกแขนขอให้อุ้ม";
-  setTimeout(()=>big("อุ้มนิม 🤗",()=>{setFace("laugh");confetti();$("msg").textContent="นิมหัวเราะใหญ่เลย 💙";big("เล่นอีกรอบ",start)}),700);
+  setTimeout(()=>big("อุ้มนิม 🤗",()=>{setFace("laugh");confetti();$("msg").textContent="นิมหัวเราะใหญ่เลย 💙";big("เล่นอีกรอบ",start);if(Math.random()<0.4)give(draw(true),1700,"นิมยื่น"," ให้ด้วย 💙")}),700);
 }
 let MUTE=false;try{MUTE=localStorage.getItem("nim-rps-mute")==="1"}catch(e){}
 let BGM=null,bgmFail=false;
