@@ -22,7 +22,7 @@ PVERB = r'ฉัน|ผม|เรา|ไม่|มี|ยัง|ไป|มา|�
 
 def blind_loc(lines):
     s = ' '.join(lines)
-    return len(lines) <= 3 and all(len(x) <= 48 for x in lines) and not any(c in s for c in '“”"') and not s.endswith(('?', '!', '…'))
+    return len(lines) <= 3 and all(len(x) <= 48 for x in lines) and not any(c in s for c in '“”"') and not s.endswith(('?', '!', '…')) and not any(w in s for w in ('ฉัน', 'ผม', 'กู', 'มึง'))
 
 def is_loc(lines):
     s = ' '.join(lines)

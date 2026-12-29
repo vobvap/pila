@@ -1150,7 +1150,7 @@ document.querySelectorAll('#tools [data-t]').forEach(b=>b.onclick=()=>{LS('pila-
 
 /* ---------- chapter text parsing (same rules as draft/build.py) ---------- */
 const R_TIME=new RegExp('เช้า|สาย|บ่าย|เย็น|ค่ำ|คืน|ดึก|โมง|ตี[หสอ]|เที่ยง|วัน(?:จันทร์|อังคาร|พุธ|พฤหัส|ศุกร์|เสาร์|อาทิตย์)|ทุ่ม|ครึ่ง|ฟ้าสาง'),R_PLACE=new RegExp('^(ร้าน|บ้าน|ห้อง|โรงพยาบาล|ศูนย์|ถนน|ท่า|ลาน|ริม|ระเบียง|เคาน์เตอร์|อาคาร|ตลาด|ป่า|ใน|หน้า|หลัง|สภา|ทะเลสาบ|วิหาร|โรงอาหาร|บึง|ปีก|สถานี|โรงสี|ชายทะเล|ลู่|ทาง|บันได|ใต้|ซอย|รถ|ชั้น|เขต)'),R_VERB=new RegExp('ฉัน|ผม|เรา|ไม่|มี|ยัง|ไป|มา|ตก|เปิด|ปิด|โทร|จอด|ลุก|ตื่น|ขับ|เป็น|คือ|ว่าง|นน|ทิม|นริส|ลุง|ป้า|คน|ได้|แล้ว|กิน|ทา|นั่ง|ยืน|เดิน|พูด|บอก'),R_PV=new RegExp('ฉัน|ผม|เรา|ไม่|มี|ยัง|ไป|มา|ตก|เปิด|ปิด|โทร|จอด|ลุก|ตื่น|ขับ|เป็น|คือ|ว่าง|นริส|ลุงเพียร|ได้|แล้ว|ออก|เจอ|เห็น');
-function blindLoc(l){const s=l.join(' ');return l.length<=3&&l.every(x=>x.length<=48)&&!/[“”"]/.test(s)&&!/[?!…]$/.test(s)}
+function blindLoc(l){const s=l.join(' ');return l.length<=3&&l.every(x=>x.length<=48)&&!/[“”"]/.test(s)&&!/[?!…]$/.test(s)&&!/ฉัน|ผม|กู|มึง/.test(s)}
 function isLoc(l){const s=l.join(' ');if(l.length>3||l.some(x=>x.length>48))return false;if(/[“”"]/.test(s)||/[?!…]$/.test(s))return false;
   if(R_PLACE.test(s))return !R_PV.test(s.replace('ลองเชิง','').replace('บ้านนน','บ้าน'));
   return R_TIME.test(s)&&!R_VERB.test(s)&&s.length<=30}
