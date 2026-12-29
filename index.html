@@ -434,6 +434,8 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
 #tkmsg{margin-top:.6rem;color:#c0564a;font-size:.92rem}
 .body .pov[contenteditable]::before{content:'— '}.body .pov[contenteditable]::after{content:' —'}
 [hidden]{display:none!important}
+.hero-actions .btn-start{font-size:1.1rem;padding:1.05rem 2.4rem;min-height:3.4rem;box-shadow:0 12px 34px rgba(96,26,30,.5),0 0 0 3px rgba(224,206,158,.28)}
+@media(max-width:640px){.hero-actions .btn-start{width:100%;justify-content:center;text-align:center}}
 </style>
 <script data-goatcounter="https://vobvap.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -471,7 +473,7 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
       <div class="sub lat">The Gatekeeper</div>
       <p class="hero-lead" data-en="A love story for someone who was never chosen, set in a hidden sunlit city built to care for its people — keeping the warmth of Thai living, leaving the hardship behind.">เรื่องรักของคนที่ไม่เคยถูกเลือก ในเมืองลับแลที่สร้างมาเพื่อดูแลคน — เก็บวิธีอยู่ ทิ้งความลำบาก และมีกาแฟแก้วหนึ่งที่ไม่เคยอยู่ในเมนู</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#read-1" data-en="Begin Chapter 1">เริ่มอ่านตอนที่ 1</a>
+        <a class="btn btn-primary btn-start" id="hero-start" href="#read-1" data-en="Begin Chapter 1">เริ่มอ่านตอนที่ 1</a>
         <a class="btn btn-ghost btn-quiz" href="nim-rps/"><img src="img/nim-rps.webp" alt="" width="30" height="30"><span data-en="Rock-paper-scissors with Nim">เป่ายิ้งฉุบกับนิม</span></a>
         <a class="btn btn-ghost" href="#film-showcase" id="btn-showcase" data-en="Watch the Clip" hidden>ดูคลิป</a>
         <a class="hero-resume" id="hero-resume" href="#chapters" hidden></a>
@@ -1109,7 +1111,9 @@ function renderResume(){
   const h=document.getElementById('hero-resume'),k=document.getElementById('ch-resume');
   if(!c){if(h)h.hidden=true;if(k)k.hidden=true;return}
   const lab=chWord(c.no)+' · '+esc(c.title);
-  if(h){h.href='#read-'+c.no;h.textContent=(en?'Continue: ':'อ่านต่อ: ')+lab;h.hidden=false}
+  const hs=document.getElementById('hero-start');
+  if(hs){hs.href='#read-'+c.no;hs.textContent=(en?'Continue · ':'อ่านต่อ · ')+chWord(c.no);if(h)h.hidden=true}
+  else if(h){h.href='#read-'+c.no;h.textContent=(en?'Continue: ':'อ่านต่อ: ')+lab;h.hidden=false}
   if(k){k.href='#read-'+c.no;k.innerHTML=`<span><small>${en?'Continue where you left off':'อ่านต่อจากที่ค้างไว้'}</small><b>${lab}</b></span><span class="go">→</span>`;k.hidden=false}
 }
 function renderChList(){
@@ -1170,7 +1174,9 @@ async function ghPut(path,text,msg,sha){const body={message:msg,content:b64e(tex
 /* ---------- reading ---------- */
 let editing=false,curSrc=null;
 try{if(/[?&]edit=1/.test(location.search)){LS('pila-edit','1');history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
-const canEdit=()=>!!(LS('pila-edit')||tok());
+try{const m=location.search.match(/[?&]nocount=([01])/);if(m){LS('skipgc',m[1]==='1'?'t':'');history.replaceState(null,'',location.pathname+location.hash);
+  addEventListener('load',()=>{const el=document.getElementById('toast');if(el){el.innerHTML='<a><small>ตัวนับผู้เข้าชม</small>'+(m[1]==='1'?'เครื่องนี้จะไม่ถูกนับแล้ว':'เครื่องนี้กลับมาถูกนับตามปกติ')+'</a>';el.classList.add('on');setTimeout(()=>el.classList.remove('on'),6500)}})}}catch(e){}
+const canEdit=()=>!!(LS('pila-edit')||tok()||LS('skipgc')==='t');
 function openChapter(n){if(gateBlocks(n)){location.replace('nim-quiz/?gate=10'+(gateMode()==='force'?'&force=1':''));return}
 
   const bodyEl=document.getElementById('body'),my=++openTok;
