@@ -28,7 +28,7 @@ body{font-family:"Mali","Noto Sans Thai",system-ui,sans-serif;color:var(--ink);o
 .stage{position:relative;flex:1 1 0;min-height:0;margin:4px -12px 0;overflow:hidden}
 .halo{position:absolute;left:50%;top:6%;width:min(88vw,380px);height:88%;margin-left:calc(min(88vw,380px)/-2);border-radius:50%;background:radial-gradient(#fff 0,#fff0 68%)}
 .nim{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;justify-content:center;animation:breathe 3.4s ease-in-out infinite;transform-origin:top center}
-.nim img{position:absolute;top:2%;height:min(calc(var(--sh,420px)*var(--k,1.58)*.8),calc(var(--sw,380px)*.97/var(--ar,.55)));width:auto;max-width:none;filter:drop-shadow(0 6px 8px #2a5d9433);left:50%;transform:translateX(-50%)}
+.nim img{position:absolute;top:56px;height:min(calc(var(--sh,420px)*var(--k,1.58)*.8),calc(var(--sw,380px)*.97/var(--ar,.55)));width:auto;max-width:none;filter:drop-shadow(0 6px 8px #2a5d9433);left:50%;transform:translateX(-50%)}
 .nim.low img{top:auto;bottom:0}
 .nim.pump{animation:pump .34s ease-in-out infinite}
 @keyframes pump{50%{transform:translateY(-14px)}}
@@ -99,7 +99,7 @@ body{font-family:"Mali","Noto Sans Thai",system-ui,sans-serif;color:var(--ink);o
 .big:active{transform:translateY(4px);box-shadow:0 2px 0 #3a7cc0}
 .confetti{position:fixed;top:-20px;font-size:22px;z-index:5;pointer-events:none;animation:fall 2.6s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.8}}
-@media(max-height:560px){.rps,.big{height:66px}.hand b{font-size:30px}.msg{min-height:34px;font-size:14px}.hb{width:58px;height:58px;font-size:26px;bottom:34px}.hb i{display:none}}
+@media(max-height:560px){.nim img{top:48px}.cbtn,.bk{padding:3px 10px;font-size:12px}.mbtn{top:38px;width:32px;height:32px;font-size:15px}.rps,.big{height:66px}.hand b{font-size:30px}.msg{min-height:34px;font-size:14px}.hb{width:58px;height:58px;font-size:26px;bottom:34px}.hb i{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -164,8 +164,9 @@ function cbtn(){$("cb").textContent="🎁 ของจากนิม "+owned()+
 function openCol(){const gr=$("grid");gr.innerHTML="";GIFTS.forEach(g=>{const n=COL[g[1]]||0;const c=document.createElement("div");c.className="cell"+(n?"":" no")+(n&&HAS.has(g[2])?" has":"");c.innerHTML="<em>"+(!n&&HAS.has(g[2])?"❔":ico(g))+"</em><small>"+(n?g[1]:"???")+"</small>"+(n>1?"<sup>x"+n+"</sup>":"");if(n&&HAS.has(g[2]))c.onclick=()=>showRv(g,"",false,false);gr.appendChild(c)});const sh=document.createElement("div");sh.className="sech";sh.textContent="✨ ของลับ "+ownedS()+"/"+SECRETS.length;gr.appendChild(sh);SECRETS.forEach(g=>{const n=COL[g[1]]||0;const c=document.createElement("div");c.className="cell sc"+(n?" has":" no");c.innerHTML="<em>"+(n?ico(g):"❔")+"</em><small>"+(n?g[1]:"???")+"</small>"+(n>1?"<sup>x"+n+"</sup>":"");if(n)c.onclick=()=>showRv(g,"",true,false);gr.appendChild(c)});const o=owned();$("ovc").textContent=o>=GIFTS.length?"ครบทุกชิ้นแล้ว 💙":"ได้แล้ว "+o+" จาก "+GIFTS.length+" ชิ้น";$("ov").hidden=false}
 $("cb").onclick=openCol;$("cl").onclick=$("xb").onclick=()=>$("ov").hidden=true;$("ov").onclick=e=>{if(e.target===$("ov"))$("ov").hidden=true};
 if(/\/pila\//.test(location.pathname))$("bk").hidden=false;cbtn();
-function fit(){const h=$("stage").clientHeight;document.documentElement.style.setProperty("--sh",h+"px");document.documentElement.style.setProperty("--sw",$("stage").clientWidth+"px")}
-function place(){const f=$("face"),st_=$("stage");if(!f.naturalHeight)return;const fb=$("faceBox");fb.classList.remove("low");const sh=st_.clientHeight,h=f.getBoundingClientRect().height;if(h<sh*.97)fb.classList.add("low");const r=f.getBoundingClientRect(),sr=st_.getBoundingClientRect();document.documentElement.style.setProperty("--hy",Math.round(r.top-sr.top+r.height*.17)+"px")}
+function uiZoom(){const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;let z=1;if(fine&&innerWidth>=700)z=Math.min(2.4,Math.max(1,innerHeight/820));document.querySelector(".app").style.zoom=z>1.04?z:"";document.querySelector(".rv").style.zoom=z>1.04?z:"";document.querySelector(".ov").style.zoom=z>1.04?z:""}
+function fit(){uiZoom();const h=$("stage").clientHeight;document.documentElement.style.setProperty("--sh",h+"px");document.documentElement.style.setProperty("--sw",$("stage").clientWidth+"px")}
+function place(){const f=$("face"),st_=$("stage");if(!f.naturalHeight)return;const z=parseFloat(document.querySelector(".app").style.zoom)||1;const fb=$("faceBox");fb.classList.remove("low");const sh=st_.clientHeight,h=f.getBoundingClientRect().height/z;if(h<sh*.97)fb.classList.add("low");const r=f.getBoundingClientRect(),sr=st_.getBoundingClientRect();document.documentElement.style.setProperty("--hy",Math.round((r.top-sr.top)/z+h*.17)+"px")}
 addEventListener("resize",()=>{fit();place()});fit();
 const SCALE={hug:1.3,laugh:1.5,back:1.5};
 function say(t){const e=$("say");e.hidden=true;if(!t)return;e.textContent=t;void e.offsetWidth;e.hidden=false}
