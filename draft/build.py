@@ -50,6 +50,10 @@ def parse(text):
     return out
 
 def main():
+    # เฉพาะไฟล์ที่ระบุใน PUBLIC.txt เท่านั้นที่เปิดสาธารณะได้ (repo นี้เป็นสาธารณะ)
+    pub = set(x.strip() for x in open(os.path.join(here, 'PUBLIC.txt'), encoding='utf-8') if x.strip() and not x.startswith('#'))
+    extra = sorted(set(os.path.basename(f) for f in glob.glob(os.path.join(here, 'src', '*.txt'))) - pub)
+    if extra: sys.exit('ไฟล์เหล่านี้อยู่ใน draft/src แต่ยังไม่อยู่ใน draft/PUBLIC.txt (repo สาธารณะ ห้ามวางตัวบทที่ยังไม่อนุญาต): ' + ', '.join(extra))
     idx = []
     for n, f in enumerate(sorted(glob.glob(os.path.join(here, 'src', '*.txt')))):
         raw = open(f, encoding='utf-8').read().lstrip('\ufeff')

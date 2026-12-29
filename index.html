@@ -479,7 +479,7 @@ body.editing .tools,body.editing .chnav,body.editing #endnav,body.editing .ennot
         <a class="hero-resume" id="hero-resume" href="#chapters" hidden></a>
       </div>
       <div class="hero-meta">
-        <span id="story-count" data-en="Part 1 · 75 chapters">ภาค 1 · 75 ตอน</span>
+        <span id="story-count" data-en="Chapter 1 is open · more coming soon">เปิดให้อ่านตอนที่ 1 · ตอนต่อไปทยอยลงเร็วๆ นี้</span>
         <span data-en="Spoiler-safe character & gallery unlock">ปลดล็อกการ์ดตัวละครและภาพตามตอนที่อ่านถึง</span>
         <span data-en="Eye-comfort reader (5 themes)">หน้าอ่านถนอมสายตา 5 โหมด</span>
       </div>
@@ -920,7 +920,7 @@ const SUPPORT = {
 
 // 3. ภาพประกอบในหน้าอ่านตอน (เชื่อมภาพฉากจริงเข้าตอนที่ 1 แบบเนียนตา)
 /* ตอนที่แปลอังกฤษแล้ว: ไฟล์ draft/en/<ชื่อไฟล์เดียวกับ draft/src> + ชื่อตอนภาษาอังกฤษ (คนอ่านไทยไม่เห็นอะไรเปลี่ยน) */
-const EN_TR = {'00.txt':'The Day I Was Sent Back','01.txt':'The Ring Was Still Warm... and the Questions I Put in a Box','02.txt':'Blood Results from the Other Side','03.txt':'Grandfather Komen’s Name','04.txt':'The House in the Sketchbook'};
+const EN_TR = {'00.txt':'The Day I Was Sent Back'};
 const EP_IMGS = {
   1: [
     { at: 6, m: 'ราวกับว่าที่ผ่', m_en: 'As if everything that came before',   src: 'img/gallery/p1-ep01-01.jpg', cap: 'สถานีขนส่งผู้โดยสารแห่งที่ 2 — โคราช 11.30 น.', cap_en: 'Korat Bus Terminal 2, 11:30 AM' },
@@ -1053,7 +1053,7 @@ function renderCards(){
       <div class="ph"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#24271a"/></svg><span class="q">?</span></div>
       <div class="cb">
         <span class="role">${en?locked.length+' more to meet':'ยังมีอีก '+locked.length+' คนรออยู่'}</span>
-        <h3>${nextCh?(en?'Read to '+chWord(nextCh):'อ่านต่อถึง'+chWord(nextCh)):(en?'Coming in future Parts':'ปรากฏในภาคถัดไป')}</h3>
+        <h3>${nextCh&&IDX.some(x=>x.no>=nextCh)?(en?'Read to '+chWord(nextCh):'อ่านต่อถึง'+chWord(nextCh)):(en?'Coming in future Parts':'ปรากฏในภาคถัดไป')}</h3>
         <p>${en?'Read onward to unlock their stories without spoilers.':'การ์ดตัวละครจะปลดล็อกอัตโนมัติเมื่อคุณอ่านถึงตอนนั้น เพื่อไม่สปอยล์เนื้อเรื่อง'}</p>
       </div>
     </article>`;
@@ -1106,7 +1106,8 @@ const minTxt=c=>isEn()?`about ${minsFromChars(c.chars||0)} min`:`ราว ${min
 
 function storyCount(){
   const el=document.getElementById('story-count'),n=IDX.filter(c=>/^\d+$/.test(c.label)).length;
-  if(el&&n)el.textContent=isEn()?`Part 1 · ${n} chapters`:`ภาค 1 · ${n} ตอน`;
+  if(el&&n>1)el.textContent=isEn()?`Part 1 · ${n} chapters`:`ภาค 1 · ${n} ตอน`;
+  else if(el)el.textContent=isEn()?'Chapter 1 is open · more coming soon':'เปิดให้อ่านตอนที่ 1 · ตอนต่อไปทยอยลงเร็วๆ นี้';
 }
 function renderResume(){
   const en=isEn(),n=getLast(),c=IDX.find(x=>x.no===n);
